@@ -6,6 +6,7 @@ long-press reordering.
 ## Features
 
 - Add items from the card.
+- Choose any available to-do list from the card's list selector.
 - Swipe an active item left or right to complete it.
 - Swipe a completed item left to delete it, or right to reactivate it.
 - Keep swipe gestures away from the screen edge so they do not compete with
@@ -67,7 +68,7 @@ threshold: 0.3
 language: de
 ```
 
-- `title`: Overrides the entity's friendly name.
+- `title`: Overrides the selected list's name.
 - `show_completed`: Shows completed items; defaults to `true`.
 - `threshold`: Fraction of the card width required to trigger a swipe; defaults
   to `0.3` with a 70-pixel minimum.

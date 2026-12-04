@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0
+
+- Add a selector for switching between available to-do lists.
+
 ## 1.6.0
 
 - Add one-second hold-to-reorder for entities that support moving items.

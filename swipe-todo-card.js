@@ -1,7 +1,8 @@
 /*
  * swipe-todo-card – to-do list card with swipe gestures for Home Assistant
- * Version 1.6.0 (2026-12-04)
+ * Version 1.7.0 (2026-12-04)
  *
+ * 1.7.0: Add a selector for switching between to-do lists.
  * 1.6.0: Add one-second hold-to-reorder and menu actions for duplicate and completed items.
  * 1.5.8: Fade in standard button fills and use their hover colors at the action threshold.
  * 1.5.7: Keep swipe action labels white before and after the action threshold.
@@ -34,7 +35,7 @@
  *   threshold: 0.3              # optional, share of the width that triggers (min. 70 px)
  *   language: de                # optional, overrides the user language (de | en)
  */
-const STC_VERSION = "1.6.0";
+const STC_VERSION = "1.7.0";
 const STC_MOVE_MS = 250;
 const STC_REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
 // Touch swipes starting this close to the screen edge belong to the menu swipe-in.
@@ -47,6 +48,7 @@ const STC_MOVE_TODO_ITEM = 8;
 const STC_STRINGS = {
   en: {
     entity_required: "Please specify a todo.* entity (entity: todo.xyz)",
+    select_list: "Select to-do list",
     error: "Error: {msg}",
     confirm_duplicates: "Delete {count} duplicate {count, item, items}?",
     duplicates_deleted: "{count} duplicate {count, item, items} deleted",
@@ -70,6 +72,7 @@ const STC_STRINGS = {
   },
   de: {
     entity_required: "Bitte eine todo.* Entität angeben (entity: todo.xyz)",
+    select_list: "To-do-Liste auswählen",
     error: "Fehler: {msg}",
     confirm_duplicates:
       "{count} {count, doppelten Eintrag, doppelte Einträge} löschen?",
@@ -163,9 +166,38 @@ class SwipeTodoCard extends HTMLElement {
   set hass(hass) {
     const first = !this._hass;
     const oldLang = this._lang();
+    const oldEntities = JSON.stringify(this._todoEntities());
     this._hass = hass;
     if (first && this.isConnected) this._subscribe();
-    else if (this._lang() !== oldLang) this._requestRender();
+    if (
+      this._lang() !== oldLang ||
+      oldEntities !== JSON.stringify(this._todoEntities())
+    ) {
+      this._requestRender();
+    }
+  }
+
+  _todoEntities() {
+    const states = this._hass?.states || {};
+    const entities = Object.entries(states)
+      .filter(([entity]) => entity.startsWith("todo."))
+      .map(([entity, state]) => ({
+        entity,
+        name: String(state.attributes?.friendly_name || entity),
+      }));
+    const selected = this._config?.entity;
+    if (selected && !entities.some((item) => item.entity === selected)) {
+      entities.push({
+        entity: selected,
+        name: String(states[selected]?.attributes?.friendly_name || selected),
+      });
+    }
+    const language = this._hass?.locale?.language || this._lang();
+    return entities.sort(
+      (a, b) =>
+        a.name.localeCompare(b.name, language) ||
+        a.entity.localeCompare(b.entity),
+    );
   }
 
   // Language: card option > Home Assistant user language > browser language.
@@ -351,6 +383,7 @@ class SwipeTodoCard extends HTMLElement {
       c.title ??
       this._hass?.states?.[c.entity]?.attributes?.friendly_name ??
       c.entity;
+    const entities = this._todoEntities();
     const before = this._flipSnapshot();
 
     const row = (it) => {
@@ -373,7 +406,10 @@ class SwipeTodoCard extends HTMLElement {
         :host { display:block; }
         ha-card { padding: 12px 0 8px; overflow:hidden; }
         .head { display:flex; align-items:center; gap:8px; padding: 0 16px 8px; }
-        .head h2 { flex:1; margin:0; font-size: var(--ha-card-header-font-size, 20px); font-weight: 400; color: var(--primary-text-color); }
+        .list-select { flex:1; min-width:0; height:40px; padding:0 28px 0 0; border:0;
+          background:transparent; color:var(--primary-text-color); font:inherit;
+          font-size:var(--ha-card-header-font-size, 20px); font-weight:400; cursor:pointer; }
+        .list-select:focus-visible { outline:2px solid var(--primary-color); outline-offset:2px; border-radius:4px; }
         .menu-wrap { position:relative; }
         .menu-toggle { width:40px; height:40px; padding:8px; border:0; border-radius:50%;
           background:transparent; color:var(--primary-text-color); cursor:pointer; }
@@ -437,7 +473,14 @@ class SwipeTodoCard extends HTMLElement {
       </style>
       <ha-card>
         <div class="head">
-          <h2>${esc(title)}</h2>
+          <select class="list-select" aria-label="${esc(this._t("select_list"))}">
+            ${entities
+              .map(
+                (item) =>
+                  `<option value="${esc(item.entity)}" ${item.entity === c.entity ? "selected" : ""}>${esc(item.entity === c.entity ? title : item.name)}</option>`,
+              )
+              .join("")}
+          </select>
           <div class="menu-wrap">
             <button class="menu-toggle" aria-label="${esc(this._t("actions"))}" aria-expanded="false">
               <ha-icon icon="mdi:dots-vertical"></ha-icon>
@@ -459,6 +502,18 @@ class SwipeTodoCard extends HTMLElement {
         ${c.show_completed && done.length ? `<div class="sec" data-flip="sec-done"><span>${esc(this._t("completed", { count: done.length }))}</span><span>${esc(this._t("completed_hint"))}</span></div>${done.map(row).join("")}` : ""}
         <div class="hint" data-flip="hint">${this._canReorder() && open.length ? `${esc(this._t("hold_to_reorder"))} · ` : ""}${esc(this._t("hint"))} · v${STC_VERSION}</div>
       </ha-card>`;
+
+    const listSelect = this.shadowRoot.querySelector(".list-select");
+    listSelect.addEventListener("change", () => {
+      const entity = listSelect.value;
+      if (!entity || entity === this._config.entity) return;
+      this._config = { ...this._config, entity };
+      this._items = [];
+      this._error = null;
+      this._unsubscribe();
+      this._render();
+      this._subscribe();
+    });
 
     const input = this.shadowRoot.querySelector(".add input");
     input.value = keepVal;
