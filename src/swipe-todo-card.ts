@@ -5,6 +5,7 @@
 import type { PropertyValues } from "lit";
 import { builtInTodoCardReady } from "./ha-runtime";
 import { HuiTodoListCard } from "@ha/panels/lovelace/cards/hui-todo-list-card";
+import { HuiTodoListEditor } from "@ha/panels/lovelace/editor/config-elements/hui-todo-list-editor";
 import type { TodoListCardConfig } from "@ha/panels/lovelace/cards/types";
 import type {
   HomeAssistant,
@@ -15,11 +16,14 @@ import "@ha/panels/todo/ha-panel-todo";
 declare const __SWIPE_TODO_VERSION__: string;
 
 const CARD_TAG = "swipe-todo-card";
+const EDITOR_TAG = "swipe-todo-card-editor";
 const PANEL_TAG = "swipe-todo-panel";
 
-// Translations the patch adds to Home Assistant; a stock installation does
-// not have them yet, so the card falls back to these.
-const PATCH_STRINGS: Record<string, Record<string, string>> = {
+// Translations the patch adds to Home Assistant (frontend/src/translations/
+// en.json); a stock installation does not have them yet, so the card and its
+// editor fall back to these.
+type PatchString = string | ((args: Record<string, any>) => string);
+const PATCH_STRINGS: Record<string, Record<string, PatchString>> = {
   "ui.panel.lovelace.cards.todo-list.swipe_complete": {
     en: "Complete",
     de: "Erledigt",
@@ -28,22 +32,55 @@ const PATCH_STRINGS: Record<string, Record<string, string>> = {
     en: "Reactivate",
     de: "Wieder aktiv",
   },
+  "ui.panel.lovelace.cards.todo-list.delete_duplicates": {
+    en: "Delete duplicate items",
+    de: "Doppelte Einträge löschen",
+  },
+  "ui.panel.lovelace.cards.todo-list.delete_duplicates_confirm_title": {
+    en: "Delete duplicate items?",
+    de: "Doppelte Einträge löschen?",
+  },
+  "ui.panel.lovelace.cards.todo-list.delete_duplicates_confirm_text": {
+    en: ({ number }) =>
+      `${number} duplicate ${number === 1 ? "item" : "items"} will be permanently deleted from the to-do list. Active items are kept.`,
+    de: ({ number }) =>
+      `${number} ${number === 1 ? "doppelter Eintrag wird" : "doppelte Einträge werden"} endgültig aus der To-do-Liste gelöscht. Aktive Einträge bleiben erhalten.`,
+  },
+  "ui.panel.lovelace.editor.card.todo-list.swipe_actions": {
+    en: "Swipe actions",
+    de: "Wischaktionen",
+  },
+  "ui.panel.lovelace.editor.card.todo-list.swipe_actions_helper": {
+    en: "Swipe an active item to complete it. Swipe a completed item toward the start to delete it, or toward the end to reactivate it.",
+    de: "Wische einen aktiven Eintrag, um ihn zu erledigen. Wische einen erledigten Eintrag zum Anfang, um ihn zu löschen, oder zum Ende, um ihn wieder zu aktivieren.",
+  },
 };
 
 const WITH_FALLBACKS = Symbol("swipe-todo-fallbacks");
 
-const withPatchStrings = (
-  i18n: HomeAssistantInternationalization
-): HomeAssistantInternationalization => {
-  if (i18n[WITH_FALLBACKS]) return i18n;
-  const language = i18n.language?.split("-")[0] ?? "en";
-  const localize = ((key: string, ...args: unknown[]) =>
-    (i18n.localize as any)(key, ...args) ||
-    PATCH_STRINGS[key]?.[language] ||
-    PATCH_STRINGS[key]?.en ||
-    "") as HomeAssistantInternationalization["localize"];
-  return { ...i18n, localize, [WITH_FALLBACKS]: true } as any;
+type Localize = HomeAssistantInternationalization["localize"];
+
+const withFallbacks = (localize: Localize, language?: string): Localize => {
+  const lang = language?.split("-")[0] ?? "en";
+  return ((key: string, ...args: any[]) => {
+    const translated = (localize as any)(key, ...args);
+    if (translated) return translated;
+    const fallback = PATCH_STRINGS[key]?.[lang] ?? PATCH_STRINGS[key]?.en;
+    if (typeof fallback === "function") return fallback(args[0] ?? {});
+    return fallback ?? "";
+  }) as Localize;
 };
+
+const withPatchStrings = <T extends { localize: Localize; language?: string }>(
+  target: T
+): T =>
+  (target as any)[WITH_FALLBACKS]
+    ? target
+    : ({
+        ...target,
+        localize: withFallbacks(target.localize, target.language),
+        [WITH_FALLBACKS]: true,
+      } as T);
 
 class SwipeTodoCard extends HuiTodoListCard {
   // Swiping is what this card is for; the built-in card keeps it opt-in
@@ -68,13 +105,28 @@ class SwipeTodoCard extends HuiTodoListCard {
     };
   }
 
-  // The built-in editor fits; Home Assistant loads it together with its card
+  // The patched editor; Home Assistant's own one is loaded first because it
+  // brings the form components both of them render with
   public static async getConfigElement() {
     await builtInTodoCardReady;
     const builtIn = customElements.get("hui-todo-list-card") as
       | (typeof HuiTodoListCard & { getConfigElement?: () => Promise<any> })
       | undefined;
-    return builtIn!.getConfigElement!();
+    await builtIn!.getConfigElement!();
+    return document.createElement(EDITOR_TAG);
+  }
+}
+
+// Shows the card's default (swipe actions on) and the patch's labels
+class SwipeTodoCardEditor extends HuiTodoListEditor {
+  public setConfig(config: TodoListCardConfig): void {
+    super.setConfig({ swipe_actions: true, ...config });
+  }
+
+  protected willUpdate(changedProps: PropertyValues): void {
+    if (changedProps.has("hass") && this.hass)
+      this.hass = withPatchStrings(this.hass);
+    super.willUpdate(changedProps);
   }
 }
 
@@ -98,6 +150,7 @@ class SwipeTodoPanel extends PanelBase {
 
 if (!customElements.get(CARD_TAG)) {
   customElements.define("swipe-todo-card", SwipeTodoCard);
+  customElements.define("swipe-todo-card-editor", SwipeTodoCardEditor);
   customElements.define("swipe-todo-panel", SwipeTodoPanel);
   window.customCards = window.customCards || [];
   window.customCards.push({

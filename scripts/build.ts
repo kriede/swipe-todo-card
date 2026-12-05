@@ -99,6 +99,7 @@ const RENAMED_TAGS: Record<string, string> = {
 };
 const OWN_TAGS = new Set([
   `${PREFIX}card`,
+  `${PREFIX}card-editor`,
   `${PREFIX}panel-base`,
   `${PREFIX}panel`,
   ...Object.values(RENAMED_TAGS),
@@ -123,10 +124,7 @@ const SHIMS: Record<string, string> = {
 };
 
 // Original modules that only register elements Home Assistant already provides
-const EMPTY = new Set([
-  "panels/lovelace/cards/hui-card",
-  "panels/lovelace/editor/config-elements/hui-todo-list-editor",
-]);
+const EMPTY = new Set(["panels/lovelace/cards/hui-card"]);
 
 type Transform = [pattern: string, replacement: string];
 const TRANSFORMS: Record<string, Transform[]> = {
@@ -134,6 +132,11 @@ const TRANSFORMS: Record<string, Transform[]> = {
   // built-in tag away from Home Assistant.
   "panels/lovelace/cards/hui-todo-list-card": [
     ['@customElement("hui-todo-list-card")\n', ""],
+  ],
+  // The patched editor (with the swipe actions switch) is subclassed as
+  // swipe-todo-card-editor next to Home Assistant's own.
+  "panels/lovelace/editor/config-elements/hui-todo-list-editor": [
+    ['@customElement("hui-todo-list-card-editor")\n', ""],
   ],
   // The panel is registered under its own tag and shows the swipe card.
   "panels/todo/ha-panel-todo": [
@@ -212,9 +215,10 @@ const haPlugin: esbuild.Plugin = {
       for (const [from, to] of Object.entries(RENAMED_TAGS))
         output = output.split(from).join(to);
       // Lit's @customElement is pre-minified; find its local name via esbuild's
-      // module path comment, then every tag it is applied to.
+      // module path comment, then every tag it is applied to. Modules in an
+      // import cycle are wrapped lazily, so the variable may be declared alone.
       const decorator = output.match(
-        /\/\/ .*[\\/]decorators[\\/]custom-element\.js\r?\nvar (\w+) =/
+        /\/\/ .*[\\/]decorators[\\/]custom-element\.js\r?\nvar (\w+)\s*[=;]/
       )?.[1];
       if (!decorator)
         throw new Error("Lit customElement decorator not found in bundle");

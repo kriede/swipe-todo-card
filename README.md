@@ -62,7 +62,8 @@ entity: todo.shopping_list
 
 The card accepts every option of the built-in `todo-list` card (`title`,
 `hide_completed`, `hide_create`, `hide_section_headers`, `display_order`,
-`item_tap_action`, `due_date_period`, …) and uses the built-in card editor.
+`item_tap_action`, `due_date_period`, …) and uses the patched card editor,
+which adds a **Swipe actions** switch.
 `swipe_actions` defaults to `true`; set it to `false` to get the plain card.
 
 ## Use the panel
@@ -95,6 +96,8 @@ unchanged.
 
 - `hui-todo-list-card.ts` is bundled as is, minus its `@customElement` line,
   and registered as `swipe-todo-card` with `swipe_actions` on by default.
+- `hui-todo-list-editor.ts` (the card editor with the swipe actions switch) is
+  bundled the same way and registered as `swipe-todo-card-editor`.
 - `ha-panel-todo.ts` is bundled as is, registered as `swipe-todo-panel`, with
   its card type changed from `todo-list` to `custom:swipe-todo-card`.
 - Home Assistant components and dialogs are **not** bundled – the running
@@ -125,8 +128,9 @@ another frontend checkout, for example while working on the patch.
 
 ## Notes
 
-- Translations the patch adds (the pill labels) fall back to built-in English
-  and German strings until they ship with Home Assistant.
+- Translations the patch adds (pill labels, delete duplicates, the editor
+  switch) fall back to built-in English and German strings until they ship
+  with Home Assistant.
 - The module is built against the frontend version of the submodule. After
   a Home Assistant update, rebuild from a rebased fork if something looks off.
 - This is a community project, not part of Home Assistant Core.

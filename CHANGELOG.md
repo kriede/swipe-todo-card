@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.2
+
+- The card editor is now the patched one from the fork, with the
+  **Swipe actions** switch.
+- English and German fallbacks for every string the patch adds: delete
+  duplicates (menu, confirmation with plural) and the editor switch.
+
 ## 2.0.1
 
 - Cap the swipe action threshold at 200 CSS pixels on wide lists, preserving

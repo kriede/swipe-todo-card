@@ -10,6 +10,10 @@ var __esm = (fn5, res) => function __init() {
 var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
     for (let key of __getOwnPropNames(from))
@@ -35,250 +39,102 @@ var __decorateClass = (decorators, target, key, kind) => {
   return result;
 };
 
-// ../../node_modules/color-name/index.js
-var require_color_name = __commonJS({
-  "../../node_modules/color-name/index.js"(exports, module) {
-    "use strict";
-    module.exports = {
-      "aliceblue": [240, 248, 255],
-      "antiquewhite": [250, 235, 215],
-      "aqua": [0, 255, 255],
-      "aquamarine": [127, 255, 212],
-      "azure": [240, 255, 255],
-      "beige": [245, 245, 220],
-      "bisque": [255, 228, 196],
-      "black": [0, 0, 0],
-      "blanchedalmond": [255, 235, 205],
-      "blue": [0, 0, 255],
-      "blueviolet": [138, 43, 226],
-      "brown": [165, 42, 42],
-      "burlywood": [222, 184, 135],
-      "cadetblue": [95, 158, 160],
-      "chartreuse": [127, 255, 0],
-      "chocolate": [210, 105, 30],
-      "coral": [255, 127, 80],
-      "cornflowerblue": [100, 149, 237],
-      "cornsilk": [255, 248, 220],
-      "crimson": [220, 20, 60],
-      "cyan": [0, 255, 255],
-      "darkblue": [0, 0, 139],
-      "darkcyan": [0, 139, 139],
-      "darkgoldenrod": [184, 134, 11],
-      "darkgray": [169, 169, 169],
-      "darkgreen": [0, 100, 0],
-      "darkgrey": [169, 169, 169],
-      "darkkhaki": [189, 183, 107],
-      "darkmagenta": [139, 0, 139],
-      "darkolivegreen": [85, 107, 47],
-      "darkorange": [255, 140, 0],
-      "darkorchid": [153, 50, 204],
-      "darkred": [139, 0, 0],
-      "darksalmon": [233, 150, 122],
-      "darkseagreen": [143, 188, 143],
-      "darkslateblue": [72, 61, 139],
-      "darkslategray": [47, 79, 79],
-      "darkslategrey": [47, 79, 79],
-      "darkturquoise": [0, 206, 209],
-      "darkviolet": [148, 0, 211],
-      "deeppink": [255, 20, 147],
-      "deepskyblue": [0, 191, 255],
-      "dimgray": [105, 105, 105],
-      "dimgrey": [105, 105, 105],
-      "dodgerblue": [30, 144, 255],
-      "firebrick": [178, 34, 34],
-      "floralwhite": [255, 250, 240],
-      "forestgreen": [34, 139, 34],
-      "fuchsia": [255, 0, 255],
-      "gainsboro": [220, 220, 220],
-      "ghostwhite": [248, 248, 255],
-      "gold": [255, 215, 0],
-      "goldenrod": [218, 165, 32],
-      "gray": [128, 128, 128],
-      "green": [0, 128, 0],
-      "greenyellow": [173, 255, 47],
-      "grey": [128, 128, 128],
-      "honeydew": [240, 255, 240],
-      "hotpink": [255, 105, 180],
-      "indianred": [205, 92, 92],
-      "indigo": [75, 0, 130],
-      "ivory": [255, 255, 240],
-      "khaki": [240, 230, 140],
-      "lavender": [230, 230, 250],
-      "lavenderblush": [255, 240, 245],
-      "lawngreen": [124, 252, 0],
-      "lemonchiffon": [255, 250, 205],
-      "lightblue": [173, 216, 230],
-      "lightcoral": [240, 128, 128],
-      "lightcyan": [224, 255, 255],
-      "lightgoldenrodyellow": [250, 250, 210],
-      "lightgray": [211, 211, 211],
-      "lightgreen": [144, 238, 144],
-      "lightgrey": [211, 211, 211],
-      "lightpink": [255, 182, 193],
-      "lightsalmon": [255, 160, 122],
-      "lightseagreen": [32, 178, 170],
-      "lightskyblue": [135, 206, 250],
-      "lightslategray": [119, 136, 153],
-      "lightslategrey": [119, 136, 153],
-      "lightsteelblue": [176, 196, 222],
-      "lightyellow": [255, 255, 224],
-      "lime": [0, 255, 0],
-      "limegreen": [50, 205, 50],
-      "linen": [250, 240, 230],
-      "magenta": [255, 0, 255],
-      "maroon": [128, 0, 0],
-      "mediumaquamarine": [102, 205, 170],
-      "mediumblue": [0, 0, 205],
-      "mediumorchid": [186, 85, 211],
-      "mediumpurple": [147, 112, 219],
-      "mediumseagreen": [60, 179, 113],
-      "mediumslateblue": [123, 104, 238],
-      "mediumspringgreen": [0, 250, 154],
-      "mediumturquoise": [72, 209, 204],
-      "mediumvioletred": [199, 21, 133],
-      "midnightblue": [25, 25, 112],
-      "mintcream": [245, 255, 250],
-      "mistyrose": [255, 228, 225],
-      "moccasin": [255, 228, 181],
-      "navajowhite": [255, 222, 173],
-      "navy": [0, 0, 128],
-      "oldlace": [253, 245, 230],
-      "olive": [128, 128, 0],
-      "olivedrab": [107, 142, 35],
-      "orange": [255, 165, 0],
-      "orangered": [255, 69, 0],
-      "orchid": [218, 112, 214],
-      "palegoldenrod": [238, 232, 170],
-      "palegreen": [152, 251, 152],
-      "paleturquoise": [175, 238, 238],
-      "palevioletred": [219, 112, 147],
-      "papayawhip": [255, 239, 213],
-      "peachpuff": [255, 218, 185],
-      "peru": [205, 133, 63],
-      "pink": [255, 192, 203],
-      "plum": [221, 160, 221],
-      "powderblue": [176, 224, 230],
-      "purple": [128, 0, 128],
-      "rebeccapurple": [102, 51, 153],
-      "red": [255, 0, 0],
-      "rosybrown": [188, 143, 143],
-      "royalblue": [65, 105, 225],
-      "saddlebrown": [139, 69, 19],
-      "salmon": [250, 128, 114],
-      "sandybrown": [244, 164, 96],
-      "seagreen": [46, 139, 87],
-      "seashell": [255, 245, 238],
-      "sienna": [160, 82, 45],
-      "silver": [192, 192, 192],
-      "skyblue": [135, 206, 235],
-      "slateblue": [106, 90, 205],
-      "slategray": [112, 128, 144],
-      "slategrey": [112, 128, 144],
-      "snow": [255, 250, 250],
-      "springgreen": [0, 255, 127],
-      "steelblue": [70, 130, 180],
-      "tan": [210, 180, 140],
-      "teal": [0, 128, 128],
-      "thistle": [216, 191, 216],
-      "tomato": [255, 99, 71],
-      "turquoise": [64, 224, 208],
-      "violet": [238, 130, 238],
-      "wheat": [245, 222, 179],
-      "white": [255, 255, 255],
-      "whitesmoke": [245, 245, 245],
-      "yellow": [255, 255, 0],
-      "yellowgreen": [154, 205, 50]
+// src/ha-runtime.ts
+var waitFor, builtInTodoCardReady, dialogLoads, loadBuiltInDialog;
+var init_ha_runtime = __esm({
+  "src/ha-runtime.ts"() {
+    waitFor = (probe, timeoutMs) => new Promise((resolve, reject) => {
+      const started = Date.now();
+      const check = () => {
+        const value = probe();
+        if (value !== void 0) resolve(value);
+        else if (Date.now() - started > timeoutMs)
+          reject(new Error("swipe-todo-card: Home Assistant card helpers did not load"));
+        else setTimeout(check, 50);
+      };
+      check();
+    });
+    builtInTodoCardReady = (async () => {
+      if (customElements.get("hui-todo-list-card")) return;
+      const loadCardHelpers = await waitFor(() => window.loadCardHelpers, 15e3);
+      const helpers = await loadCardHelpers();
+      helpers.createCardElement({ type: "todo-list", entity: "todo.swipe_todo_card" });
+      await customElements.whenDefined("hui-todo-list-card");
+    })();
+    builtInTodoCardReady.catch((err) => console.error(err));
+    dialogLoads = /* @__PURE__ */ new Map();
+    loadBuiltInDialog = (dialogTag, trigger) => {
+      if (customElements.get(dialogTag)) return Promise.resolve();
+      let loading = dialogLoads.get(dialogTag);
+      if (!loading) {
+        loading = (async () => {
+          await builtInTodoCardReady;
+          const probe = document.createElement("hui-todo-list-card");
+          probe.style.display = "none";
+          const imported = new Promise((resolve, reject) => {
+            probe.addEventListener("show-dialog", (ev) => {
+              const detail = ev.detail;
+              if (detail?.dialogTag !== dialogTag) return;
+              ev.stopPropagation();
+              Promise.resolve(detail.dialogImport?.()).then(() => resolve(), reject);
+            });
+            (document.querySelector("home-assistant") ?? document.body).appendChild(
+              probe
+            );
+            try {
+              trigger(probe);
+            } catch (err) {
+              reject(err);
+            } finally {
+              probe.remove();
+            }
+          });
+          await imported;
+          await customElements.whenDefined(dialogTag);
+        })();
+        loading.catch(() => dialogLoads.delete(dialogTag));
+        dialogLoads.set(dialogTag, loading);
+      }
+      return loading;
     };
   }
 });
 
-// stc-empty:panels/lovelace/editor/config-elements/hui-todo-list-editor
-var hui_todo_list_editor_exports = {};
-var init_hui_todo_list_editor = __esm({
-  "stc-empty:panels/lovelace/editor/config-elements/hui-todo-list-editor"() {
-  }
-});
-
-// src/ha-runtime.ts
-var waitFor = (probe, timeoutMs) => new Promise((resolve, reject) => {
-  const started = Date.now();
-  const check = () => {
-    const value = probe();
-    if (value !== void 0) resolve(value);
-    else if (Date.now() - started > timeoutMs)
-      reject(new Error("swipe-todo-card: Home Assistant card helpers did not load"));
-    else setTimeout(check, 50);
-  };
-  check();
-});
-var builtInTodoCardReady = (async () => {
-  if (customElements.get("hui-todo-list-card")) return;
-  const loadCardHelpers = await waitFor(() => window.loadCardHelpers, 15e3);
-  const helpers = await loadCardHelpers();
-  helpers.createCardElement({ type: "todo-list", entity: "todo.swipe_todo_card" });
-  await customElements.whenDefined("hui-todo-list-card");
-})();
-builtInTodoCardReady.catch((err) => console.error(err));
-var dialogLoads = /* @__PURE__ */ new Map();
-var loadBuiltInDialog = (dialogTag, trigger) => {
-  if (customElements.get(dialogTag)) return Promise.resolve();
-  let loading = dialogLoads.get(dialogTag);
-  if (!loading) {
-    loading = (async () => {
-      await builtInTodoCardReady;
-      const probe = document.createElement("hui-todo-list-card");
-      probe.style.display = "none";
-      const imported = new Promise((resolve, reject) => {
-        probe.addEventListener("show-dialog", (ev) => {
-          const detail = ev.detail;
-          if (detail?.dialogTag !== dialogTag) return;
-          ev.stopPropagation();
-          Promise.resolve(detail.dialogImport?.()).then(() => resolve(), reject);
-        });
-        (document.querySelector("home-assistant") ?? document.body).appendChild(
-          probe
-        );
-        try {
-          trigger(probe);
-        } catch (err) {
-          reject(err);
-        } finally {
-          probe.remove();
-        }
-      });
-      await imported;
-      await customElements.whenDefined(dialogTag);
-    })();
-    loading.catch(() => dialogLoads.delete(dialogTag));
-    dialogLoads.set(dialogTag, loading);
-  }
-  return loading;
-};
-
 // ../frontend/node_modules/.pnpm/@mdi+js@7.4.47/node_modules/@mdi/js/mdi.js
-var mdiCheck = "M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z";
-var mdiCheckboxBlankOutline = "M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3M19,5V19H5V5H19Z";
-var mdiChevronDown = "M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z";
-var mdiClock = "M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.9L16.2,16.2Z";
-var mdiCommentProcessingOutline = "M9,22A1,1 0 0,1 8,21V18H4A2,2 0 0,1 2,16V4C2,2.89 2.9,2 4,2H20A2,2 0 0,1 22,4V16A2,2 0 0,1 20,18H13.9L10.2,21.71C10,21.9 9.75,22 9.5,22V22H9M10,16V19.08L13.08,16H20V4H4V16H10M17,11H15V9H17V11M13,11H11V9H13V11M9,11H7V9H9V11Z";
-var mdiContentDuplicate = "M11,17H4A2,2 0 0,1 2,15V3A2,2 0 0,1 4,1H16V3H4V15H11V13L15,16L11,19V17M19,21V7H8V13H6V7A2,2 0 0,1 8,5H19A2,2 0 0,1 21,7V21A2,2 0 0,1 19,23H8A2,2 0 0,1 6,21V19H8V21H19Z";
-var mdiDelete = "M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z";
-var mdiDeleteSweep = "M15,16H19V18H15V16M15,8H22V10H15V8M15,12H21V14H15V12M3,18A2,2 0 0,0 5,20H11A2,2 0 0,0 13,18V8H3V18M14,5H11L10,4H6L5,5H2V7H14V5Z";
-var mdiDotsVertical = "M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";
-var mdiInformationOutline = "M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z";
-var mdiPlus = "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z";
+var mdiCheck, mdiCheckboxBlankOutline, mdiChevronDown, mdiClock, mdiCommentProcessingOutline, mdiContentDuplicate, mdiDelete, mdiDeleteSweep, mdiDotsVertical, mdiGestureTap, mdiInformationOutline, mdiPlus;
+var init_mdi = __esm({
+  "../frontend/node_modules/.pnpm/@mdi+js@7.4.47/node_modules/@mdi/js/mdi.js"() {
+    mdiCheck = "M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z";
+    mdiCheckboxBlankOutline = "M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3M19,5V19H5V5H19Z";
+    mdiChevronDown = "M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z";
+    mdiClock = "M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.9L16.2,16.2Z";
+    mdiCommentProcessingOutline = "M9,22A1,1 0 0,1 8,21V18H4A2,2 0 0,1 2,16V4C2,2.89 2.9,2 4,2H20A2,2 0 0,1 22,4V16A2,2 0 0,1 20,18H13.9L10.2,21.71C10,21.9 9.75,22 9.5,22V22H9M10,16V19.08L13.08,16H20V4H4V16H10M17,11H15V9H17V11M13,11H11V9H13V11M9,11H7V9H9V11Z";
+    mdiContentDuplicate = "M11,17H4A2,2 0 0,1 2,15V3A2,2 0 0,1 4,1H16V3H4V15H11V13L15,16L11,19V17M19,21V7H8V13H6V7A2,2 0 0,1 8,5H19A2,2 0 0,1 21,7V21A2,2 0 0,1 19,23H8A2,2 0 0,1 6,21V19H8V21H19Z";
+    mdiDelete = "M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z";
+    mdiDeleteSweep = "M15,16H19V18H15V16M15,8H22V10H15V8M15,12H21V14H15V12M3,18A2,2 0 0,0 5,20H11A2,2 0 0,0 13,18V8H3V18M14,5H11L10,4H6L5,5H2V7H14V5Z";
+    mdiDotsVertical = "M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";
+    mdiGestureTap = "M10,9A1,1 0 0,1 11,8A1,1 0 0,1 12,9V13.47L13.21,13.6L18.15,15.79C18.68,16.03 19,16.56 19,17.14V21.5C18.97,22.32 18.32,22.97 17.5,23H11C10.62,23 10.26,22.85 10,22.57L5.1,18.37L5.84,17.6C6.03,17.39 6.3,17.28 6.58,17.28H6.8L10,19V9M11,5A4,4 0 0,1 15,9C15,10.5 14.2,11.77 13,12.46V11.24C13.61,10.69 14,9.89 14,9A3,3 0 0,0 11,6A3,3 0 0,0 8,9C8,9.89 8.39,10.69 9,11.24V12.46C7.8,11.77 7,10.5 7,9A4,4 0 0,1 11,5Z";
+    mdiInformationOutline = "M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z";
+    mdiPlus = "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z";
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/constants.js
-var daysInYear = 365.2425;
-var maxTime = Math.pow(10, 8) * 24 * 60 * 60 * 1e3;
-var minTime = -maxTime;
-var secondsInHour = 3600;
-var secondsInDay = secondsInHour * 24;
-var secondsInWeek = secondsInDay * 7;
-var secondsInYear = secondsInDay * daysInYear;
-var secondsInMonth = secondsInYear / 12;
-var secondsInQuarter = secondsInMonth * 3;
-var constructFromSymbol = Symbol.for("constructDateFrom");
+var daysInYear, maxTime, minTime, secondsInHour, secondsInDay, secondsInWeek, secondsInYear, secondsInMonth, secondsInQuarter, constructFromSymbol;
+var init_constants = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/constants.js"() {
+    daysInYear = 365.2425;
+    maxTime = Math.pow(10, 8) * 24 * 60 * 60 * 1e3;
+    minTime = -maxTime;
+    secondsInHour = 3600;
+    secondsInDay = secondsInHour * 24;
+    secondsInWeek = secondsInDay * 7;
+    secondsInYear = secondsInDay * daysInYear;
+    secondsInMonth = secondsInYear / 12;
+    secondsInQuarter = secondsInMonth * 3;
+    constructFromSymbol = Symbol.for("constructDateFrom");
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/constructFrom.js
 function constructFrom(date, value) {
@@ -288,11 +144,21 @@ function constructFrom(date, value) {
   if (date instanceof Date) return new date.constructor(value);
   return new Date(value);
 }
+var init_constructFrom = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/constructFrom.js"() {
+    init_constants();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/toDate.js
 function toDate(argument, context) {
   return constructFrom(context || argument, argument);
 }
+var init_toDate = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/toDate.js"() {
+    init_constructFrom();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addDays.js
 function addDays(date, amount, options) {
@@ -302,6 +168,12 @@ function addDays(date, amount, options) {
   _date.setDate(_date.getDate() + amount);
   return _date;
 }
+var init_addDays = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addDays.js"() {
+    init_constructFrom();
+    init_toDate();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addMonths.js
 function addMonths(date, amount, options) {
@@ -325,12 +197,83 @@ function addMonths(date, amount, options) {
     return _date;
   }
 }
+var init_addMonths = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addMonths.js"() {
+    init_constructFrom();
+    init_toDate();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/add.js
+var init_add = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/add.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSaturday.js
+var init_isSaturday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSaturday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSunday.js
+var init_isSunday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSunday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isWeekend.js
+var init_isWeekend = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isWeekend.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addBusinessDays.js
+var init_addBusinessDays = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addBusinessDays.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addMilliseconds.js
+var init_addMilliseconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addMilliseconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addHours.js
+var init_addHours = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addHours.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/_lib/defaultOptions.js
-var defaultOptions = {};
 function getDefaultOptions() {
   return defaultOptions;
 }
+var defaultOptions;
+var init_defaultOptions = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/_lib/defaultOptions.js"() {
+    defaultOptions = {};
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfWeek.js
+var init_startOfWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfWeek.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfISOWeek.js
+var init_startOfISOWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfISOWeek.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getISOWeekYear.js
+var init_getISOWeekYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getISOWeekYear.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/_lib/normalizeDates.js
 function normalizeDates(context, ...dates) {
@@ -340,6 +283,11 @@ function normalizeDates(context, ...dates) {
   );
   return dates.map(normalize);
 }
+var init_normalizeDates = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/_lib/normalizeDates.js"() {
+    init_constructFrom();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfDay.js
 function startOfDay(date, options) {
@@ -347,16 +295,133 @@ function startOfDay(date, options) {
   _date.setHours(0, 0, 0, 0);
   return _date;
 }
+var init_startOfDay = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfDay.js"() {
+    init_toDate();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarDays.js
+var init_differenceInCalendarDays = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarDays.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfISOWeekYear.js
+var init_startOfISOWeekYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfISOWeekYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setISOWeekYear.js
+var init_setISOWeekYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setISOWeekYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addISOWeekYears.js
+var init_addISOWeekYears = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addISOWeekYears.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addMinutes.js
+var init_addMinutes = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addMinutes.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addQuarters.js
+var init_addQuarters = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addQuarters.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addSeconds.js
+var init_addSeconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addSeconds.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addWeeks.js
 function addWeeks(date, amount, options) {
   return addDays(date, amount * 7, options);
 }
+var init_addWeeks = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addWeeks.js"() {
+    init_addDays();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addYears.js
 function addYears(date, amount, options) {
   return addMonths(date, amount * 12, options);
 }
+var init_addYears = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/addYears.js"() {
+    init_addMonths();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/areIntervalsOverlapping.js
+var init_areIntervalsOverlapping = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/areIntervalsOverlapping.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/max.js
+var init_max = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/max.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/min.js
+var init_min = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/min.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/clamp.js
+var init_clamp = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/clamp.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/closestIndexTo.js
+var init_closestIndexTo = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/closestIndexTo.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/closestTo.js
+var init_closestTo = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/closestTo.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/compareAsc.js
+var init_compareAsc = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/compareAsc.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/compareDesc.js
+var init_compareDesc = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/compareDesc.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/constructNow.js
+var init_constructNow = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/constructNow.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/daysToWeeks.js
+var init_daysToWeeks = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/daysToWeeks.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameDay.js
 function isSameDay(laterDate, earlierDate, options) {
@@ -367,6 +432,108 @@ function isSameDay(laterDate, earlierDate, options) {
   );
   return +startOfDay(dateLeft_) === +startOfDay(dateRight_);
 }
+var init_isSameDay = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameDay.js"() {
+    init_normalizeDates();
+    init_startOfDay();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isDate.js
+var init_isDate = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isDate.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isValid.js
+var init_isValid = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isValid.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInBusinessDays.js
+var init_differenceInBusinessDays = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInBusinessDays.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarISOWeekYears.js
+var init_differenceInCalendarISOWeekYears = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarISOWeekYears.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarISOWeeks.js
+var init_differenceInCalendarISOWeeks = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarISOWeeks.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarMonths.js
+var init_differenceInCalendarMonths = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarMonths.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getQuarter.js
+var init_getQuarter = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getQuarter.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarQuarters.js
+var init_differenceInCalendarQuarters = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarQuarters.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarWeeks.js
+var init_differenceInCalendarWeeks = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarWeeks.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarYears.js
+var init_differenceInCalendarYears = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInCalendarYears.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInDays.js
+var init_differenceInDays = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInDays.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInHours.js
+var init_differenceInHours = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInHours.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subISOWeekYears.js
+var init_subISOWeekYears = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subISOWeekYears.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInISOWeekYears.js
+var init_differenceInISOWeekYears = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInISOWeekYears.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInMilliseconds.js
+var init_differenceInMilliseconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInMilliseconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInMinutes.js
+var init_differenceInMinutes = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInMinutes.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfDay.js
 function endOfDay(date, options) {
@@ -374,6 +541,11 @@ function endOfDay(date, options) {
   _date.setHours(23, 59, 59, 999);
   return _date;
 }
+var init_endOfDay = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfDay.js"() {
+    init_toDate();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfMonth.js
 function endOfMonth(date, options) {
@@ -383,6 +555,107 @@ function endOfMonth(date, options) {
   _date.setHours(23, 59, 59, 999);
   return _date;
 }
+var init_endOfMonth = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfMonth.js"() {
+    init_toDate();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isLastDayOfMonth.js
+var init_isLastDayOfMonth = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isLastDayOfMonth.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInMonths.js
+var init_differenceInMonths = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInMonths.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInQuarters.js
+var init_differenceInQuarters = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInQuarters.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInSeconds.js
+var init_differenceInSeconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInSeconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInWeeks.js
+var init_differenceInWeeks = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInWeeks.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInYears.js
+var init_differenceInYears = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/differenceInYears.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachDayOfInterval.js
+var init_eachDayOfInterval = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachDayOfInterval.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachHourOfInterval.js
+var init_eachHourOfInterval = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachHourOfInterval.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachMinuteOfInterval.js
+var init_eachMinuteOfInterval = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachMinuteOfInterval.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachMonthOfInterval.js
+var init_eachMonthOfInterval = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachMonthOfInterval.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfQuarter.js
+var init_startOfQuarter = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfQuarter.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachQuarterOfInterval.js
+var init_eachQuarterOfInterval = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachQuarterOfInterval.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachWeekOfInterval.js
+var init_eachWeekOfInterval = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachWeekOfInterval.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachWeekendOfInterval.js
+var init_eachWeekendOfInterval = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachWeekendOfInterval.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfMonth.js
+var init_startOfMonth = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfMonth.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachWeekendOfMonth.js
+var init_eachWeekendOfMonth = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachWeekendOfMonth.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfYear.js
 function endOfYear(date, options) {
@@ -392,6 +665,41 @@ function endOfYear(date, options) {
   _date.setHours(23, 59, 59, 999);
   return _date;
 }
+var init_endOfYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfYear.js"() {
+    init_toDate();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfYear.js
+var init_startOfYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachWeekendOfYear.js
+var init_eachWeekendOfYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachWeekendOfYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachYearOfInterval.js
+var init_eachYearOfInterval = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/eachYearOfInterval.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfDecade.js
+var init_endOfDecade = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfDecade.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfHour.js
+var init_endOfHour = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfHour.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfWeek.js
 function endOfWeek(date, options) {
@@ -404,338 +712,1618 @@ function endOfWeek(date, options) {
   _date.setHours(23, 59, 59, 999);
   return _date;
 }
+var init_endOfWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfWeek.js"() {
+    init_defaultOptions();
+    init_toDate();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfISOWeek.js
+var init_endOfISOWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfISOWeek.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfISOWeekYear.js
+var init_endOfISOWeekYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfISOWeekYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfMinute.js
+var init_endOfMinute = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfMinute.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfQuarter.js
+var init_endOfQuarter = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfQuarter.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfSecond.js
+var init_endOfSecond = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfSecond.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfToday.js
+var init_endOfToday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfToday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfTomorrow.js
+var init_endOfTomorrow = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfTomorrow.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfYesterday.js
+var init_endOfYesterday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/endOfYesterday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDayOfYear.js
+var init_getDayOfYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDayOfYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getISOWeek.js
+var init_getISOWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getISOWeek.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getWeekYear.js
+var init_getWeekYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getWeekYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfWeekYear.js
+var init_startOfWeekYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfWeekYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getWeek.js
+var init_getWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getWeek.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/format.js
+var init_format = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/format.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatDistance.js
+var init_formatDistance = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatDistance.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatDistanceStrict.js
+var init_formatDistanceStrict = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatDistanceStrict.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatDistanceToNow.js
+var init_formatDistanceToNow = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatDistanceToNow.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatDistanceToNowStrict.js
+var init_formatDistanceToNowStrict = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatDistanceToNowStrict.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatDuration.js
+var init_formatDuration = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatDuration.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatISO.js
+var init_formatISO = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatISO.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatISO9075.js
+var init_formatISO9075 = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatISO9075.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatISODuration.js
+var init_formatISODuration = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatISODuration.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatRFC3339.js
+var init_formatRFC3339 = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatRFC3339.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatRFC7231.js
+var init_formatRFC7231 = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatRFC7231.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatRelative.js
+var init_formatRelative = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/formatRelative.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/fromUnixTime.js
+var init_fromUnixTime = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/fromUnixTime.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDate.js
+var init_getDate = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDate.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDay.js
+var init_getDay = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDay.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDaysInMonth.js
+var init_getDaysInMonth = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDaysInMonth.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isLeapYear.js
+var init_isLeapYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isLeapYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDaysInYear.js
+var init_getDaysInYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDaysInYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDecade.js
+var init_getDecade = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDecade.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDefaultOptions.js
+var init_getDefaultOptions = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getDefaultOptions.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getHours.js
+var init_getHours = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getHours.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getISODay.js
+var init_getISODay = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getISODay.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getISOWeeksInYear.js
+var init_getISOWeeksInYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getISOWeeksInYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getMilliseconds.js
+var init_getMilliseconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getMilliseconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getMinutes.js
+var init_getMinutes = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getMinutes.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getMonth.js
+var init_getMonth = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getMonth.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getOverlappingDaysInIntervals.js
+var init_getOverlappingDaysInIntervals = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getOverlappingDaysInIntervals.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getSeconds.js
+var init_getSeconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getSeconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getTime.js
+var init_getTime = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getTime.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getUnixTime.js
+var init_getUnixTime = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getUnixTime.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getWeekOfMonth.js
+var init_getWeekOfMonth = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getWeekOfMonth.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfMonth.js
+var init_lastDayOfMonth = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfMonth.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getWeeksInMonth.js
+var init_getWeeksInMonth = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getWeeksInMonth.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getYear.js
+var init_getYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/getYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/hoursToMilliseconds.js
+var init_hoursToMilliseconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/hoursToMilliseconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/hoursToMinutes.js
+var init_hoursToMinutes = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/hoursToMinutes.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/hoursToSeconds.js
+var init_hoursToSeconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/hoursToSeconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/interval.js
+var init_interval = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/interval.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/intervalToDuration.js
+var init_intervalToDuration = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/intervalToDuration.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/intlFormat.js
+var init_intlFormat = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/intlFormat.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/intlFormatDistance.js
+var init_intlFormatDistance = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/intlFormatDistance.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isAfter.js
+var init_isAfter = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isAfter.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isBefore.js
+var init_isBefore = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isBefore.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isEqual.js
+var init_isEqual = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isEqual.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isExists.js
+var init_isExists = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isExists.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isFirstDayOfMonth.js
+var init_isFirstDayOfMonth = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isFirstDayOfMonth.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isFriday.js
+var init_isFriday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isFriday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isFuture.js
+var init_isFuture = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isFuture.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/transpose.js
+var init_transpose = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/transpose.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setWeek.js
+var init_setWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setWeek.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setISOWeek.js
+var init_setISOWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setISOWeek.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setDay.js
+var init_setDay = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setDay.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setISODay.js
+var init_setISODay = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setISODay.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/parse.js
+var init_parse = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/parse.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isMatch.js
+var init_isMatch = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isMatch.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isMonday.js
+var init_isMonday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isMonday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isPast.js
+var init_isPast = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isPast.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfHour.js
+var init_startOfHour = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfHour.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameHour.js
+var init_isSameHour = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameHour.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameWeek.js
+var init_isSameWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameWeek.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameISOWeek.js
+var init_isSameISOWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameISOWeek.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameISOWeekYear.js
+var init_isSameISOWeekYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameISOWeekYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfMinute.js
+var init_startOfMinute = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfMinute.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameMinute.js
+var init_isSameMinute = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameMinute.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameMonth.js
+var init_isSameMonth = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameMonth.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameQuarter.js
+var init_isSameQuarter = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameQuarter.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfSecond.js
+var init_startOfSecond = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfSecond.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameSecond.js
+var init_isSameSecond = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameSecond.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameYear.js
+var init_isSameYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isSameYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisHour.js
+var init_isThisHour = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisHour.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisISOWeek.js
+var init_isThisISOWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisISOWeek.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisMinute.js
+var init_isThisMinute = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisMinute.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisMonth.js
+var init_isThisMonth = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisMonth.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisQuarter.js
+var init_isThisQuarter = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisQuarter.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisSecond.js
+var init_isThisSecond = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisSecond.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisWeek.js
+var init_isThisWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisWeek.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisYear.js
+var init_isThisYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThisYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThursday.js
+var init_isThursday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isThursday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isToday.js
+var init_isToday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isToday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isTomorrow.js
+var init_isTomorrow = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isTomorrow.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isTuesday.js
+var init_isTuesday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isTuesday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isWednesday.js
+var init_isWednesday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isWednesday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isWithinInterval.js
+var init_isWithinInterval = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isWithinInterval.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subDays.js
+var init_subDays = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subDays.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isYesterday.js
+var init_isYesterday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/isYesterday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfDecade.js
+var init_lastDayOfDecade = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfDecade.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfWeek.js
+var init_lastDayOfWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfWeek.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfISOWeek.js
+var init_lastDayOfISOWeek = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfISOWeek.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfISOWeekYear.js
+var init_lastDayOfISOWeekYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfISOWeekYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfQuarter.js
+var init_lastDayOfQuarter = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfQuarter.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfYear.js
+var init_lastDayOfYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lastDayOfYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lightFormat.js
+var init_lightFormat = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/lightFormat.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/milliseconds.js
+var init_milliseconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/milliseconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/millisecondsToHours.js
+var init_millisecondsToHours = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/millisecondsToHours.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/millisecondsToMinutes.js
+var init_millisecondsToMinutes = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/millisecondsToMinutes.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/millisecondsToSeconds.js
+var init_millisecondsToSeconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/millisecondsToSeconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/minutesToHours.js
+var init_minutesToHours = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/minutesToHours.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/minutesToMilliseconds.js
+var init_minutesToMilliseconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/minutesToMilliseconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/minutesToSeconds.js
+var init_minutesToSeconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/minutesToSeconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/monthsToQuarters.js
+var init_monthsToQuarters = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/monthsToQuarters.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/monthsToYears.js
+var init_monthsToYears = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/monthsToYears.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextDay.js
+var init_nextDay = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextDay.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextFriday.js
+var init_nextFriday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextFriday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextMonday.js
+var init_nextMonday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextMonday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextSaturday.js
+var init_nextSaturday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextSaturday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextSunday.js
+var init_nextSunday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextSunday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextThursday.js
+var init_nextThursday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextThursday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextTuesday.js
+var init_nextTuesday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextTuesday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextWednesday.js
+var init_nextWednesday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/nextWednesday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/parseISO.js
+var init_parseISO = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/parseISO.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/parseJSON.js
+var init_parseJSON = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/parseJSON.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousDay.js
+var init_previousDay = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousDay.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousFriday.js
+var init_previousFriday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousFriday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousMonday.js
+var init_previousMonday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousMonday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousSaturday.js
+var init_previousSaturday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousSaturday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousSunday.js
+var init_previousSunday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousSunday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousThursday.js
+var init_previousThursday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousThursday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousTuesday.js
+var init_previousTuesday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousTuesday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousWednesday.js
+var init_previousWednesday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/previousWednesday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/quartersToMonths.js
+var init_quartersToMonths = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/quartersToMonths.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/quartersToYears.js
+var init_quartersToYears = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/quartersToYears.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/roundToNearestHours.js
+var init_roundToNearestHours = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/roundToNearestHours.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/roundToNearestMinutes.js
+var init_roundToNearestMinutes = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/roundToNearestMinutes.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/secondsToHours.js
+var init_secondsToHours = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/secondsToHours.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/secondsToMilliseconds.js
+var init_secondsToMilliseconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/secondsToMilliseconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/secondsToMinutes.js
+var init_secondsToMinutes = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/secondsToMinutes.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setMonth.js
+var init_setMonth = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setMonth.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/set.js
+var init_set = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/set.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setDate.js
+var init_setDate = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setDate.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setDayOfYear.js
+var init_setDayOfYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setDayOfYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setDefaultOptions.js
+var init_setDefaultOptions = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setDefaultOptions.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setHours.js
+var init_setHours = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setHours.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setMilliseconds.js
+var init_setMilliseconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setMilliseconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setMinutes.js
+var init_setMinutes = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setMinutes.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setQuarter.js
+var init_setQuarter = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setQuarter.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setSeconds.js
+var init_setSeconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setSeconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setWeekYear.js
+var init_setWeekYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setWeekYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setYear.js
+var init_setYear = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/setYear.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfDecade.js
+var init_startOfDecade = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfDecade.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfToday.js
+var init_startOfToday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfToday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfTomorrow.js
+var init_startOfTomorrow = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfTomorrow.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfYesterday.js
+var init_startOfYesterday = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/startOfYesterday.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subMonths.js
+var init_subMonths = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subMonths.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/sub.js
+var init_sub = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/sub.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subBusinessDays.js
+var init_subBusinessDays = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subBusinessDays.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subHours.js
+var init_subHours = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subHours.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subMilliseconds.js
+var init_subMilliseconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subMilliseconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subMinutes.js
+var init_subMinutes = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subMinutes.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subQuarters.js
+var init_subQuarters = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subQuarters.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subSeconds.js
+var init_subSeconds = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subSeconds.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subWeeks.js
+var init_subWeeks = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subWeeks.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subYears.js
+var init_subYears = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/subYears.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/weeksToDays.js
+var init_weeksToDays = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/weeksToDays.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/yearsToDays.js
+var init_yearsToDays = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/yearsToDays.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/yearsToMonths.js
+var init_yearsToMonths = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/yearsToMonths.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/yearsToQuarters.js
+var init_yearsToQuarters = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/yearsToQuarters.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/index.js
+var init_date_fns = __esm({
+  "../frontend/node_modules/.pnpm/date-fns@4.4.0/node_modules/date-fns/index.js"() {
+    init_add();
+    init_addBusinessDays();
+    init_addDays();
+    init_addHours();
+    init_addISOWeekYears();
+    init_addMilliseconds();
+    init_addMinutes();
+    init_addMonths();
+    init_addQuarters();
+    init_addSeconds();
+    init_addWeeks();
+    init_addYears();
+    init_areIntervalsOverlapping();
+    init_clamp();
+    init_closestIndexTo();
+    init_closestTo();
+    init_compareAsc();
+    init_compareDesc();
+    init_constructFrom();
+    init_constructNow();
+    init_daysToWeeks();
+    init_differenceInBusinessDays();
+    init_differenceInCalendarDays();
+    init_differenceInCalendarISOWeekYears();
+    init_differenceInCalendarISOWeeks();
+    init_differenceInCalendarMonths();
+    init_differenceInCalendarQuarters();
+    init_differenceInCalendarWeeks();
+    init_differenceInCalendarYears();
+    init_differenceInDays();
+    init_differenceInHours();
+    init_differenceInISOWeekYears();
+    init_differenceInMilliseconds();
+    init_differenceInMinutes();
+    init_differenceInMonths();
+    init_differenceInQuarters();
+    init_differenceInSeconds();
+    init_differenceInWeeks();
+    init_differenceInYears();
+    init_eachDayOfInterval();
+    init_eachHourOfInterval();
+    init_eachMinuteOfInterval();
+    init_eachMonthOfInterval();
+    init_eachQuarterOfInterval();
+    init_eachWeekOfInterval();
+    init_eachWeekendOfInterval();
+    init_eachWeekendOfMonth();
+    init_eachWeekendOfYear();
+    init_eachYearOfInterval();
+    init_endOfDay();
+    init_endOfDecade();
+    init_endOfHour();
+    init_endOfISOWeek();
+    init_endOfISOWeekYear();
+    init_endOfMinute();
+    init_endOfMonth();
+    init_endOfQuarter();
+    init_endOfSecond();
+    init_endOfToday();
+    init_endOfTomorrow();
+    init_endOfWeek();
+    init_endOfYear();
+    init_endOfYesterday();
+    init_format();
+    init_formatDistance();
+    init_formatDistanceStrict();
+    init_formatDistanceToNow();
+    init_formatDistanceToNowStrict();
+    init_formatDuration();
+    init_formatISO();
+    init_formatISO9075();
+    init_formatISODuration();
+    init_formatRFC3339();
+    init_formatRFC7231();
+    init_formatRelative();
+    init_fromUnixTime();
+    init_getDate();
+    init_getDay();
+    init_getDayOfYear();
+    init_getDaysInMonth();
+    init_getDaysInYear();
+    init_getDecade();
+    init_getDefaultOptions();
+    init_getHours();
+    init_getISODay();
+    init_getISOWeek();
+    init_getISOWeekYear();
+    init_getISOWeeksInYear();
+    init_getMilliseconds();
+    init_getMinutes();
+    init_getMonth();
+    init_getOverlappingDaysInIntervals();
+    init_getQuarter();
+    init_getSeconds();
+    init_getTime();
+    init_getUnixTime();
+    init_getWeek();
+    init_getWeekOfMonth();
+    init_getWeekYear();
+    init_getWeeksInMonth();
+    init_getYear();
+    init_hoursToMilliseconds();
+    init_hoursToMinutes();
+    init_hoursToSeconds();
+    init_interval();
+    init_intervalToDuration();
+    init_intlFormat();
+    init_intlFormatDistance();
+    init_isAfter();
+    init_isBefore();
+    init_isDate();
+    init_isEqual();
+    init_isExists();
+    init_isFirstDayOfMonth();
+    init_isFriday();
+    init_isFuture();
+    init_isLastDayOfMonth();
+    init_isLeapYear();
+    init_isMatch();
+    init_isMonday();
+    init_isPast();
+    init_isSameDay();
+    init_isSameHour();
+    init_isSameISOWeek();
+    init_isSameISOWeekYear();
+    init_isSameMinute();
+    init_isSameMonth();
+    init_isSameQuarter();
+    init_isSameSecond();
+    init_isSameWeek();
+    init_isSameYear();
+    init_isSaturday();
+    init_isSunday();
+    init_isThisHour();
+    init_isThisISOWeek();
+    init_isThisMinute();
+    init_isThisMonth();
+    init_isThisQuarter();
+    init_isThisSecond();
+    init_isThisWeek();
+    init_isThisYear();
+    init_isThursday();
+    init_isToday();
+    init_isTomorrow();
+    init_isTuesday();
+    init_isValid();
+    init_isWednesday();
+    init_isWeekend();
+    init_isWithinInterval();
+    init_isYesterday();
+    init_lastDayOfDecade();
+    init_lastDayOfISOWeek();
+    init_lastDayOfISOWeekYear();
+    init_lastDayOfMonth();
+    init_lastDayOfQuarter();
+    init_lastDayOfWeek();
+    init_lastDayOfYear();
+    init_lightFormat();
+    init_max();
+    init_milliseconds();
+    init_millisecondsToHours();
+    init_millisecondsToMinutes();
+    init_millisecondsToSeconds();
+    init_min();
+    init_minutesToHours();
+    init_minutesToMilliseconds();
+    init_minutesToSeconds();
+    init_monthsToQuarters();
+    init_monthsToYears();
+    init_nextDay();
+    init_nextFriday();
+    init_nextMonday();
+    init_nextSaturday();
+    init_nextSunday();
+    init_nextThursday();
+    init_nextTuesday();
+    init_nextWednesday();
+    init_parse();
+    init_parseISO();
+    init_parseJSON();
+    init_previousDay();
+    init_previousFriday();
+    init_previousMonday();
+    init_previousSaturday();
+    init_previousSunday();
+    init_previousThursday();
+    init_previousTuesday();
+    init_previousWednesday();
+    init_quartersToMonths();
+    init_quartersToYears();
+    init_roundToNearestHours();
+    init_roundToNearestMinutes();
+    init_secondsToHours();
+    init_secondsToMilliseconds();
+    init_secondsToMinutes();
+    init_set();
+    init_setDate();
+    init_setDay();
+    init_setDayOfYear();
+    init_setDefaultOptions();
+    init_setHours();
+    init_setISODay();
+    init_setISOWeek();
+    init_setISOWeekYear();
+    init_setMilliseconds();
+    init_setMinutes();
+    init_setMonth();
+    init_setQuarter();
+    init_setSeconds();
+    init_setWeek();
+    init_setWeekYear();
+    init_setYear();
+    init_startOfDay();
+    init_startOfDecade();
+    init_startOfHour();
+    init_startOfISOWeek();
+    init_startOfISOWeekYear();
+    init_startOfMinute();
+    init_startOfMonth();
+    init_startOfQuarter();
+    init_startOfSecond();
+    init_startOfToday();
+    init_startOfTomorrow();
+    init_startOfWeek();
+    init_startOfWeekYear();
+    init_startOfYear();
+    init_startOfYesterday();
+    init_sub();
+    init_subBusinessDays();
+    init_subDays();
+    init_subHours();
+    init_subISOWeekYears();
+    init_subMilliseconds();
+    init_subMinutes();
+    init_subMonths();
+    init_subQuarters();
+    init_subSeconds();
+    init_subWeeks();
+    init_subYears();
+    init_toDate();
+    init_transpose();
+    init_weeksToDays();
+    init_yearsToDays();
+    init_yearsToMonths();
+    init_yearsToQuarters();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/lit-html.js
-var t = globalThis;
-var i = (t8) => t8;
-var s = t.trustedTypes;
-var e = s ? s.createPolicy("lit-html", { createHTML: (t8) => t8 }) : void 0;
-var h = "$lit$";
-var o = `lit$${Math.random().toFixed(9).slice(2)}$`;
-var n = "?" + o;
-var r = `<${n}>`;
-var l = document;
-var c = () => l.createComment("");
-var a = (t8) => null === t8 || "object" != typeof t8 && "function" != typeof t8;
-var u = Array.isArray;
-var d = (t8) => u(t8) || "function" == typeof t8?.[Symbol.iterator];
-var f = "[ 	\n\f\r]";
-var v = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g;
-var _ = /-->/g;
-var m = />/g;
-var p = RegExp(`>|${f}(?:([^\\s"'>=/]+)(${f}*=${f}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g");
-var g = /'/g;
-var $ = /"/g;
-var y = /^(?:script|style|textarea|title)$/i;
-var x = (t8) => (i10, ...s9) => ({ _$litType$: t8, strings: i10, values: s9 });
-var b = x(1);
-var w = x(2);
-var T = x(3);
-var E = Symbol.for("lit-noChange");
-var A = Symbol.for("lit-nothing");
-var C = /* @__PURE__ */ new WeakMap();
-var P = l.createTreeWalker(l, 129);
 function V(t8, i10) {
   if (!u(t8) || !t8.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return void 0 !== e ? e.createHTML(i10) : i10;
 }
-var N = (t8, i10) => {
-  const s9 = t8.length - 1, e14 = [];
-  let n9, l4 = 2 === i10 ? "<svg>" : 3 === i10 ? "<math>" : "", c9 = v;
-  for (let i11 = 0; i11 < s9; i11++) {
-    const s10 = t8[i11];
-    let a4, u6, d4 = -1, f7 = 0;
-    for (; f7 < s10.length && (c9.lastIndex = f7, u6 = c9.exec(s10), null !== u6); ) f7 = c9.lastIndex, c9 === v ? "!--" === u6[1] ? c9 = _ : void 0 !== u6[1] ? c9 = m : void 0 !== u6[2] ? (y.test(u6[2]) && (n9 = RegExp("</" + u6[2], "g")), c9 = p) : void 0 !== u6[3] && (c9 = p) : c9 === p ? ">" === u6[0] ? (c9 = n9 ?? v, d4 = -1) : void 0 === u6[1] ? d4 = -2 : (d4 = c9.lastIndex - u6[2].length, a4 = u6[1], c9 = void 0 === u6[3] ? p : '"' === u6[3] ? $ : g) : c9 === $ || c9 === g ? c9 = p : c9 === _ || c9 === m ? c9 = v : (c9 = p, n9 = void 0);
-    const x3 = c9 === p && t8[i11 + 1].startsWith("/>") ? " " : "";
-    l4 += c9 === v ? s10 + r : d4 >= 0 ? (e14.push(a4), s10.slice(0, d4) + h + s10.slice(d4) + o + x3) : s10 + o + (-2 === d4 ? i11 : x3);
-  }
-  return [V(t8, l4 + (t8[s9] || "<?>") + (2 === i10 ? "</svg>" : 3 === i10 ? "</math>" : "")), e14];
-};
-var S = class _S {
-  constructor({ strings: t8, _$litType$: i10 }, e14) {
-    let r11;
-    this.parts = [];
-    let l4 = 0, a4 = 0;
-    const u6 = t8.length - 1, d4 = this.parts, [f7, v4] = N(t8, i10);
-    if (this.el = _S.createElement(f7, e14), P.currentNode = this.el.content, 2 === i10 || 3 === i10) {
-      const t9 = this.el.content.firstChild;
-      t9.replaceWith(...t9.childNodes);
-    }
-    for (; null !== (r11 = P.nextNode()) && d4.length < u6; ) {
-      if (1 === r11.nodeType) {
-        if (r11.hasAttributes()) for (const t9 of r11.getAttributeNames()) if (t9.endsWith(h)) {
-          const i11 = v4[a4++], s9 = r11.getAttribute(t9).split(o), e15 = /([.?@])?(.*)/.exec(i11);
-          d4.push({ type: 1, index: l4, name: e15[2], strings: s9, ctor: "." === e15[1] ? I : "?" === e15[1] ? L : "@" === e15[1] ? z : H }), r11.removeAttribute(t9);
-        } else t9.startsWith(o) && (d4.push({ type: 6, index: l4 }), r11.removeAttribute(t9));
-        if (y.test(r11.tagName)) {
-          const t9 = r11.textContent.split(o), i11 = t9.length - 1;
-          if (i11 > 0) {
-            r11.textContent = s ? s.emptyScript : "";
-            for (let s9 = 0; s9 < i11; s9++) r11.append(t9[s9], c()), P.nextNode(), d4.push({ type: 2, index: ++l4 });
-            r11.append(t9[i11], c());
-          }
-        }
-      } else if (8 === r11.nodeType) if (r11.data === n) d4.push({ type: 2, index: l4 });
-      else {
-        let t9 = -1;
-        for (; -1 !== (t9 = r11.data.indexOf(o, t9 + 1)); ) d4.push({ type: 7, index: l4 }), t9 += o.length - 1;
-      }
-      l4++;
-    }
-  }
-  static createElement(t8, i10) {
-    const s9 = l.createElement("template");
-    return s9.innerHTML = t8, s9;
-  }
-};
 function M(t8, i10, s9 = t8, e14) {
   if (i10 === E) return i10;
   let h7 = void 0 !== e14 ? s9._$Co?.[e14] : s9._$Cl;
   const o10 = a(i10) ? void 0 : i10._$litDirective$;
   return h7?.constructor !== o10 && (h7?._$AO?.(false), void 0 === o10 ? h7 = void 0 : (h7 = new o10(t8), h7._$AT(t8, s9, e14)), void 0 !== e14 ? (s9._$Co ??= [])[e14] = h7 : s9._$Cl = h7), void 0 !== h7 && (i10 = M(t8, h7._$AS(t8, i10.values), h7, e14)), i10;
 }
-var R = class {
-  constructor(t8, i10) {
-    this._$AV = [], this._$AN = void 0, this._$AD = t8, this._$AM = i10;
-  }
-  get parentNode() {
-    return this._$AM.parentNode;
-  }
-  get _$AU() {
-    return this._$AM._$AU;
-  }
-  u(t8) {
-    const { el: { content: i10 }, parts: s9 } = this._$AD, e14 = (t8?.creationScope ?? l).importNode(i10, true);
-    P.currentNode = e14;
-    let h7 = P.nextNode(), o10 = 0, n9 = 0, r11 = s9[0];
-    for (; void 0 !== r11; ) {
-      if (o10 === r11.index) {
-        let i11;
-        2 === r11.type ? i11 = new k(h7, h7.nextSibling, this, t8) : 1 === r11.type ? i11 = new r11.ctor(h7, r11.name, r11.strings, this, t8) : 6 === r11.type && (i11 = new Z(h7, this, t8)), this._$AV.push(i11), r11 = s9[++n9];
+var t, i, s, e, h, o, n, r, l, c, a, u, d, f, v, _, m, p, g, $, y, x, b, w, T, E, A, C, P, N, S, R, k, H, I, L, z, Z, j, B, D;
+var init_lit_html = __esm({
+  "../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/lit-html.js"() {
+    t = globalThis;
+    i = (t8) => t8;
+    s = t.trustedTypes;
+    e = s ? s.createPolicy("lit-html", { createHTML: (t8) => t8 }) : void 0;
+    h = "$lit$";
+    o = `lit$${Math.random().toFixed(9).slice(2)}$`;
+    n = "?" + o;
+    r = `<${n}>`;
+    l = document;
+    c = () => l.createComment("");
+    a = (t8) => null === t8 || "object" != typeof t8 && "function" != typeof t8;
+    u = Array.isArray;
+    d = (t8) => u(t8) || "function" == typeof t8?.[Symbol.iterator];
+    f = "[ 	\n\f\r]";
+    v = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g;
+    _ = /-->/g;
+    m = />/g;
+    p = RegExp(`>|${f}(?:([^\\s"'>=/]+)(${f}*=${f}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g");
+    g = /'/g;
+    $ = /"/g;
+    y = /^(?:script|style|textarea|title)$/i;
+    x = (t8) => (i10, ...s9) => ({ _$litType$: t8, strings: i10, values: s9 });
+    b = x(1);
+    w = x(2);
+    T = x(3);
+    E = Symbol.for("lit-noChange");
+    A = Symbol.for("lit-nothing");
+    C = /* @__PURE__ */ new WeakMap();
+    P = l.createTreeWalker(l, 129);
+    N = (t8, i10) => {
+      const s9 = t8.length - 1, e14 = [];
+      let n9, l4 = 2 === i10 ? "<svg>" : 3 === i10 ? "<math>" : "", c9 = v;
+      for (let i11 = 0; i11 < s9; i11++) {
+        const s10 = t8[i11];
+        let a4, u6, d4 = -1, f7 = 0;
+        for (; f7 < s10.length && (c9.lastIndex = f7, u6 = c9.exec(s10), null !== u6); ) f7 = c9.lastIndex, c9 === v ? "!--" === u6[1] ? c9 = _ : void 0 !== u6[1] ? c9 = m : void 0 !== u6[2] ? (y.test(u6[2]) && (n9 = RegExp("</" + u6[2], "g")), c9 = p) : void 0 !== u6[3] && (c9 = p) : c9 === p ? ">" === u6[0] ? (c9 = n9 ?? v, d4 = -1) : void 0 === u6[1] ? d4 = -2 : (d4 = c9.lastIndex - u6[2].length, a4 = u6[1], c9 = void 0 === u6[3] ? p : '"' === u6[3] ? $ : g) : c9 === $ || c9 === g ? c9 = p : c9 === _ || c9 === m ? c9 = v : (c9 = p, n9 = void 0);
+        const x3 = c9 === p && t8[i11 + 1].startsWith("/>") ? " " : "";
+        l4 += c9 === v ? s10 + r : d4 >= 0 ? (e14.push(a4), s10.slice(0, d4) + h + s10.slice(d4) + o + x3) : s10 + o + (-2 === d4 ? i11 : x3);
       }
-      o10 !== r11?.index && (h7 = P.nextNode(), o10++);
-    }
-    return P.currentNode = l, e14;
+      return [V(t8, l4 + (t8[s9] || "<?>") + (2 === i10 ? "</svg>" : 3 === i10 ? "</math>" : "")), e14];
+    };
+    S = class _S {
+      constructor({ strings: t8, _$litType$: i10 }, e14) {
+        let r11;
+        this.parts = [];
+        let l4 = 0, a4 = 0;
+        const u6 = t8.length - 1, d4 = this.parts, [f7, v4] = N(t8, i10);
+        if (this.el = _S.createElement(f7, e14), P.currentNode = this.el.content, 2 === i10 || 3 === i10) {
+          const t9 = this.el.content.firstChild;
+          t9.replaceWith(...t9.childNodes);
+        }
+        for (; null !== (r11 = P.nextNode()) && d4.length < u6; ) {
+          if (1 === r11.nodeType) {
+            if (r11.hasAttributes()) for (const t9 of r11.getAttributeNames()) if (t9.endsWith(h)) {
+              const i11 = v4[a4++], s9 = r11.getAttribute(t9).split(o), e15 = /([.?@])?(.*)/.exec(i11);
+              d4.push({ type: 1, index: l4, name: e15[2], strings: s9, ctor: "." === e15[1] ? I : "?" === e15[1] ? L : "@" === e15[1] ? z : H }), r11.removeAttribute(t9);
+            } else t9.startsWith(o) && (d4.push({ type: 6, index: l4 }), r11.removeAttribute(t9));
+            if (y.test(r11.tagName)) {
+              const t9 = r11.textContent.split(o), i11 = t9.length - 1;
+              if (i11 > 0) {
+                r11.textContent = s ? s.emptyScript : "";
+                for (let s9 = 0; s9 < i11; s9++) r11.append(t9[s9], c()), P.nextNode(), d4.push({ type: 2, index: ++l4 });
+                r11.append(t9[i11], c());
+              }
+            }
+          } else if (8 === r11.nodeType) if (r11.data === n) d4.push({ type: 2, index: l4 });
+          else {
+            let t9 = -1;
+            for (; -1 !== (t9 = r11.data.indexOf(o, t9 + 1)); ) d4.push({ type: 7, index: l4 }), t9 += o.length - 1;
+          }
+          l4++;
+        }
+      }
+      static createElement(t8, i10) {
+        const s9 = l.createElement("template");
+        return s9.innerHTML = t8, s9;
+      }
+    };
+    R = class {
+      constructor(t8, i10) {
+        this._$AV = [], this._$AN = void 0, this._$AD = t8, this._$AM = i10;
+      }
+      get parentNode() {
+        return this._$AM.parentNode;
+      }
+      get _$AU() {
+        return this._$AM._$AU;
+      }
+      u(t8) {
+        const { el: { content: i10 }, parts: s9 } = this._$AD, e14 = (t8?.creationScope ?? l).importNode(i10, true);
+        P.currentNode = e14;
+        let h7 = P.nextNode(), o10 = 0, n9 = 0, r11 = s9[0];
+        for (; void 0 !== r11; ) {
+          if (o10 === r11.index) {
+            let i11;
+            2 === r11.type ? i11 = new k(h7, h7.nextSibling, this, t8) : 1 === r11.type ? i11 = new r11.ctor(h7, r11.name, r11.strings, this, t8) : 6 === r11.type && (i11 = new Z(h7, this, t8)), this._$AV.push(i11), r11 = s9[++n9];
+          }
+          o10 !== r11?.index && (h7 = P.nextNode(), o10++);
+        }
+        return P.currentNode = l, e14;
+      }
+      p(t8) {
+        let i10 = 0;
+        for (const s9 of this._$AV) void 0 !== s9 && (void 0 !== s9.strings ? (s9._$AI(t8, s9, i10), i10 += s9.strings.length - 2) : s9._$AI(t8[i10])), i10++;
+      }
+    };
+    k = class _k {
+      get _$AU() {
+        return this._$AM?._$AU ?? this._$Cv;
+      }
+      constructor(t8, i10, s9, e14) {
+        this.type = 2, this._$AH = A, this._$AN = void 0, this._$AA = t8, this._$AB = i10, this._$AM = s9, this.options = e14, this._$Cv = e14?.isConnected ?? true;
+      }
+      get parentNode() {
+        let t8 = this._$AA.parentNode;
+        const i10 = this._$AM;
+        return void 0 !== i10 && 11 === t8?.nodeType && (t8 = i10.parentNode), t8;
+      }
+      get startNode() {
+        return this._$AA;
+      }
+      get endNode() {
+        return this._$AB;
+      }
+      _$AI(t8, i10 = this) {
+        t8 = M(this, t8, i10), a(t8) ? t8 === A || null == t8 || "" === t8 ? (this._$AH !== A && this._$AR(), this._$AH = A) : t8 !== this._$AH && t8 !== E && this._(t8) : void 0 !== t8._$litType$ ? this.$(t8) : void 0 !== t8.nodeType ? this.T(t8) : d(t8) ? this.k(t8) : this._(t8);
+      }
+      O(t8) {
+        return this._$AA.parentNode.insertBefore(t8, this._$AB);
+      }
+      T(t8) {
+        this._$AH !== t8 && (this._$AR(), this._$AH = this.O(t8));
+      }
+      _(t8) {
+        this._$AH !== A && a(this._$AH) ? this._$AA.nextSibling.data = t8 : this.T(l.createTextNode(t8)), this._$AH = t8;
+      }
+      $(t8) {
+        const { values: i10, _$litType$: s9 } = t8, e14 = "number" == typeof s9 ? this._$AC(t8) : (void 0 === s9.el && (s9.el = S.createElement(V(s9.h, s9.h[0]), this.options)), s9);
+        if (this._$AH?._$AD === e14) this._$AH.p(i10);
+        else {
+          const t9 = new R(e14, this), s10 = t9.u(this.options);
+          t9.p(i10), this.T(s10), this._$AH = t9;
+        }
+      }
+      _$AC(t8) {
+        let i10 = C.get(t8.strings);
+        return void 0 === i10 && C.set(t8.strings, i10 = new S(t8)), i10;
+      }
+      k(t8) {
+        u(this._$AH) || (this._$AH = [], this._$AR());
+        const i10 = this._$AH;
+        let s9, e14 = 0;
+        for (const h7 of t8) e14 === i10.length ? i10.push(s9 = new _k(this.O(c()), this.O(c()), this, this.options)) : s9 = i10[e14], s9._$AI(h7), e14++;
+        e14 < i10.length && (this._$AR(s9 && s9._$AB.nextSibling, e14), i10.length = e14);
+      }
+      _$AR(t8 = this._$AA.nextSibling, s9) {
+        for (this._$AP?.(false, true, s9); t8 !== this._$AB; ) {
+          const s10 = i(t8).nextSibling;
+          i(t8).remove(), t8 = s10;
+        }
+      }
+      setConnected(t8) {
+        void 0 === this._$AM && (this._$Cv = t8, this._$AP?.(t8));
+      }
+    };
+    H = class {
+      get tagName() {
+        return this.element.tagName;
+      }
+      get _$AU() {
+        return this._$AM._$AU;
+      }
+      constructor(t8, i10, s9, e14, h7) {
+        this.type = 1, this._$AH = A, this._$AN = void 0, this.element = t8, this.name = i10, this._$AM = e14, this.options = h7, s9.length > 2 || "" !== s9[0] || "" !== s9[1] ? (this._$AH = Array(s9.length - 1).fill(new String()), this.strings = s9) : this._$AH = A;
+      }
+      _$AI(t8, i10 = this, s9, e14) {
+        const h7 = this.strings;
+        let o10 = false;
+        if (void 0 === h7) t8 = M(this, t8, i10, 0), o10 = !a(t8) || t8 !== this._$AH && t8 !== E, o10 && (this._$AH = t8);
+        else {
+          const e15 = t8;
+          let n9, r11;
+          for (t8 = h7[0], n9 = 0; n9 < h7.length - 1; n9++) r11 = M(this, e15[s9 + n9], i10, n9), r11 === E && (r11 = this._$AH[n9]), o10 ||= !a(r11) || r11 !== this._$AH[n9], r11 === A ? t8 = A : t8 !== A && (t8 += (r11 ?? "") + h7[n9 + 1]), this._$AH[n9] = r11;
+        }
+        o10 && !e14 && this.j(t8);
+      }
+      j(t8) {
+        t8 === A ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t8 ?? "");
+      }
+    };
+    I = class extends H {
+      constructor() {
+        super(...arguments), this.type = 3;
+      }
+      j(t8) {
+        this.element[this.name] = t8 === A ? void 0 : t8;
+      }
+    };
+    L = class extends H {
+      constructor() {
+        super(...arguments), this.type = 4;
+      }
+      j(t8) {
+        this.element.toggleAttribute(this.name, !!t8 && t8 !== A);
+      }
+    };
+    z = class extends H {
+      constructor(t8, i10, s9, e14, h7) {
+        super(t8, i10, s9, e14, h7), this.type = 5;
+      }
+      _$AI(t8, i10 = this) {
+        if ((t8 = M(this, t8, i10, 0) ?? A) === E) return;
+        const s9 = this._$AH, e14 = t8 === A && s9 !== A || t8.capture !== s9.capture || t8.once !== s9.once || t8.passive !== s9.passive, h7 = t8 !== A && (s9 === A || e14);
+        e14 && this.element.removeEventListener(this.name, this, s9), h7 && this.element.addEventListener(this.name, this, t8), this._$AH = t8;
+      }
+      handleEvent(t8) {
+        "function" == typeof this._$AH ? this._$AH.call(this.options?.host ?? this.element, t8) : this._$AH.handleEvent(t8);
+      }
+    };
+    Z = class {
+      constructor(t8, i10, s9) {
+        this.element = t8, this.type = 6, this._$AN = void 0, this._$AM = i10, this.options = s9;
+      }
+      get _$AU() {
+        return this._$AM._$AU;
+      }
+      _$AI(t8) {
+        M(this, t8);
+      }
+    };
+    j = { M: h, P: o, A: n, C: 1, L: N, R, D: d, V: M, I: k, H, N: L, U: z, B: I, F: Z };
+    B = t.litHtmlPolyfillSupport;
+    B?.(S, k), (t.litHtmlVersions ??= []).push("3.3.3");
+    D = (t8, i10, s9) => {
+      const e14 = s9?.renderBefore ?? i10;
+      let h7 = e14._$litPart$;
+      if (void 0 === h7) {
+        const t9 = s9?.renderBefore ?? null;
+        e14._$litPart$ = h7 = new k(i10.insertBefore(c(), t9), t9, void 0, s9 ?? {});
+      }
+      return h7._$AI(t8), h7;
+    };
   }
-  p(t8) {
-    let i10 = 0;
-    for (const s9 of this._$AV) void 0 !== s9 && (void 0 !== s9.strings ? (s9._$AI(t8, s9, i10), i10 += s9.strings.length - 2) : s9._$AI(t8[i10])), i10++;
+});
+
+// ../frontend/node_modules/.pnpm/lit@3.3.3/node_modules/lit/html.js
+var init_html = __esm({
+  "../frontend/node_modules/.pnpm/lit@3.3.3/node_modules/lit/html.js"() {
+    init_lit_html();
   }
-};
-var k = class _k {
-  get _$AU() {
-    return this._$AM?._$AU ?? this._$Cv;
-  }
-  constructor(t8, i10, s9, e14) {
-    this.type = 2, this._$AH = A, this._$AN = void 0, this._$AA = t8, this._$AB = i10, this._$AM = s9, this.options = e14, this._$Cv = e14?.isConnected ?? true;
-  }
-  get parentNode() {
-    let t8 = this._$AA.parentNode;
-    const i10 = this._$AM;
-    return void 0 !== i10 && 11 === t8?.nodeType && (t8 = i10.parentNode), t8;
-  }
-  get startNode() {
-    return this._$AA;
-  }
-  get endNode() {
-    return this._$AB;
-  }
-  _$AI(t8, i10 = this) {
-    t8 = M(this, t8, i10), a(t8) ? t8 === A || null == t8 || "" === t8 ? (this._$AH !== A && this._$AR(), this._$AH = A) : t8 !== this._$AH && t8 !== E && this._(t8) : void 0 !== t8._$litType$ ? this.$(t8) : void 0 !== t8.nodeType ? this.T(t8) : d(t8) ? this.k(t8) : this._(t8);
-  }
-  O(t8) {
-    return this._$AA.parentNode.insertBefore(t8, this._$AB);
-  }
-  T(t8) {
-    this._$AH !== t8 && (this._$AR(), this._$AH = this.O(t8));
-  }
-  _(t8) {
-    this._$AH !== A && a(this._$AH) ? this._$AA.nextSibling.data = t8 : this.T(l.createTextNode(t8)), this._$AH = t8;
-  }
-  $(t8) {
-    const { values: i10, _$litType$: s9 } = t8, e14 = "number" == typeof s9 ? this._$AC(t8) : (void 0 === s9.el && (s9.el = S.createElement(V(s9.h, s9.h[0]), this.options)), s9);
-    if (this._$AH?._$AD === e14) this._$AH.p(i10);
-    else {
-      const t9 = new R(e14, this), s10 = t9.u(this.options);
-      t9.p(i10), this.T(s10), this._$AH = t9;
-    }
-  }
-  _$AC(t8) {
-    let i10 = C.get(t8.strings);
-    return void 0 === i10 && C.set(t8.strings, i10 = new S(t8)), i10;
-  }
-  k(t8) {
-    u(this._$AH) || (this._$AH = [], this._$AR());
-    const i10 = this._$AH;
-    let s9, e14 = 0;
-    for (const h7 of t8) e14 === i10.length ? i10.push(s9 = new _k(this.O(c()), this.O(c()), this, this.options)) : s9 = i10[e14], s9._$AI(h7), e14++;
-    e14 < i10.length && (this._$AR(s9 && s9._$AB.nextSibling, e14), i10.length = e14);
-  }
-  _$AR(t8 = this._$AA.nextSibling, s9) {
-    for (this._$AP?.(false, true, s9); t8 !== this._$AB; ) {
-      const s10 = i(t8).nextSibling;
-      i(t8).remove(), t8 = s10;
-    }
-  }
-  setConnected(t8) {
-    void 0 === this._$AM && (this._$Cv = t8, this._$AP?.(t8));
-  }
-};
-var H = class {
-  get tagName() {
-    return this.element.tagName;
-  }
-  get _$AU() {
-    return this._$AM._$AU;
-  }
-  constructor(t8, i10, s9, e14, h7) {
-    this.type = 1, this._$AH = A, this._$AN = void 0, this.element = t8, this.name = i10, this._$AM = e14, this.options = h7, s9.length > 2 || "" !== s9[0] || "" !== s9[1] ? (this._$AH = Array(s9.length - 1).fill(new String()), this.strings = s9) : this._$AH = A;
-  }
-  _$AI(t8, i10 = this, s9, e14) {
-    const h7 = this.strings;
-    let o10 = false;
-    if (void 0 === h7) t8 = M(this, t8, i10, 0), o10 = !a(t8) || t8 !== this._$AH && t8 !== E, o10 && (this._$AH = t8);
-    else {
-      const e15 = t8;
-      let n9, r11;
-      for (t8 = h7[0], n9 = 0; n9 < h7.length - 1; n9++) r11 = M(this, e15[s9 + n9], i10, n9), r11 === E && (r11 = this._$AH[n9]), o10 ||= !a(r11) || r11 !== this._$AH[n9], r11 === A ? t8 = A : t8 !== A && (t8 += (r11 ?? "") + h7[n9 + 1]), this._$AH[n9] = r11;
-    }
-    o10 && !e14 && this.j(t8);
-  }
-  j(t8) {
-    t8 === A ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t8 ?? "");
-  }
-};
-var I = class extends H {
-  constructor() {
-    super(...arguments), this.type = 3;
-  }
-  j(t8) {
-    this.element[this.name] = t8 === A ? void 0 : t8;
-  }
-};
-var L = class extends H {
-  constructor() {
-    super(...arguments), this.type = 4;
-  }
-  j(t8) {
-    this.element.toggleAttribute(this.name, !!t8 && t8 !== A);
-  }
-};
-var z = class extends H {
-  constructor(t8, i10, s9, e14, h7) {
-    super(t8, i10, s9, e14, h7), this.type = 5;
-  }
-  _$AI(t8, i10 = this) {
-    if ((t8 = M(this, t8, i10, 0) ?? A) === E) return;
-    const s9 = this._$AH, e14 = t8 === A && s9 !== A || t8.capture !== s9.capture || t8.once !== s9.once || t8.passive !== s9.passive, h7 = t8 !== A && (s9 === A || e14);
-    e14 && this.element.removeEventListener(this.name, this, s9), h7 && this.element.addEventListener(this.name, this, t8), this._$AH = t8;
-  }
-  handleEvent(t8) {
-    "function" == typeof this._$AH ? this._$AH.call(this.options?.host ?? this.element, t8) : this._$AH.handleEvent(t8);
-  }
-};
-var Z = class {
-  constructor(t8, i10, s9) {
-    this.element = t8, this.type = 6, this._$AN = void 0, this._$AM = i10, this.options = s9;
-  }
-  get _$AU() {
-    return this._$AM._$AU;
-  }
-  _$AI(t8) {
-    M(this, t8);
-  }
-};
-var j = { M: h, P: o, A: n, C: 1, L: N, R, D: d, V: M, I: k, H, N: L, U: z, B: I, F: Z };
-var B = t.litHtmlPolyfillSupport;
-B?.(S, k), (t.litHtmlVersions ??= []).push("3.3.3");
-var D = (t8, i10, s9) => {
-  const e14 = s9?.renderBefore ?? i10;
-  let h7 = e14._$litPart$;
-  if (void 0 === h7) {
-    const t9 = s9?.renderBefore ?? null;
-    e14._$litPart$ = h7 = new k(i10.insertBefore(c(), t9), t9, void 0, s9 ?? {});
-  }
-  return h7._$AI(t8), h7;
-};
+});
 
 // ../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/directive.js
-var t2 = { ATTRIBUTE: 1, CHILD: 2, PROPERTY: 3, BOOLEAN_ATTRIBUTE: 4, EVENT: 5, ELEMENT: 6 };
-var e2 = (t8) => (...e14) => ({ _$litDirective$: t8, values: e14 });
-var i2 = class {
-  constructor(t8) {
+var t2, e2, i2;
+var init_directive = __esm({
+  "../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/directive.js"() {
+    t2 = { ATTRIBUTE: 1, CHILD: 2, PROPERTY: 3, BOOLEAN_ATTRIBUTE: 4, EVENT: 5, ELEMENT: 6 };
+    e2 = (t8) => (...e14) => ({ _$litDirective$: t8, values: e14 });
+    i2 = class {
+      constructor(t8) {
+      }
+      get _$AU() {
+        return this._$AM._$AU;
+      }
+      _$AT(t8, e14, i10) {
+        this._$Ct = t8, this._$AM = e14, this._$Ci = i10;
+      }
+      _$AS(t8, e14) {
+        return this.update(t8, e14);
+      }
+      update(t8, e14) {
+        return this.render(...e14);
+      }
+    };
   }
-  get _$AU() {
-    return this._$AM._$AU;
+});
+
+// ../frontend/node_modules/.pnpm/lit@3.3.3/node_modules/lit/directive.js
+var init_directive2 = __esm({
+  "../frontend/node_modules/.pnpm/lit@3.3.3/node_modules/lit/directive.js"() {
+    init_directive();
   }
-  _$AT(t8, e14, i10) {
-    this._$Ct = t8, this._$AM = e14, this._$Ci = i10;
-  }
-  _$AS(t8, e14) {
-    return this.update(t8, e14);
-  }
-  update(t8, e14) {
-    return this.render(...e14);
-  }
-};
+});
 
 // ../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/directive-helpers.js
-var { I: t3 } = j;
-var i3 = (o10) => o10;
-var r2 = (o10) => void 0 === o10.strings;
-var s2 = () => document.createComment("");
-var v2 = (o10, n9, e14) => {
-  const l4 = o10._$AA.parentNode, d4 = void 0 === n9 ? o10._$AB : n9._$AA;
-  if (void 0 === e14) {
-    const i10 = l4.insertBefore(s2(), d4), n10 = l4.insertBefore(s2(), d4);
-    e14 = new t3(i10, n10, o10, o10.options);
-  } else {
-    const t8 = e14._$AB.nextSibling, n10 = e14._$AM, c9 = n10 !== o10;
-    if (c9) {
-      let t9;
-      e14._$AQ?.(o10), e14._$AM = o10, void 0 !== e14._$AP && (t9 = o10._$AU) !== n10._$AU && e14._$AP(t9);
-    }
-    if (t8 !== d4 || c9) {
-      let o11 = e14._$AA;
-      for (; o11 !== t8; ) {
-        const t9 = i3(o11).nextSibling;
-        i3(l4).insertBefore(o11, d4), o11 = t9;
+var t3, i3, r2, s2, v2, u2, m2, p2, M2, h2;
+var init_directive_helpers = __esm({
+  "../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/directive-helpers.js"() {
+    init_lit_html();
+    ({ I: t3 } = j);
+    i3 = (o10) => o10;
+    r2 = (o10) => void 0 === o10.strings;
+    s2 = () => document.createComment("");
+    v2 = (o10, n9, e14) => {
+      const l4 = o10._$AA.parentNode, d4 = void 0 === n9 ? o10._$AB : n9._$AA;
+      if (void 0 === e14) {
+        const i10 = l4.insertBefore(s2(), d4), n10 = l4.insertBefore(s2(), d4);
+        e14 = new t3(i10, n10, o10, o10.options);
+      } else {
+        const t8 = e14._$AB.nextSibling, n10 = e14._$AM, c9 = n10 !== o10;
+        if (c9) {
+          let t9;
+          e14._$AQ?.(o10), e14._$AM = o10, void 0 !== e14._$AP && (t9 = o10._$AU) !== n10._$AU && e14._$AP(t9);
+        }
+        if (t8 !== d4 || c9) {
+          let o11 = e14._$AA;
+          for (; o11 !== t8; ) {
+            const t9 = i3(o11).nextSibling;
+            i3(l4).insertBefore(o11, d4), o11 = t9;
+          }
+        }
       }
-    }
+      return e14;
+    };
+    u2 = (o10, t8, i10 = o10) => (o10._$AI(t8, i10), o10);
+    m2 = {};
+    p2 = (o10, t8 = m2) => o10._$AH = t8;
+    M2 = (o10) => o10._$AH;
+    h2 = (o10) => {
+      o10._$AR(), o10._$AA.remove();
+    };
   }
-  return e14;
-};
-var u2 = (o10, t8, i10 = o10) => (o10._$AI(t8, i10), o10);
-var m2 = {};
-var p2 = (o10, t8 = m2) => o10._$AH = t8;
-var M2 = (o10) => o10._$AH;
-var h2 = (o10) => {
-  o10._$AR(), o10._$AA.remove();
-};
+});
 
 // ../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/async-directive.js
-var s3 = (i10, t8) => {
-  const e14 = i10._$AN;
-  if (void 0 === e14) return false;
-  for (const i11 of e14) i11._$AO?.(t8, false), s3(i11, t8);
-  return true;
-};
-var o2 = (i10) => {
-  let t8, e14;
-  do {
-    if (void 0 === (t8 = i10._$AM)) break;
-    e14 = t8._$AN, e14.delete(i10), i10 = t8;
-  } while (0 === e14?.size);
-};
-var r3 = (i10) => {
-  for (let t8; t8 = i10._$AM; i10 = t8) {
-    let e14 = t8._$AN;
-    if (void 0 === e14) t8._$AN = e14 = /* @__PURE__ */ new Set();
-    else if (e14.has(i10)) break;
-    e14.add(i10), c2(t8);
-  }
-};
 function h3(i10) {
   void 0 !== this._$AN ? (o2(this), this._$AM = i10, r3(this)) : this._$AM = i10;
 }
@@ -745,639 +2333,770 @@ function n2(i10, t8 = false, e14 = 0) {
   else null != r11 && (s3(r11, false), o2(r11));
   else s3(this, i10);
 }
-var c2 = (i10) => {
-  i10.type == t2.CHILD && (i10._$AP ??= n2, i10._$AQ ??= h3);
-};
-var f2 = class extends i2 {
-  constructor() {
-    super(...arguments), this._$AN = void 0;
-  }
-  _$AT(i10, t8, e14) {
-    super._$AT(i10, t8, e14), r3(this), this.isConnected = i10._$AU;
-  }
-  _$AO(i10, t8 = true) {
-    i10 !== this.isConnected && (this.isConnected = i10, i10 ? this.reconnected?.() : this.disconnected?.()), t8 && (s3(this, i10), o2(this));
-  }
-  setValue(t8) {
-    if (r2(this._$Ct)) this._$Ct._$AI(t8, this);
-    else {
-      const i10 = [...this._$Ct._$AH];
-      i10[this._$Ci] = t8, this._$Ct._$AI(i10, this, 0);
-    }
-  }
-  disconnected() {
-  }
-  reconnected() {
-  }
-};
-
-// ../frontend/node_modules/.pnpm/@lit-labs+motion@1.1.0/node_modules/@lit-labs/motion/animate-controller.js
-var i4 = /* @__PURE__ */ new WeakMap();
-var t4 = class {
-  constructor(t8, s9) {
-    this.startPaused = false, this.disabled = false, this.clients = /* @__PURE__ */ new Set(), this.pendingComplete = false, this.host = t8, this.defaultOptions = s9.defaultOptions || {}, this.startPaused = !!s9.startPaused, this.disabled = !!s9.disabled, this.onComplete = s9.onComplete, i4.set(this.host, this);
-  }
-  async add(i10) {
-    this.clients.add(i10), this.startPaused && i10.webAnimation?.pause(), this.pendingComplete = true, await i10.finished, this.pendingComplete && !this.isAnimating && (this.pendingComplete = false, this.onComplete?.());
-  }
-  remove(i10) {
-    this.clients.delete(i10);
-  }
-  pause() {
-    this.clients.forEach((i10) => i10.webAnimation?.pause());
-  }
-  play() {
-    this.clients.forEach((i10) => i10.webAnimation?.play());
-  }
-  cancel() {
-    this.clients.forEach((i10) => i10.webAnimation?.cancel()), this.clients.clear();
-  }
-  finish() {
-    this.clients.forEach((i10) => i10.webAnimation?.finish()), this.clients.clear();
-  }
-  togglePlay() {
-    this.isPlaying ? this.pause() : this.play();
-  }
-  get isAnimating() {
-    return this.clients.size > 0;
-  }
-  get isPlaying() {
-    return Array.from(this.clients).some((i10) => "running" === i10.webAnimation?.playState);
-  }
-  async finished() {
-    await Promise.all(Array.from(this.clients).map((i10) => i10.finished));
-  }
-};
-
-// ../frontend/node_modules/.pnpm/@lit-labs+motion@1.1.0/node_modules/@lit-labs/motion/animate.js
-var o3 = 0;
-var r4 = /* @__PURE__ */ new Map();
-var n3 = /* @__PURE__ */ new WeakSet();
-var a2 = () => new Promise((t8) => requestAnimationFrame(t8));
-var v3 = [{ opacity: 0 }, { opacity: 1 }];
-var g2 = (t8, i10) => {
-  const s9 = t8 - i10;
-  return 0 === s9 ? void 0 : s9;
-};
-var w2 = (t8, i10) => {
-  const s9 = t8 / i10;
-  return 1 === s9 ? void 0 : s9;
-};
-var N2 = { left: (t8, i10) => {
-  const s9 = g2(t8, i10);
-  return { value: s9, transform: null == s9 || isNaN(s9) ? void 0 : `translateX(${s9}px)` };
-}, top: (t8, i10) => {
-  const s9 = g2(t8, i10);
-  return { value: s9, transform: null == s9 || isNaN(s9) ? void 0 : `translateY(${s9}px)` };
-}, width: (t8, i10) => {
-  let s9;
-  0 === i10 && (i10 = 1, s9 = { width: "1px" });
-  const e14 = w2(t8, i10);
-  return { value: e14, overrideFrom: s9, transform: null == e14 || isNaN(e14) ? void 0 : `scaleX(${e14})` };
-}, height: (t8, i10) => {
-  let s9;
-  0 === i10 && (i10 = 1, s9 = { height: "1px" });
-  const e14 = w2(t8, i10);
-  return { value: e14, overrideFrom: s9, transform: null == e14 || isNaN(e14) ? void 0 : `scaleY(${e14})` };
-} };
-var A2 = { duration: 333, easing: "ease-in-out" };
-var b2 = ["left", "top", "width", "height", "opacity", "color", "background"];
-var j2 = /* @__PURE__ */ new WeakMap();
-var x2 = class extends f2 {
-  constructor(t8) {
-    if (super(t8), this.t = false, this.i = null, this.o = null, this.h = true, this.shouldLog = false, t8.type === t2.CHILD) throw Error("The `animate` directive must be used in attribute position.");
-    this.createFinished();
-  }
-  createFinished() {
-    this.resolveFinished?.(), this.finished = new Promise((t8) => {
-      this.l = t8;
-    });
-  }
-  async resolveFinished() {
-    this.l?.(), this.l = void 0;
-  }
-  render(i10) {
-    return A;
-  }
-  getController() {
-    return i4.get(this.u);
-  }
-  isDisabled() {
-    return this.options.disabled || this.getController()?.disabled;
-  }
-  update(t8, [i10]) {
-    const s9 = void 0 === this.u;
-    return s9 && (this.u = t8.options?.host, this.u.addController(this), this.u.updateComplete.then((t9) => this.t = true), this.element = t8.element, j2.set(this.element, this)), this.optionsOrCallback = i10, (s9 || "function" != typeof i10) && this.m(i10), this.render(i10);
-  }
-  m(t8) {
-    t8 = t8 ?? {};
-    const i10 = this.getController();
-    void 0 !== i10 && ((t8 = { ...i10.defaultOptions, ...t8 }).keyframeOptions = { ...i10.defaultOptions.keyframeOptions, ...t8.keyframeOptions }), t8.properties ??= b2, this.options = t8;
-  }
-  p() {
-    const t8 = {}, i10 = this.element.getBoundingClientRect(), s9 = getComputedStyle(this.element);
-    return this.options.properties.forEach((e14) => {
-      const h7 = i10[e14] ?? (N2[e14] ? void 0 : s9[e14]), o10 = Number(h7);
-      t8[e14] = isNaN(o10) ? h7 + "" : o10;
-    }), t8;
-  }
-  v() {
-    let t8, i10 = true;
-    return this.options.guard && (t8 = this.options.guard(), i10 = ((t9, i11) => {
-      if (Array.isArray(t9)) {
-        if (Array.isArray(i11) && i11.length === t9.length && t9.every((t10, s9) => t10 === i11[s9])) return false;
-      } else if (i11 === t9) return false;
+var s3, o2, r3, c2, f2;
+var init_async_directive = __esm({
+  "../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/async-directive.js"() {
+    init_directive_helpers();
+    init_directive();
+    init_directive();
+    s3 = (i10, t8) => {
+      const e14 = i10._$AN;
+      if (void 0 === e14) return false;
+      for (const i11 of e14) i11._$AO?.(t8, false), s3(i11, t8);
       return true;
-    })(t8, this._)), this.h = this.t && !this.isDisabled() && !this.isAnimating() && i10 && this.element.isConnected, this.h && (this._ = Array.isArray(t8) ? Array.from(t8) : t8), this.h;
-  }
-  hostUpdate() {
-    "function" == typeof this.optionsOrCallback && this.m(this.optionsOrCallback()), this.v() && (this.A = this.p(), this.i = this.i ?? this.element.parentNode, this.o = this.element.nextSibling);
-  }
-  async hostUpdated() {
-    if (!this.h || !this.element.isConnected || this.options.skipInitial && !this.isHostRendered) return;
-    let t8;
-    this.prepare(), await a2;
-    const i10 = this.P(), s9 = this.V(this.options.keyframeOptions, i10), e14 = this.p();
-    if (void 0 !== this.A) {
-      const { from: s10, to: h7 } = this.O(this.A, e14, i10);
-      this.log("measured", [this.A, e14, s10, h7]), t8 = this.calculateKeyframes(s10, h7);
-    } else {
-      const s10 = r4.get(this.options.inId);
-      if (s10) {
-        r4.delete(this.options.inId);
-        const { from: h7, to: n9 } = this.O(s10, e14, i10);
-        t8 = this.calculateKeyframes(h7, n9), t8 = this.options.in ? [{ ...this.options.in[0], ...t8[0] }, ...this.options.in.slice(1), t8[1]] : t8, o3++, t8.forEach((t9) => t9.zIndex = o3);
-      } else this.options.in && (t8 = [...this.options.in, {}]);
-    }
-    this.animate(t8, s9);
-  }
-  resetStyles() {
-    void 0 !== this.j && (this.element.setAttribute("style", this.j ?? ""), this.j = void 0);
-  }
-  commitStyles() {
-    this.j = this.element.getAttribute("style"), this.webAnimation?.commitStyles(), this.webAnimation?.cancel();
-  }
-  reconnected() {
-  }
-  async disconnected() {
-    if (!this.h) return;
-    if (void 0 !== this.options.id && r4.set(this.options.id, this.A), void 0 === this.options.out) return;
-    if (this.prepare(), await a2(), this.i?.isConnected) {
-      const t9 = this.o && this.o.parentNode === this.i ? this.o : null;
-      if (this.i.insertBefore(this.element, t9), this.options.stabilizeOut) {
-        const t10 = this.p();
-        this.log("stabilizing out");
-        const i10 = this.A.left - t10.left, s9 = this.A.top - t10.top;
-        !("static" === getComputedStyle(this.element).position) || 0 === i10 && 0 === s9 || (this.element.style.position = "relative"), 0 !== i10 && (this.element.style.left = i10 + "px"), 0 !== s9 && (this.element.style.top = s9 + "px");
+    };
+    o2 = (i10) => {
+      let t8, e14;
+      do {
+        if (void 0 === (t8 = i10._$AM)) break;
+        e14 = t8._$AN, e14.delete(i10), i10 = t8;
+      } while (0 === e14?.size);
+    };
+    r3 = (i10) => {
+      for (let t8; t8 = i10._$AM; i10 = t8) {
+        let e14 = t8._$AN;
+        if (void 0 === e14) t8._$AN = e14 = /* @__PURE__ */ new Set();
+        else if (e14.has(i10)) break;
+        e14.add(i10), c2(t8);
       }
-    }
-    const t8 = this.V(this.options.keyframeOptions);
-    await this.animate(this.options.out, t8), this.element.remove();
-  }
-  prepare() {
-    this.createFinished();
-  }
-  start() {
-    this.options.onStart?.(this);
-  }
-  didFinish(t8) {
-    t8 && this.options.onComplete?.(this), this.A = void 0, this.animatingProperties = void 0, this.frames = void 0, this.resolveFinished();
-  }
-  P() {
-    const t8 = [];
-    for (let i10 = this.element.parentNode; i10; i10 = i10?.parentNode) {
-      const s9 = j2.get(i10);
-      s9 && !s9.isDisabled() && s9 && t8.push(s9);
-    }
-    return t8;
-  }
-  get isHostRendered() {
-    const t8 = n3.has(this.u);
-    return t8 || this.u.updateComplete.then(() => {
-      n3.add(this.u);
-    }), t8;
-  }
-  V(t8, i10 = this.P()) {
-    const s9 = { ...A2 };
-    return i10.forEach((t9) => Object.assign(s9, t9.options.keyframeOptions)), Object.assign(s9, t8), s9;
-  }
-  O(t8, i10, s9) {
-    t8 = { ...t8 }, i10 = { ...i10 };
-    const e14 = s9.map((t9) => t9.animatingProperties).filter((t9) => void 0 !== t9);
-    let h7 = 1, o10 = 1;
-    return e14.length > 0 && (e14.forEach((t9) => {
-      t9.width && (h7 /= t9.width), t9.height && (o10 /= t9.height);
-    }), void 0 !== t8.left && void 0 !== i10.left && (t8.left = h7 * t8.left, i10.left = h7 * i10.left), void 0 !== t8.top && void 0 !== i10.top && (t8.top = o10 * t8.top, i10.top = o10 * i10.top)), { from: t8, to: i10 };
-  }
-  calculateKeyframes(t8, i10, s9 = false) {
-    const e14 = {}, h7 = {};
-    let o10 = false;
-    const r11 = {};
-    for (const s10 in i10) {
-      const n9 = t8[s10], a4 = i10[s10];
-      if (s10 in N2) {
-        const t9 = N2[s10];
-        if (void 0 === n9 || void 0 === a4) continue;
-        const i11 = t9(n9, a4);
-        void 0 !== i11.transform && (r11[s10] = i11.value, o10 = true, e14.transform = `${e14.transform ?? ""} ${i11.transform}`, void 0 !== i11.overrideFrom && Object.assign(e14, i11.overrideFrom));
-      } else n9 !== a4 && void 0 !== n9 && void 0 !== a4 && (o10 = true, e14[s10] = n9, h7[s10] = a4);
-    }
-    return e14.transformOrigin = h7.transformOrigin = s9 ? "center center" : "top left", this.animatingProperties = r11, o10 ? [e14, h7] : void 0;
-  }
-  async animate(t8, i10 = this.options.keyframeOptions) {
-    this.start(), this.frames = t8;
-    let s9 = false;
-    if (!this.isAnimating() && !this.isDisabled() && (this.options.onFrames && (this.frames = t8 = this.options.onFrames(this), this.log("modified frames", t8)), void 0 !== t8)) {
-      this.log("animate", [t8, i10]), s9 = true, this.webAnimation = this.element.animate(t8, i10);
-      const e14 = this.getController();
-      e14?.add(this);
-      try {
-        await this.webAnimation.finished;
-      } catch (t9) {
+    };
+    c2 = (i10) => {
+      i10.type == t2.CHILD && (i10._$AP ??= n2, i10._$AQ ??= h3);
+    };
+    f2 = class extends i2 {
+      constructor() {
+        super(...arguments), this._$AN = void 0;
       }
-      e14?.remove(this);
-    }
-    return this.didFinish(s9), s9;
-  }
-  isAnimating() {
-    return "running" === this.webAnimation?.playState || this.webAnimation?.pending;
-  }
-  log(t8, i10) {
-    this.shouldLog && !this.isDisabled() && console.log(t8, this.options.id, i10);
-  }
-};
-var F = e2(x2);
-
-// ../frontend/node_modules/.pnpm/@lit-labs+motion@1.1.0/node_modules/@lit-labs/motion/position.js
-var r5 = ["top", "right", "bottom", "left"];
-var e3 = class extends f2 {
-  constructor(t8) {
-    if (super(t8), t8.type !== t2.ELEMENT) throw Error("The `position` directive must be used in attribute position.");
-  }
-  render(i10, s9) {
-    return A;
-  }
-  update(t8, [i10, s9]) {
-    return void 0 === this.u && (this.u = t8.options?.host, this.u.addController(this)), this.C = t8.element, this.N = i10, this.S = s9 ?? ["left", "top", "width", "height"], this.render(i10, s9);
-  }
-  hostUpdated() {
-    this.F();
-  }
-  F() {
-    const t8 = "function" == typeof this.N ? this.N() : this.N?.value, i10 = t8.offsetParent;
-    if (void 0 === t8 || !i10) return;
-    const s9 = t8.getBoundingClientRect(), o10 = i10.getBoundingClientRect();
-    this.S?.forEach((t9) => {
-      const i11 = r5.includes(t9) ? s9[t9] - o10[t9] : s9[t9];
-      this.C.style[t9] = i11 + "px";
-    });
-  }
-};
-var h4 = e2(e3);
-
-// ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/css-tag.js
-var t5 = globalThis;
-var e4 = t5.ShadowRoot && (void 0 === t5.ShadyCSS || t5.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype;
-var s4 = Symbol();
-var o4 = /* @__PURE__ */ new WeakMap();
-var n4 = class {
-  constructor(t8, e14, o10) {
-    if (this._$cssResult$ = true, o10 !== s4) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
-    this.cssText = t8, this.t = e14;
-  }
-  get styleSheet() {
-    let t8 = this.o;
-    const s9 = this.t;
-    if (e4 && void 0 === t8) {
-      const e14 = void 0 !== s9 && 1 === s9.length;
-      e14 && (t8 = o4.get(s9)), void 0 === t8 && ((this.o = t8 = new CSSStyleSheet()).replaceSync(this.cssText), e14 && o4.set(s9, t8));
-    }
-    return t8;
-  }
-  toString() {
-    return this.cssText;
-  }
-};
-var r6 = (t8) => new n4("string" == typeof t8 ? t8 : t8 + "", void 0, s4);
-var i5 = (t8, ...e14) => {
-  const o10 = 1 === t8.length ? t8[0] : e14.reduce((e15, s9, o11) => e15 + ((t9) => {
-    if (true === t9._$cssResult$) return t9.cssText;
-    if ("number" == typeof t9) return t9;
-    throw Error("Value passed to 'css' function must be a 'css' function result: " + t9 + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-  })(s9) + t8[o11 + 1], t8[0]);
-  return new n4(o10, t8, s4);
-};
-var S2 = (s9, o10) => {
-  if (e4) s9.adoptedStyleSheets = o10.map((t8) => t8 instanceof CSSStyleSheet ? t8 : t8.styleSheet);
-  else for (const e14 of o10) {
-    const o11 = document.createElement("style"), n9 = t5.litNonce;
-    void 0 !== n9 && o11.setAttribute("nonce", n9), o11.textContent = e14.cssText, s9.appendChild(o11);
-  }
-};
-var c4 = e4 ? (t8) => t8 : (t8) => t8 instanceof CSSStyleSheet ? ((t9) => {
-  let e14 = "";
-  for (const s9 of t9.cssRules) e14 += s9.cssText;
-  return r6(e14);
-})(t8) : t8;
-
-// ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/reactive-element.js
-var { is: i6, defineProperty: e5, getOwnPropertyDescriptor: h5, getOwnPropertyNames: r7, getOwnPropertySymbols: o5, getPrototypeOf: n5 } = Object;
-var a3 = globalThis;
-var c5 = a3.trustedTypes;
-var l3 = c5 ? c5.emptyScript : "";
-var p4 = a3.reactiveElementPolyfillSupport;
-var d3 = (t8, s9) => t8;
-var u4 = { toAttribute(t8, s9) {
-  switch (s9) {
-    case Boolean:
-      t8 = t8 ? l3 : null;
-      break;
-    case Object:
-    case Array:
-      t8 = null == t8 ? t8 : JSON.stringify(t8);
-  }
-  return t8;
-}, fromAttribute(t8, s9) {
-  let i10 = t8;
-  switch (s9) {
-    case Boolean:
-      i10 = null !== t8;
-      break;
-    case Number:
-      i10 = null === t8 ? null : Number(t8);
-      break;
-    case Object:
-    case Array:
-      try {
-        i10 = JSON.parse(t8);
-      } catch (t9) {
-        i10 = null;
+      _$AT(i10, t8, e14) {
+        super._$AT(i10, t8, e14), r3(this), this.isConnected = i10._$AU;
       }
-  }
-  return i10;
-} };
-var f4 = (t8, s9) => !i6(t8, s9);
-var b3 = { attribute: true, type: String, converter: u4, reflect: false, useDefault: false, hasChanged: f4 };
-Symbol.metadata ??= Symbol("metadata"), a3.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-var y3 = class extends HTMLElement {
-  static addInitializer(t8) {
-    this._$Ei(), (this.l ??= []).push(t8);
-  }
-  static get observedAttributes() {
-    return this.finalize(), this._$Eh && [...this._$Eh.keys()];
-  }
-  static createProperty(t8, s9 = b3) {
-    if (s9.state && (s9.attribute = false), this._$Ei(), this.prototype.hasOwnProperty(t8) && ((s9 = Object.create(s9)).wrapped = true), this.elementProperties.set(t8, s9), !s9.noAccessor) {
-      const i10 = Symbol(), h7 = this.getPropertyDescriptor(t8, i10, s9);
-      void 0 !== h7 && e5(this.prototype, t8, h7);
-    }
-  }
-  static getPropertyDescriptor(t8, s9, i10) {
-    const { get: e14, set: r11 } = h5(this.prototype, t8) ?? { get() {
-      return this[s9];
-    }, set(t9) {
-      this[s9] = t9;
-    } };
-    return { get: e14, set(s10) {
-      const h7 = e14?.call(this);
-      r11?.call(this, s10), this.requestUpdate(t8, h7, i10);
-    }, configurable: true, enumerable: true };
-  }
-  static getPropertyOptions(t8) {
-    return this.elementProperties.get(t8) ?? b3;
-  }
-  static _$Ei() {
-    if (this.hasOwnProperty(d3("elementProperties"))) return;
-    const t8 = n5(this);
-    t8.finalize(), void 0 !== t8.l && (this.l = [...t8.l]), this.elementProperties = new Map(t8.elementProperties);
-  }
-  static finalize() {
-    if (this.hasOwnProperty(d3("finalized"))) return;
-    if (this.finalized = true, this._$Ei(), this.hasOwnProperty(d3("properties"))) {
-      const t9 = this.properties, s9 = [...r7(t9), ...o5(t9)];
-      for (const i10 of s9) this.createProperty(i10, t9[i10]);
-    }
-    const t8 = this[Symbol.metadata];
-    if (null !== t8) {
-      const s9 = litPropertyMetadata.get(t8);
-      if (void 0 !== s9) for (const [t9, i10] of s9) this.elementProperties.set(t9, i10);
-    }
-    this._$Eh = /* @__PURE__ */ new Map();
-    for (const [t9, s9] of this.elementProperties) {
-      const i10 = this._$Eu(t9, s9);
-      void 0 !== i10 && this._$Eh.set(i10, t9);
-    }
-    this.elementStyles = this.finalizeStyles(this.styles);
-  }
-  static finalizeStyles(s9) {
-    const i10 = [];
-    if (Array.isArray(s9)) {
-      const e14 = new Set(s9.flat(1 / 0).reverse());
-      for (const s10 of e14) i10.unshift(c4(s10));
-    } else void 0 !== s9 && i10.push(c4(s9));
-    return i10;
-  }
-  static _$Eu(t8, s9) {
-    const i10 = s9.attribute;
-    return false === i10 ? void 0 : "string" == typeof i10 ? i10 : "string" == typeof t8 ? t8.toLowerCase() : void 0;
-  }
-  constructor() {
-    super(), this._$Ep = void 0, this.isUpdatePending = false, this.hasUpdated = false, this._$Em = null, this._$Ev();
-  }
-  _$Ev() {
-    this._$ES = new Promise((t8) => this.enableUpdating = t8), this._$AL = /* @__PURE__ */ new Map(), this._$E_(), this.requestUpdate(), this.constructor.l?.forEach((t8) => t8(this));
-  }
-  addController(t8) {
-    (this._$EO ??= /* @__PURE__ */ new Set()).add(t8), void 0 !== this.renderRoot && this.isConnected && t8.hostConnected?.();
-  }
-  removeController(t8) {
-    this._$EO?.delete(t8);
-  }
-  _$E_() {
-    const t8 = /* @__PURE__ */ new Map(), s9 = this.constructor.elementProperties;
-    for (const i10 of s9.keys()) this.hasOwnProperty(i10) && (t8.set(i10, this[i10]), delete this[i10]);
-    t8.size > 0 && (this._$Ep = t8);
-  }
-  createRenderRoot() {
-    const t8 = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return S2(t8, this.constructor.elementStyles), t8;
-  }
-  connectedCallback() {
-    this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(true), this._$EO?.forEach((t8) => t8.hostConnected?.());
-  }
-  enableUpdating(t8) {
-  }
-  disconnectedCallback() {
-    this._$EO?.forEach((t8) => t8.hostDisconnected?.());
-  }
-  attributeChangedCallback(t8, s9, i10) {
-    this._$AK(t8, i10);
-  }
-  _$ET(t8, s9) {
-    const i10 = this.constructor.elementProperties.get(t8), e14 = this.constructor._$Eu(t8, i10);
-    if (void 0 !== e14 && true === i10.reflect) {
-      const h7 = (void 0 !== i10.converter?.toAttribute ? i10.converter : u4).toAttribute(s9, i10.type);
-      this._$Em = t8, null == h7 ? this.removeAttribute(e14) : this.setAttribute(e14, h7), this._$Em = null;
-    }
-  }
-  _$AK(t8, s9) {
-    const i10 = this.constructor, e14 = i10._$Eh.get(t8);
-    if (void 0 !== e14 && this._$Em !== e14) {
-      const t9 = i10.getPropertyOptions(e14), h7 = "function" == typeof t9.converter ? { fromAttribute: t9.converter } : void 0 !== t9.converter?.fromAttribute ? t9.converter : u4;
-      this._$Em = e14;
-      const r11 = h7.fromAttribute(s9, t9.type);
-      this[e14] = r11 ?? this._$Ej?.get(e14) ?? r11, this._$Em = null;
-    }
-  }
-  requestUpdate(t8, s9, i10, e14 = false, h7) {
-    if (void 0 !== t8) {
-      const r11 = this.constructor;
-      if (false === e14 && (h7 = this[t8]), i10 ??= r11.getPropertyOptions(t8), !((i10.hasChanged ?? f4)(h7, s9) || i10.useDefault && i10.reflect && h7 === this._$Ej?.get(t8) && !this.hasAttribute(r11._$Eu(t8, i10)))) return;
-      this.C(t8, s9, i10);
-    }
-    false === this.isUpdatePending && (this._$ES = this._$EP());
-  }
-  C(t8, s9, { useDefault: i10, reflect: e14, wrapped: h7 }, r11) {
-    i10 && !(this._$Ej ??= /* @__PURE__ */ new Map()).has(t8) && (this._$Ej.set(t8, r11 ?? s9 ?? this[t8]), true !== h7 || void 0 !== r11) || (this._$AL.has(t8) || (this.hasUpdated || i10 || (s9 = void 0), this._$AL.set(t8, s9)), true === e14 && this._$Em !== t8 && (this._$Eq ??= /* @__PURE__ */ new Set()).add(t8));
-  }
-  async _$EP() {
-    this.isUpdatePending = true;
-    try {
-      await this._$ES;
-    } catch (t9) {
-      Promise.reject(t9);
-    }
-    const t8 = this.scheduleUpdate();
-    return null != t8 && await t8, !this.isUpdatePending;
-  }
-  scheduleUpdate() {
-    return this.performUpdate();
-  }
-  performUpdate() {
-    if (!this.isUpdatePending) return;
-    if (!this.hasUpdated) {
-      if (this.renderRoot ??= this.createRenderRoot(), this._$Ep) {
-        for (const [t10, s10] of this._$Ep) this[t10] = s10;
-        this._$Ep = void 0;
+      _$AO(i10, t8 = true) {
+        i10 !== this.isConnected && (this.isConnected = i10, i10 ? this.reconnected?.() : this.disconnected?.()), t8 && (s3(this, i10), o2(this));
       }
-      const t9 = this.constructor.elementProperties;
-      if (t9.size > 0) for (const [s10, i10] of t9) {
-        const { wrapped: t10 } = i10, e14 = this[s10];
-        true !== t10 || this._$AL.has(s10) || void 0 === e14 || this.C(s10, void 0, i10, e14);
+      setValue(t8) {
+        if (r2(this._$Ct)) this._$Ct._$AI(t8, this);
+        else {
+          const i10 = [...this._$Ct._$AH];
+          i10[this._$Ci] = t8, this._$Ct._$AI(i10, this, 0);
+        }
       }
-    }
-    let t8 = false;
-    const s9 = this._$AL;
-    try {
-      t8 = this.shouldUpdate(s9), t8 ? (this.willUpdate(s9), this._$EO?.forEach((t9) => t9.hostUpdate?.()), this.update(s9)) : this._$EM();
-    } catch (s10) {
-      throw t8 = false, this._$EM(), s10;
-    }
-    t8 && this._$AE(s9);
-  }
-  willUpdate(t8) {
-  }
-  _$AE(t8) {
-    this._$EO?.forEach((t9) => t9.hostUpdated?.()), this.hasUpdated || (this.hasUpdated = true, this.firstUpdated(t8)), this.updated(t8);
-  }
-  _$EM() {
-    this._$AL = /* @__PURE__ */ new Map(), this.isUpdatePending = false;
-  }
-  get updateComplete() {
-    return this.getUpdateComplete();
-  }
-  getUpdateComplete() {
-    return this._$ES;
-  }
-  shouldUpdate(t8) {
-    return true;
-  }
-  update(t8) {
-    this._$Eq &&= this._$Eq.forEach((t9) => this._$ET(t9, this[t9])), this._$EM();
-  }
-  updated(t8) {
-  }
-  firstUpdated(t8) {
-  }
-};
-y3.elementStyles = [], y3.shadowRootOptions = { mode: "open" }, y3[d3("elementProperties")] = /* @__PURE__ */ new Map(), y3[d3("finalized")] = /* @__PURE__ */ new Map(), p4?.({ ReactiveElement: y3 }), (a3.reactiveElementVersions ??= []).push("2.1.2");
-
-// ../frontend/node_modules/.pnpm/lit-element@4.2.2/node_modules/lit-element/lit-element.js
-var s5 = globalThis;
-var i7 = class extends y3 {
-  constructor() {
-    super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
-  }
-  createRenderRoot() {
-    const t8 = super.createRenderRoot();
-    return this.renderOptions.renderBefore ??= t8.firstChild, t8;
-  }
-  update(t8) {
-    const r11 = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t8), this._$Do = D(r11, this.renderRoot, this.renderOptions);
-  }
-  connectedCallback() {
-    super.connectedCallback(), this._$Do?.setConnected(true);
-  }
-  disconnectedCallback() {
-    super.disconnectedCallback(), this._$Do?.setConnected(false);
-  }
-  render() {
-    return E;
-  }
-};
-i7._$litElement$ = true, i7["finalized"] = true, s5.litElementHydrateSupport?.({ LitElement: i7 });
-var o6 = s5.litElementPolyfillSupport;
-o6?.({ LitElement: i7 });
-(s5.litElementVersions ??= []).push("4.2.2");
-
-// ../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/is-server.js
-var o7 = false;
-
-// ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/custom-element.js
-var t6 = (t8) => (e14, o10) => {
-  void 0 !== o10 ? o10.addInitializer(() => {
-    customElements.define(t8, e14);
-  }) : customElements.define(t8, e14);
-};
-
-// ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/property.js
-var o8 = { attribute: true, type: String, converter: u4, reflect: false, hasChanged: f4 };
-var r8 = (t8 = o8, e14, r11) => {
-  const { kind: n9, metadata: i10 } = r11;
-  let s9 = globalThis.litPropertyMetadata.get(i10);
-  if (void 0 === s9 && globalThis.litPropertyMetadata.set(i10, s9 = /* @__PURE__ */ new Map()), "setter" === n9 && ((t8 = Object.create(t8)).wrapped = true), s9.set(r11.name, t8), "accessor" === n9) {
-    const { name: o10 } = r11;
-    return { set(r12) {
-      const n10 = e14.get.call(this);
-      e14.set.call(this, r12), this.requestUpdate(o10, n10, t8, true, r12);
-    }, init(e15) {
-      return void 0 !== e15 && this.C(o10, void 0, t8, e15), e15;
-    } };
-  }
-  if ("setter" === n9) {
-    const { name: o10 } = r11;
-    return function(r12) {
-      const n10 = this[o10];
-      e14.call(this, r12), this.requestUpdate(o10, n10, t8, true, r12);
+      disconnected() {
+      }
+      reconnected() {
+      }
     };
   }
-  throw Error("Unsupported decorator location: " + n9);
-};
+});
+
+// ../frontend/node_modules/.pnpm/lit@3.3.3/node_modules/lit/async-directive.js
+var init_async_directive2 = __esm({
+  "../frontend/node_modules/.pnpm/lit@3.3.3/node_modules/lit/async-directive.js"() {
+    init_async_directive();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit-labs+motion@1.1.0/node_modules/@lit-labs/motion/animate-controller.js
+var i4, t4;
+var init_animate_controller = __esm({
+  "../frontend/node_modules/.pnpm/@lit-labs+motion@1.1.0/node_modules/@lit-labs/motion/animate-controller.js"() {
+    i4 = /* @__PURE__ */ new WeakMap();
+    t4 = class {
+      constructor(t8, s9) {
+        this.startPaused = false, this.disabled = false, this.clients = /* @__PURE__ */ new Set(), this.pendingComplete = false, this.host = t8, this.defaultOptions = s9.defaultOptions || {}, this.startPaused = !!s9.startPaused, this.disabled = !!s9.disabled, this.onComplete = s9.onComplete, i4.set(this.host, this);
+      }
+      async add(i10) {
+        this.clients.add(i10), this.startPaused && i10.webAnimation?.pause(), this.pendingComplete = true, await i10.finished, this.pendingComplete && !this.isAnimating && (this.pendingComplete = false, this.onComplete?.());
+      }
+      remove(i10) {
+        this.clients.delete(i10);
+      }
+      pause() {
+        this.clients.forEach((i10) => i10.webAnimation?.pause());
+      }
+      play() {
+        this.clients.forEach((i10) => i10.webAnimation?.play());
+      }
+      cancel() {
+        this.clients.forEach((i10) => i10.webAnimation?.cancel()), this.clients.clear();
+      }
+      finish() {
+        this.clients.forEach((i10) => i10.webAnimation?.finish()), this.clients.clear();
+      }
+      togglePlay() {
+        this.isPlaying ? this.pause() : this.play();
+      }
+      get isAnimating() {
+        return this.clients.size > 0;
+      }
+      get isPlaying() {
+        return Array.from(this.clients).some((i10) => "running" === i10.webAnimation?.playState);
+      }
+      async finished() {
+        await Promise.all(Array.from(this.clients).map((i10) => i10.finished));
+      }
+    };
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit-labs+motion@1.1.0/node_modules/@lit-labs/motion/animate.js
+var o3, r4, n3, a2, v3, g2, w2, N2, A2, b2, j2, x2, F;
+var init_animate = __esm({
+  "../frontend/node_modules/.pnpm/@lit-labs+motion@1.1.0/node_modules/@lit-labs/motion/animate.js"() {
+    init_html();
+    init_directive2();
+    init_async_directive2();
+    init_animate_controller();
+    init_animate_controller();
+    o3 = 0;
+    r4 = /* @__PURE__ */ new Map();
+    n3 = /* @__PURE__ */ new WeakSet();
+    a2 = () => new Promise((t8) => requestAnimationFrame(t8));
+    v3 = [{ opacity: 0 }, { opacity: 1 }];
+    g2 = (t8, i10) => {
+      const s9 = t8 - i10;
+      return 0 === s9 ? void 0 : s9;
+    };
+    w2 = (t8, i10) => {
+      const s9 = t8 / i10;
+      return 1 === s9 ? void 0 : s9;
+    };
+    N2 = { left: (t8, i10) => {
+      const s9 = g2(t8, i10);
+      return { value: s9, transform: null == s9 || isNaN(s9) ? void 0 : `translateX(${s9}px)` };
+    }, top: (t8, i10) => {
+      const s9 = g2(t8, i10);
+      return { value: s9, transform: null == s9 || isNaN(s9) ? void 0 : `translateY(${s9}px)` };
+    }, width: (t8, i10) => {
+      let s9;
+      0 === i10 && (i10 = 1, s9 = { width: "1px" });
+      const e14 = w2(t8, i10);
+      return { value: e14, overrideFrom: s9, transform: null == e14 || isNaN(e14) ? void 0 : `scaleX(${e14})` };
+    }, height: (t8, i10) => {
+      let s9;
+      0 === i10 && (i10 = 1, s9 = { height: "1px" });
+      const e14 = w2(t8, i10);
+      return { value: e14, overrideFrom: s9, transform: null == e14 || isNaN(e14) ? void 0 : `scaleY(${e14})` };
+    } };
+    A2 = { duration: 333, easing: "ease-in-out" };
+    b2 = ["left", "top", "width", "height", "opacity", "color", "background"];
+    j2 = /* @__PURE__ */ new WeakMap();
+    x2 = class extends f2 {
+      constructor(t8) {
+        if (super(t8), this.t = false, this.i = null, this.o = null, this.h = true, this.shouldLog = false, t8.type === t2.CHILD) throw Error("The `animate` directive must be used in attribute position.");
+        this.createFinished();
+      }
+      createFinished() {
+        this.resolveFinished?.(), this.finished = new Promise((t8) => {
+          this.l = t8;
+        });
+      }
+      async resolveFinished() {
+        this.l?.(), this.l = void 0;
+      }
+      render(i10) {
+        return A;
+      }
+      getController() {
+        return i4.get(this.u);
+      }
+      isDisabled() {
+        return this.options.disabled || this.getController()?.disabled;
+      }
+      update(t8, [i10]) {
+        const s9 = void 0 === this.u;
+        return s9 && (this.u = t8.options?.host, this.u.addController(this), this.u.updateComplete.then((t9) => this.t = true), this.element = t8.element, j2.set(this.element, this)), this.optionsOrCallback = i10, (s9 || "function" != typeof i10) && this.m(i10), this.render(i10);
+      }
+      m(t8) {
+        t8 = t8 ?? {};
+        const i10 = this.getController();
+        void 0 !== i10 && ((t8 = { ...i10.defaultOptions, ...t8 }).keyframeOptions = { ...i10.defaultOptions.keyframeOptions, ...t8.keyframeOptions }), t8.properties ??= b2, this.options = t8;
+      }
+      p() {
+        const t8 = {}, i10 = this.element.getBoundingClientRect(), s9 = getComputedStyle(this.element);
+        return this.options.properties.forEach((e14) => {
+          const h7 = i10[e14] ?? (N2[e14] ? void 0 : s9[e14]), o10 = Number(h7);
+          t8[e14] = isNaN(o10) ? h7 + "" : o10;
+        }), t8;
+      }
+      v() {
+        let t8, i10 = true;
+        return this.options.guard && (t8 = this.options.guard(), i10 = ((t9, i11) => {
+          if (Array.isArray(t9)) {
+            if (Array.isArray(i11) && i11.length === t9.length && t9.every((t10, s9) => t10 === i11[s9])) return false;
+          } else if (i11 === t9) return false;
+          return true;
+        })(t8, this._)), this.h = this.t && !this.isDisabled() && !this.isAnimating() && i10 && this.element.isConnected, this.h && (this._ = Array.isArray(t8) ? Array.from(t8) : t8), this.h;
+      }
+      hostUpdate() {
+        "function" == typeof this.optionsOrCallback && this.m(this.optionsOrCallback()), this.v() && (this.A = this.p(), this.i = this.i ?? this.element.parentNode, this.o = this.element.nextSibling);
+      }
+      async hostUpdated() {
+        if (!this.h || !this.element.isConnected || this.options.skipInitial && !this.isHostRendered) return;
+        let t8;
+        this.prepare(), await a2;
+        const i10 = this.P(), s9 = this.V(this.options.keyframeOptions, i10), e14 = this.p();
+        if (void 0 !== this.A) {
+          const { from: s10, to: h7 } = this.O(this.A, e14, i10);
+          this.log("measured", [this.A, e14, s10, h7]), t8 = this.calculateKeyframes(s10, h7);
+        } else {
+          const s10 = r4.get(this.options.inId);
+          if (s10) {
+            r4.delete(this.options.inId);
+            const { from: h7, to: n9 } = this.O(s10, e14, i10);
+            t8 = this.calculateKeyframes(h7, n9), t8 = this.options.in ? [{ ...this.options.in[0], ...t8[0] }, ...this.options.in.slice(1), t8[1]] : t8, o3++, t8.forEach((t9) => t9.zIndex = o3);
+          } else this.options.in && (t8 = [...this.options.in, {}]);
+        }
+        this.animate(t8, s9);
+      }
+      resetStyles() {
+        void 0 !== this.j && (this.element.setAttribute("style", this.j ?? ""), this.j = void 0);
+      }
+      commitStyles() {
+        this.j = this.element.getAttribute("style"), this.webAnimation?.commitStyles(), this.webAnimation?.cancel();
+      }
+      reconnected() {
+      }
+      async disconnected() {
+        if (!this.h) return;
+        if (void 0 !== this.options.id && r4.set(this.options.id, this.A), void 0 === this.options.out) return;
+        if (this.prepare(), await a2(), this.i?.isConnected) {
+          const t9 = this.o && this.o.parentNode === this.i ? this.o : null;
+          if (this.i.insertBefore(this.element, t9), this.options.stabilizeOut) {
+            const t10 = this.p();
+            this.log("stabilizing out");
+            const i10 = this.A.left - t10.left, s9 = this.A.top - t10.top;
+            !("static" === getComputedStyle(this.element).position) || 0 === i10 && 0 === s9 || (this.element.style.position = "relative"), 0 !== i10 && (this.element.style.left = i10 + "px"), 0 !== s9 && (this.element.style.top = s9 + "px");
+          }
+        }
+        const t8 = this.V(this.options.keyframeOptions);
+        await this.animate(this.options.out, t8), this.element.remove();
+      }
+      prepare() {
+        this.createFinished();
+      }
+      start() {
+        this.options.onStart?.(this);
+      }
+      didFinish(t8) {
+        t8 && this.options.onComplete?.(this), this.A = void 0, this.animatingProperties = void 0, this.frames = void 0, this.resolveFinished();
+      }
+      P() {
+        const t8 = [];
+        for (let i10 = this.element.parentNode; i10; i10 = i10?.parentNode) {
+          const s9 = j2.get(i10);
+          s9 && !s9.isDisabled() && s9 && t8.push(s9);
+        }
+        return t8;
+      }
+      get isHostRendered() {
+        const t8 = n3.has(this.u);
+        return t8 || this.u.updateComplete.then(() => {
+          n3.add(this.u);
+        }), t8;
+      }
+      V(t8, i10 = this.P()) {
+        const s9 = { ...A2 };
+        return i10.forEach((t9) => Object.assign(s9, t9.options.keyframeOptions)), Object.assign(s9, t8), s9;
+      }
+      O(t8, i10, s9) {
+        t8 = { ...t8 }, i10 = { ...i10 };
+        const e14 = s9.map((t9) => t9.animatingProperties).filter((t9) => void 0 !== t9);
+        let h7 = 1, o10 = 1;
+        return e14.length > 0 && (e14.forEach((t9) => {
+          t9.width && (h7 /= t9.width), t9.height && (o10 /= t9.height);
+        }), void 0 !== t8.left && void 0 !== i10.left && (t8.left = h7 * t8.left, i10.left = h7 * i10.left), void 0 !== t8.top && void 0 !== i10.top && (t8.top = o10 * t8.top, i10.top = o10 * i10.top)), { from: t8, to: i10 };
+      }
+      calculateKeyframes(t8, i10, s9 = false) {
+        const e14 = {}, h7 = {};
+        let o10 = false;
+        const r11 = {};
+        for (const s10 in i10) {
+          const n9 = t8[s10], a4 = i10[s10];
+          if (s10 in N2) {
+            const t9 = N2[s10];
+            if (void 0 === n9 || void 0 === a4) continue;
+            const i11 = t9(n9, a4);
+            void 0 !== i11.transform && (r11[s10] = i11.value, o10 = true, e14.transform = `${e14.transform ?? ""} ${i11.transform}`, void 0 !== i11.overrideFrom && Object.assign(e14, i11.overrideFrom));
+          } else n9 !== a4 && void 0 !== n9 && void 0 !== a4 && (o10 = true, e14[s10] = n9, h7[s10] = a4);
+        }
+        return e14.transformOrigin = h7.transformOrigin = s9 ? "center center" : "top left", this.animatingProperties = r11, o10 ? [e14, h7] : void 0;
+      }
+      async animate(t8, i10 = this.options.keyframeOptions) {
+        this.start(), this.frames = t8;
+        let s9 = false;
+        if (!this.isAnimating() && !this.isDisabled() && (this.options.onFrames && (this.frames = t8 = this.options.onFrames(this), this.log("modified frames", t8)), void 0 !== t8)) {
+          this.log("animate", [t8, i10]), s9 = true, this.webAnimation = this.element.animate(t8, i10);
+          const e14 = this.getController();
+          e14?.add(this);
+          try {
+            await this.webAnimation.finished;
+          } catch (t9) {
+          }
+          e14?.remove(this);
+        }
+        return this.didFinish(s9), s9;
+      }
+      isAnimating() {
+        return "running" === this.webAnimation?.playState || this.webAnimation?.pending;
+      }
+      log(t8, i10) {
+        this.shouldLog && !this.isDisabled() && console.log(t8, this.options.id, i10);
+      }
+    };
+    F = e2(x2);
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit-labs+motion@1.1.0/node_modules/@lit-labs/motion/position.js
+var r5, e3, h4;
+var init_position = __esm({
+  "../frontend/node_modules/.pnpm/@lit-labs+motion@1.1.0/node_modules/@lit-labs/motion/position.js"() {
+    init_html();
+    init_directive2();
+    init_async_directive2();
+    r5 = ["top", "right", "bottom", "left"];
+    e3 = class extends f2 {
+      constructor(t8) {
+        if (super(t8), t8.type !== t2.ELEMENT) throw Error("The `position` directive must be used in attribute position.");
+      }
+      render(i10, s9) {
+        return A;
+      }
+      update(t8, [i10, s9]) {
+        return void 0 === this.u && (this.u = t8.options?.host, this.u.addController(this)), this.C = t8.element, this.N = i10, this.S = s9 ?? ["left", "top", "width", "height"], this.render(i10, s9);
+      }
+      hostUpdated() {
+        this.F();
+      }
+      F() {
+        const t8 = "function" == typeof this.N ? this.N() : this.N?.value, i10 = t8.offsetParent;
+        if (void 0 === t8 || !i10) return;
+        const s9 = t8.getBoundingClientRect(), o10 = i10.getBoundingClientRect();
+        this.S?.forEach((t9) => {
+          const i11 = r5.includes(t9) ? s9[t9] - o10[t9] : s9[t9];
+          this.C.style[t9] = i11 + "px";
+        });
+      }
+    };
+    h4 = e2(e3);
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit-labs+motion@1.1.0/node_modules/@lit-labs/motion/index.js
+var init_motion = __esm({
+  "../frontend/node_modules/.pnpm/@lit-labs+motion@1.1.0/node_modules/@lit-labs/motion/index.js"() {
+    init_animate();
+    init_animate_controller();
+    init_position();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/css-tag.js
+var t5, e4, s4, o4, n4, r6, i5, S2, c4;
+var init_css_tag = __esm({
+  "../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/css-tag.js"() {
+    t5 = globalThis;
+    e4 = t5.ShadowRoot && (void 0 === t5.ShadyCSS || t5.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype;
+    s4 = Symbol();
+    o4 = /* @__PURE__ */ new WeakMap();
+    n4 = class {
+      constructor(t8, e14, o10) {
+        if (this._$cssResult$ = true, o10 !== s4) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+        this.cssText = t8, this.t = e14;
+      }
+      get styleSheet() {
+        let t8 = this.o;
+        const s9 = this.t;
+        if (e4 && void 0 === t8) {
+          const e14 = void 0 !== s9 && 1 === s9.length;
+          e14 && (t8 = o4.get(s9)), void 0 === t8 && ((this.o = t8 = new CSSStyleSheet()).replaceSync(this.cssText), e14 && o4.set(s9, t8));
+        }
+        return t8;
+      }
+      toString() {
+        return this.cssText;
+      }
+    };
+    r6 = (t8) => new n4("string" == typeof t8 ? t8 : t8 + "", void 0, s4);
+    i5 = (t8, ...e14) => {
+      const o10 = 1 === t8.length ? t8[0] : e14.reduce((e15, s9, o11) => e15 + ((t9) => {
+        if (true === t9._$cssResult$) return t9.cssText;
+        if ("number" == typeof t9) return t9;
+        throw Error("Value passed to 'css' function must be a 'css' function result: " + t9 + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
+      })(s9) + t8[o11 + 1], t8[0]);
+      return new n4(o10, t8, s4);
+    };
+    S2 = (s9, o10) => {
+      if (e4) s9.adoptedStyleSheets = o10.map((t8) => t8 instanceof CSSStyleSheet ? t8 : t8.styleSheet);
+      else for (const e14 of o10) {
+        const o11 = document.createElement("style"), n9 = t5.litNonce;
+        void 0 !== n9 && o11.setAttribute("nonce", n9), o11.textContent = e14.cssText, s9.appendChild(o11);
+      }
+    };
+    c4 = e4 ? (t8) => t8 : (t8) => t8 instanceof CSSStyleSheet ? ((t9) => {
+      let e14 = "";
+      for (const s9 of t9.cssRules) e14 += s9.cssText;
+      return r6(e14);
+    })(t8) : t8;
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/reactive-element.js
+var i6, e5, h5, r7, o5, n5, a3, c5, l3, p4, d3, u4, f4, b3, y3;
+var init_reactive_element = __esm({
+  "../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/reactive-element.js"() {
+    init_css_tag();
+    init_css_tag();
+    ({ is: i6, defineProperty: e5, getOwnPropertyDescriptor: h5, getOwnPropertyNames: r7, getOwnPropertySymbols: o5, getPrototypeOf: n5 } = Object);
+    a3 = globalThis;
+    c5 = a3.trustedTypes;
+    l3 = c5 ? c5.emptyScript : "";
+    p4 = a3.reactiveElementPolyfillSupport;
+    d3 = (t8, s9) => t8;
+    u4 = { toAttribute(t8, s9) {
+      switch (s9) {
+        case Boolean:
+          t8 = t8 ? l3 : null;
+          break;
+        case Object:
+        case Array:
+          t8 = null == t8 ? t8 : JSON.stringify(t8);
+      }
+      return t8;
+    }, fromAttribute(t8, s9) {
+      let i10 = t8;
+      switch (s9) {
+        case Boolean:
+          i10 = null !== t8;
+          break;
+        case Number:
+          i10 = null === t8 ? null : Number(t8);
+          break;
+        case Object:
+        case Array:
+          try {
+            i10 = JSON.parse(t8);
+          } catch (t9) {
+            i10 = null;
+          }
+      }
+      return i10;
+    } };
+    f4 = (t8, s9) => !i6(t8, s9);
+    b3 = { attribute: true, type: String, converter: u4, reflect: false, useDefault: false, hasChanged: f4 };
+    Symbol.metadata ??= Symbol("metadata"), a3.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+    y3 = class extends HTMLElement {
+      static addInitializer(t8) {
+        this._$Ei(), (this.l ??= []).push(t8);
+      }
+      static get observedAttributes() {
+        return this.finalize(), this._$Eh && [...this._$Eh.keys()];
+      }
+      static createProperty(t8, s9 = b3) {
+        if (s9.state && (s9.attribute = false), this._$Ei(), this.prototype.hasOwnProperty(t8) && ((s9 = Object.create(s9)).wrapped = true), this.elementProperties.set(t8, s9), !s9.noAccessor) {
+          const i10 = Symbol(), h7 = this.getPropertyDescriptor(t8, i10, s9);
+          void 0 !== h7 && e5(this.prototype, t8, h7);
+        }
+      }
+      static getPropertyDescriptor(t8, s9, i10) {
+        const { get: e14, set: r11 } = h5(this.prototype, t8) ?? { get() {
+          return this[s9];
+        }, set(t9) {
+          this[s9] = t9;
+        } };
+        return { get: e14, set(s10) {
+          const h7 = e14?.call(this);
+          r11?.call(this, s10), this.requestUpdate(t8, h7, i10);
+        }, configurable: true, enumerable: true };
+      }
+      static getPropertyOptions(t8) {
+        return this.elementProperties.get(t8) ?? b3;
+      }
+      static _$Ei() {
+        if (this.hasOwnProperty(d3("elementProperties"))) return;
+        const t8 = n5(this);
+        t8.finalize(), void 0 !== t8.l && (this.l = [...t8.l]), this.elementProperties = new Map(t8.elementProperties);
+      }
+      static finalize() {
+        if (this.hasOwnProperty(d3("finalized"))) return;
+        if (this.finalized = true, this._$Ei(), this.hasOwnProperty(d3("properties"))) {
+          const t9 = this.properties, s9 = [...r7(t9), ...o5(t9)];
+          for (const i10 of s9) this.createProperty(i10, t9[i10]);
+        }
+        const t8 = this[Symbol.metadata];
+        if (null !== t8) {
+          const s9 = litPropertyMetadata.get(t8);
+          if (void 0 !== s9) for (const [t9, i10] of s9) this.elementProperties.set(t9, i10);
+        }
+        this._$Eh = /* @__PURE__ */ new Map();
+        for (const [t9, s9] of this.elementProperties) {
+          const i10 = this._$Eu(t9, s9);
+          void 0 !== i10 && this._$Eh.set(i10, t9);
+        }
+        this.elementStyles = this.finalizeStyles(this.styles);
+      }
+      static finalizeStyles(s9) {
+        const i10 = [];
+        if (Array.isArray(s9)) {
+          const e14 = new Set(s9.flat(1 / 0).reverse());
+          for (const s10 of e14) i10.unshift(c4(s10));
+        } else void 0 !== s9 && i10.push(c4(s9));
+        return i10;
+      }
+      static _$Eu(t8, s9) {
+        const i10 = s9.attribute;
+        return false === i10 ? void 0 : "string" == typeof i10 ? i10 : "string" == typeof t8 ? t8.toLowerCase() : void 0;
+      }
+      constructor() {
+        super(), this._$Ep = void 0, this.isUpdatePending = false, this.hasUpdated = false, this._$Em = null, this._$Ev();
+      }
+      _$Ev() {
+        this._$ES = new Promise((t8) => this.enableUpdating = t8), this._$AL = /* @__PURE__ */ new Map(), this._$E_(), this.requestUpdate(), this.constructor.l?.forEach((t8) => t8(this));
+      }
+      addController(t8) {
+        (this._$EO ??= /* @__PURE__ */ new Set()).add(t8), void 0 !== this.renderRoot && this.isConnected && t8.hostConnected?.();
+      }
+      removeController(t8) {
+        this._$EO?.delete(t8);
+      }
+      _$E_() {
+        const t8 = /* @__PURE__ */ new Map(), s9 = this.constructor.elementProperties;
+        for (const i10 of s9.keys()) this.hasOwnProperty(i10) && (t8.set(i10, this[i10]), delete this[i10]);
+        t8.size > 0 && (this._$Ep = t8);
+      }
+      createRenderRoot() {
+        const t8 = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
+        return S2(t8, this.constructor.elementStyles), t8;
+      }
+      connectedCallback() {
+        this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(true), this._$EO?.forEach((t8) => t8.hostConnected?.());
+      }
+      enableUpdating(t8) {
+      }
+      disconnectedCallback() {
+        this._$EO?.forEach((t8) => t8.hostDisconnected?.());
+      }
+      attributeChangedCallback(t8, s9, i10) {
+        this._$AK(t8, i10);
+      }
+      _$ET(t8, s9) {
+        const i10 = this.constructor.elementProperties.get(t8), e14 = this.constructor._$Eu(t8, i10);
+        if (void 0 !== e14 && true === i10.reflect) {
+          const h7 = (void 0 !== i10.converter?.toAttribute ? i10.converter : u4).toAttribute(s9, i10.type);
+          this._$Em = t8, null == h7 ? this.removeAttribute(e14) : this.setAttribute(e14, h7), this._$Em = null;
+        }
+      }
+      _$AK(t8, s9) {
+        const i10 = this.constructor, e14 = i10._$Eh.get(t8);
+        if (void 0 !== e14 && this._$Em !== e14) {
+          const t9 = i10.getPropertyOptions(e14), h7 = "function" == typeof t9.converter ? { fromAttribute: t9.converter } : void 0 !== t9.converter?.fromAttribute ? t9.converter : u4;
+          this._$Em = e14;
+          const r11 = h7.fromAttribute(s9, t9.type);
+          this[e14] = r11 ?? this._$Ej?.get(e14) ?? r11, this._$Em = null;
+        }
+      }
+      requestUpdate(t8, s9, i10, e14 = false, h7) {
+        if (void 0 !== t8) {
+          const r11 = this.constructor;
+          if (false === e14 && (h7 = this[t8]), i10 ??= r11.getPropertyOptions(t8), !((i10.hasChanged ?? f4)(h7, s9) || i10.useDefault && i10.reflect && h7 === this._$Ej?.get(t8) && !this.hasAttribute(r11._$Eu(t8, i10)))) return;
+          this.C(t8, s9, i10);
+        }
+        false === this.isUpdatePending && (this._$ES = this._$EP());
+      }
+      C(t8, s9, { useDefault: i10, reflect: e14, wrapped: h7 }, r11) {
+        i10 && !(this._$Ej ??= /* @__PURE__ */ new Map()).has(t8) && (this._$Ej.set(t8, r11 ?? s9 ?? this[t8]), true !== h7 || void 0 !== r11) || (this._$AL.has(t8) || (this.hasUpdated || i10 || (s9 = void 0), this._$AL.set(t8, s9)), true === e14 && this._$Em !== t8 && (this._$Eq ??= /* @__PURE__ */ new Set()).add(t8));
+      }
+      async _$EP() {
+        this.isUpdatePending = true;
+        try {
+          await this._$ES;
+        } catch (t9) {
+          Promise.reject(t9);
+        }
+        const t8 = this.scheduleUpdate();
+        return null != t8 && await t8, !this.isUpdatePending;
+      }
+      scheduleUpdate() {
+        return this.performUpdate();
+      }
+      performUpdate() {
+        if (!this.isUpdatePending) return;
+        if (!this.hasUpdated) {
+          if (this.renderRoot ??= this.createRenderRoot(), this._$Ep) {
+            for (const [t10, s10] of this._$Ep) this[t10] = s10;
+            this._$Ep = void 0;
+          }
+          const t9 = this.constructor.elementProperties;
+          if (t9.size > 0) for (const [s10, i10] of t9) {
+            const { wrapped: t10 } = i10, e14 = this[s10];
+            true !== t10 || this._$AL.has(s10) || void 0 === e14 || this.C(s10, void 0, i10, e14);
+          }
+        }
+        let t8 = false;
+        const s9 = this._$AL;
+        try {
+          t8 = this.shouldUpdate(s9), t8 ? (this.willUpdate(s9), this._$EO?.forEach((t9) => t9.hostUpdate?.()), this.update(s9)) : this._$EM();
+        } catch (s10) {
+          throw t8 = false, this._$EM(), s10;
+        }
+        t8 && this._$AE(s9);
+      }
+      willUpdate(t8) {
+      }
+      _$AE(t8) {
+        this._$EO?.forEach((t9) => t9.hostUpdated?.()), this.hasUpdated || (this.hasUpdated = true, this.firstUpdated(t8)), this.updated(t8);
+      }
+      _$EM() {
+        this._$AL = /* @__PURE__ */ new Map(), this.isUpdatePending = false;
+      }
+      get updateComplete() {
+        return this.getUpdateComplete();
+      }
+      getUpdateComplete() {
+        return this._$ES;
+      }
+      shouldUpdate(t8) {
+        return true;
+      }
+      update(t8) {
+        this._$Eq &&= this._$Eq.forEach((t9) => this._$ET(t9, this[t9])), this._$EM();
+      }
+      updated(t8) {
+      }
+      firstUpdated(t8) {
+      }
+    };
+    y3.elementStyles = [], y3.shadowRootOptions = { mode: "open" }, y3[d3("elementProperties")] = /* @__PURE__ */ new Map(), y3[d3("finalized")] = /* @__PURE__ */ new Map(), p4?.({ ReactiveElement: y3 }), (a3.reactiveElementVersions ??= []).push("2.1.2");
+  }
+});
+
+// ../frontend/node_modules/.pnpm/lit-element@4.2.2/node_modules/lit-element/lit-element.js
+var s5, i7, o6;
+var init_lit_element = __esm({
+  "../frontend/node_modules/.pnpm/lit-element@4.2.2/node_modules/lit-element/lit-element.js"() {
+    init_reactive_element();
+    init_reactive_element();
+    init_lit_html();
+    init_lit_html();
+    s5 = globalThis;
+    i7 = class extends y3 {
+      constructor() {
+        super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
+      }
+      createRenderRoot() {
+        const t8 = super.createRenderRoot();
+        return this.renderOptions.renderBefore ??= t8.firstChild, t8;
+      }
+      update(t8) {
+        const r11 = this.render();
+        this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t8), this._$Do = D(r11, this.renderRoot, this.renderOptions);
+      }
+      connectedCallback() {
+        super.connectedCallback(), this._$Do?.setConnected(true);
+      }
+      disconnectedCallback() {
+        super.disconnectedCallback(), this._$Do?.setConnected(false);
+      }
+      render() {
+        return E;
+      }
+    };
+    i7._$litElement$ = true, i7["finalized"] = true, s5.litElementHydrateSupport?.({ LitElement: i7 });
+    o6 = s5.litElementPolyfillSupport;
+    o6?.({ LitElement: i7 });
+    (s5.litElementVersions ??= []).push("4.2.2");
+  }
+});
+
+// ../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/is-server.js
+var o7;
+var init_is_server = __esm({
+  "../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/is-server.js"() {
+    o7 = false;
+  }
+});
+
+// ../frontend/node_modules/.pnpm/lit@3.3.3/node_modules/lit/index.js
+var init_lit = __esm({
+  "../frontend/node_modules/.pnpm/lit@3.3.3/node_modules/lit/index.js"() {
+    init_reactive_element();
+    init_lit_html();
+    init_lit_element();
+    init_is_server();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/custom-element.js
+var t6;
+var init_custom_element = __esm({
+  "../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/custom-element.js"() {
+    t6 = (t8) => (e14, o10) => {
+      void 0 !== o10 ? o10.addInitializer(() => {
+        customElements.define(t8, e14);
+      }) : customElements.define(t8, e14);
+    };
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/property.js
 function n6(t8) {
   return (e14, o10) => "object" == typeof o10 ? r8(t8, e14, o10) : ((t9, e15, o11) => {
     const r11 = e15.hasOwnProperty(o11);
     return e15.constructor.createProperty(o11, t9), r11 ? Object.getOwnPropertyDescriptor(e15, o11) : void 0;
   })(t8, e14, o10);
 }
+var o8, r8;
+var init_property = __esm({
+  "../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/property.js"() {
+    init_reactive_element();
+    o8 = { attribute: true, type: String, converter: u4, reflect: false, hasChanged: f4 };
+    r8 = (t8 = o8, e14, r11) => {
+      const { kind: n9, metadata: i10 } = r11;
+      let s9 = globalThis.litPropertyMetadata.get(i10);
+      if (void 0 === s9 && globalThis.litPropertyMetadata.set(i10, s9 = /* @__PURE__ */ new Map()), "setter" === n9 && ((t8 = Object.create(t8)).wrapped = true), s9.set(r11.name, t8), "accessor" === n9) {
+        const { name: o10 } = r11;
+        return { set(r12) {
+          const n10 = e14.get.call(this);
+          e14.set.call(this, r12), this.requestUpdate(o10, n10, t8, true, r12);
+        }, init(e15) {
+          return void 0 !== e15 && this.C(o10, void 0, t8, e15), e15;
+        } };
+      }
+      if ("setter" === n9) {
+        const { name: o10 } = r11;
+        return function(r12) {
+          const n10 = this[o10];
+          e14.call(this, r12), this.requestUpdate(o10, n10, t8, true, r12);
+        };
+      }
+      throw Error("Unsupported decorator location: " + n9);
+    };
+  }
+});
 
 // ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/state.js
 function r9(r11) {
   return n6({ ...r11, state: true, attribute: false });
 }
+var init_state = __esm({
+  "../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/state.js"() {
+    init_property();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/event-options.js
+var init_event_options = __esm({
+  "../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/event-options.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/base.js
-var e6 = (e14, t8, c9) => (c9.configurable = true, c9.enumerable = true, Reflect.decorate && "object" != typeof t8 && Object.defineProperty(e14, t8, c9), c9);
+var e6;
+var init_base = __esm({
+  "../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/base.js"() {
+    e6 = (e14, t8, c9) => (c9.configurable = true, c9.enumerable = true, Reflect.decorate && "object" != typeof t8 && Object.defineProperty(e14, t8, c9), c9);
+  }
+});
 
 // ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/query.js
 function e7(e14, r11) {
@@ -1402,117 +3121,205 @@ function e7(e14, r11) {
     } });
   };
 }
+var init_query = __esm({
+  "../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/query.js"() {
+    init_base();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/query-all.js
+var init_query_all = __esm({
+  "../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/query-all.js"() {
+    init_base();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/query-async.js
+var init_query_async = __esm({
+  "../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/query-async.js"() {
+    init_base();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/query-assigned-elements.js
+var init_query_assigned_elements = __esm({
+  "../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/query-assigned-elements.js"() {
+    init_base();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/query-assigned-nodes.js
+var init_query_assigned_nodes = __esm({
+  "../frontend/node_modules/.pnpm/@lit+reactive-element@2.1.2/node_modules/@lit/reactive-element/decorators/query-assigned-nodes.js"() {
+    init_base();
+  }
+});
+
+// ../frontend/node_modules/lit/decorators.js
+var init_decorators = __esm({
+  "../frontend/node_modules/lit/decorators.js"() {
+    init_custom_element();
+    init_property();
+    init_state();
+    init_event_options();
+    init_query();
+    init_query_all();
+    init_query_async();
+    init_query_assigned_elements();
+    init_query_assigned_nodes();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/directives/class-map.js
-var e8 = e2(class extends i2 {
-  constructor(t8) {
-    if (super(t8), t8.type !== t2.ATTRIBUTE || "class" !== t8.name || t8.strings?.length > 2) throw Error("`classMap()` can only be used in the `class` attribute and must be the only part in the attribute.");
+var e8;
+var init_class_map = __esm({
+  "../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/directives/class-map.js"() {
+    init_lit_html();
+    init_directive();
+    e8 = e2(class extends i2 {
+      constructor(t8) {
+        if (super(t8), t8.type !== t2.ATTRIBUTE || "class" !== t8.name || t8.strings?.length > 2) throw Error("`classMap()` can only be used in the `class` attribute and must be the only part in the attribute.");
+      }
+      render(t8) {
+        return " " + Object.keys(t8).filter((s9) => t8[s9]).join(" ") + " ";
+      }
+      update(s9, [i10]) {
+        if (void 0 === this.st) {
+          this.st = /* @__PURE__ */ new Set(), void 0 !== s9.strings && (this.nt = new Set(s9.strings.join(" ").split(/\s/).filter((t8) => "" !== t8)));
+          for (const t8 in i10) i10[t8] && !this.nt?.has(t8) && this.st.add(t8);
+          return this.render(i10);
+        }
+        const r11 = s9.element.classList;
+        for (const t8 of this.st) t8 in i10 || (r11.remove(t8), this.st.delete(t8));
+        for (const t8 in i10) {
+          const s10 = !!i10[t8];
+          s10 === this.st.has(t8) || this.nt?.has(t8) || (s10 ? (r11.add(t8), this.st.add(t8)) : (r11.remove(t8), this.st.delete(t8)));
+        }
+        return E;
+      }
+    });
   }
-  render(t8) {
-    return " " + Object.keys(t8).filter((s9) => t8[s9]).join(" ") + " ";
-  }
-  update(s9, [i10]) {
-    if (void 0 === this.st) {
-      this.st = /* @__PURE__ */ new Set(), void 0 !== s9.strings && (this.nt = new Set(s9.strings.join(" ").split(/\s/).filter((t8) => "" !== t8)));
-      for (const t8 in i10) i10[t8] && !this.nt?.has(t8) && this.st.add(t8);
-      return this.render(i10);
-    }
-    const r11 = s9.element.classList;
-    for (const t8 of this.st) t8 in i10 || (r11.remove(t8), this.st.delete(t8));
-    for (const t8 in i10) {
-      const s10 = !!i10[t8];
-      s10 === this.st.has(t8) || this.nt?.has(t8) || (s10 ? (r11.add(t8), this.st.add(t8)) : (r11.remove(t8), this.st.delete(t8)));
-    }
-    return E;
+});
+
+// ../frontend/node_modules/lit/directives/class-map.js
+var init_class_map2 = __esm({
+  "../frontend/node_modules/lit/directives/class-map.js"() {
+    init_class_map();
   }
 });
 
 // ../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/directives/repeat.js
-var u5 = (e14, s9, t8) => {
-  const r11 = /* @__PURE__ */ new Map();
-  for (let l4 = s9; l4 <= t8; l4++) r11.set(e14[l4], l4);
-  return r11;
-};
-var c6 = e2(class extends i2 {
-  constructor(e14) {
-    if (super(e14), e14.type !== t2.CHILD) throw Error("repeat() can only be used in text expressions");
+var u5, c6;
+var init_repeat = __esm({
+  "../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/directives/repeat.js"() {
+    init_lit_html();
+    init_directive();
+    init_directive_helpers();
+    u5 = (e14, s9, t8) => {
+      const r11 = /* @__PURE__ */ new Map();
+      for (let l4 = s9; l4 <= t8; l4++) r11.set(e14[l4], l4);
+      return r11;
+    };
+    c6 = e2(class extends i2 {
+      constructor(e14) {
+        if (super(e14), e14.type !== t2.CHILD) throw Error("repeat() can only be used in text expressions");
+      }
+      dt(e14, s9, t8) {
+        let r11;
+        void 0 === t8 ? t8 = s9 : void 0 !== s9 && (r11 = s9);
+        const l4 = [], o10 = [];
+        let i10 = 0;
+        for (const s10 of e14) l4[i10] = r11 ? r11(s10, i10) : i10, o10[i10] = t8(s10, i10), i10++;
+        return { values: o10, keys: l4 };
+      }
+      render(e14, s9, t8) {
+        return this.dt(e14, s9, t8).values;
+      }
+      update(s9, [t8, r11, c9]) {
+        const d4 = M2(s9), { values: p7, keys: a4 } = this.dt(t8, r11, c9);
+        if (!Array.isArray(d4)) return this.ut = a4, p7;
+        const h7 = this.ut ??= [], v4 = [];
+        let m4, y4, x3 = 0, j3 = d4.length - 1, k5 = 0, w3 = p7.length - 1;
+        for (; x3 <= j3 && k5 <= w3; ) if (null === d4[x3]) x3++;
+        else if (null === d4[j3]) j3--;
+        else if (h7[x3] === a4[k5]) v4[k5] = u2(d4[x3], p7[k5]), x3++, k5++;
+        else if (h7[j3] === a4[w3]) v4[w3] = u2(d4[j3], p7[w3]), j3--, w3--;
+        else if (h7[x3] === a4[w3]) v4[w3] = u2(d4[x3], p7[w3]), v2(s9, v4[w3 + 1], d4[x3]), x3++, w3--;
+        else if (h7[j3] === a4[k5]) v4[k5] = u2(d4[j3], p7[k5]), v2(s9, d4[x3], d4[j3]), j3--, k5++;
+        else if (void 0 === m4 && (m4 = u5(a4, k5, w3), y4 = u5(h7, x3, j3)), m4.has(h7[x3])) if (m4.has(h7[j3])) {
+          const e14 = y4.get(a4[k5]), t9 = void 0 !== e14 ? d4[e14] : null;
+          if (null === t9) {
+            const e15 = v2(s9, d4[x3]);
+            u2(e15, p7[k5]), v4[k5] = e15;
+          } else v4[k5] = u2(t9, p7[k5]), v2(s9, d4[x3], t9), d4[e14] = null;
+          k5++;
+        } else h2(d4[j3]), j3--;
+        else h2(d4[x3]), x3++;
+        for (; k5 <= w3; ) {
+          const e14 = v2(s9, v4[w3 + 1]);
+          u2(e14, p7[k5]), v4[k5++] = e14;
+        }
+        for (; x3 <= j3; ) {
+          const e14 = d4[x3++];
+          null !== e14 && h2(e14);
+        }
+        return this.ut = a4, p2(s9, v4), E;
+      }
+    });
   }
-  dt(e14, s9, t8) {
-    let r11;
-    void 0 === t8 ? t8 = s9 : void 0 !== s9 && (r11 = s9);
-    const l4 = [], o10 = [];
-    let i10 = 0;
-    for (const s10 of e14) l4[i10] = r11 ? r11(s10, i10) : i10, o10[i10] = t8(s10, i10), i10++;
-    return { values: o10, keys: l4 };
-  }
-  render(e14, s9, t8) {
-    return this.dt(e14, s9, t8).values;
-  }
-  update(s9, [t8, r11, c9]) {
-    const d4 = M2(s9), { values: p7, keys: a4 } = this.dt(t8, r11, c9);
-    if (!Array.isArray(d4)) return this.ut = a4, p7;
-    const h7 = this.ut ??= [], v4 = [];
-    let m4, y4, x3 = 0, j3 = d4.length - 1, k5 = 0, w3 = p7.length - 1;
-    for (; x3 <= j3 && k5 <= w3; ) if (null === d4[x3]) x3++;
-    else if (null === d4[j3]) j3--;
-    else if (h7[x3] === a4[k5]) v4[k5] = u2(d4[x3], p7[k5]), x3++, k5++;
-    else if (h7[j3] === a4[w3]) v4[w3] = u2(d4[j3], p7[w3]), j3--, w3--;
-    else if (h7[x3] === a4[w3]) v4[w3] = u2(d4[x3], p7[w3]), v2(s9, v4[w3 + 1], d4[x3]), x3++, w3--;
-    else if (h7[j3] === a4[k5]) v4[k5] = u2(d4[j3], p7[k5]), v2(s9, d4[x3], d4[j3]), j3--, k5++;
-    else if (void 0 === m4 && (m4 = u5(a4, k5, w3), y4 = u5(h7, x3, j3)), m4.has(h7[x3])) if (m4.has(h7[j3])) {
-      const e14 = y4.get(a4[k5]), t9 = void 0 !== e14 ? d4[e14] : null;
-      if (null === t9) {
-        const e15 = v2(s9, d4[x3]);
-        u2(e15, p7[k5]), v4[k5] = e15;
-      } else v4[k5] = u2(t9, p7[k5]), v2(s9, d4[x3], t9), d4[e14] = null;
-      k5++;
-    } else h2(d4[j3]), j3--;
-    else h2(d4[x3]), x3++;
-    for (; k5 <= w3; ) {
-      const e14 = v2(s9, v4[w3 + 1]);
-      u2(e14, p7[k5]), v4[k5++] = e14;
-    }
-    for (; x3 <= j3; ) {
-      const e14 = d4[x3++];
-      null !== e14 && h2(e14);
-    }
-    return this.ut = a4, p2(s9, v4), E;
+});
+
+// ../frontend/node_modules/lit/directives/repeat.js
+var init_repeat2 = __esm({
+  "../frontend/node_modules/lit/directives/repeat.js"() {
+    init_repeat();
   }
 });
 
 // ../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/directives/style-map.js
-var n7 = "important";
-var i8 = " !" + n7;
-var o9 = e2(class extends i2 {
-  constructor(t8) {
-    if (super(t8), t8.type !== t2.ATTRIBUTE || "style" !== t8.name || t8.strings?.length > 2) throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.");
-  }
-  render(t8) {
-    return Object.keys(t8).reduce((e14, r11) => {
-      const s9 = t8[r11];
-      return null == s9 ? e14 : e14 + `${r11 = r11.includes("-") ? r11 : r11.replace(/(?:^(webkit|moz|ms|o)|)(?=[A-Z])/g, "-$&").toLowerCase()}:${s9};`;
-    }, "");
-  }
-  update(e14, [r11]) {
-    const { style: s9 } = e14.element;
-    if (void 0 === this.ft) return this.ft = new Set(Object.keys(r11)), this.render(r11);
-    for (const t8 of this.ft) null == r11[t8] && (this.ft.delete(t8), t8.includes("-") ? s9.removeProperty(t8) : s9[t8] = null);
-    for (const t8 in r11) {
-      const e15 = r11[t8];
-      if (null != e15) {
-        this.ft.add(t8);
-        const r12 = "string" == typeof e15 && e15.endsWith(i8);
-        t8.includes("-") || r12 ? s9.setProperty(t8, r12 ? e15.slice(0, -11) : e15, r12 ? n7 : "") : s9[t8] = e15;
+var n7, i8, o9;
+var init_style_map = __esm({
+  "../frontend/node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/directives/style-map.js"() {
+    init_lit_html();
+    init_directive();
+    n7 = "important";
+    i8 = " !" + n7;
+    o9 = e2(class extends i2 {
+      constructor(t8) {
+        if (super(t8), t8.type !== t2.ATTRIBUTE || "style" !== t8.name || t8.strings?.length > 2) throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.");
       }
-    }
-    return E;
+      render(t8) {
+        return Object.keys(t8).reduce((e14, r11) => {
+          const s9 = t8[r11];
+          return null == s9 ? e14 : e14 + `${r11 = r11.includes("-") ? r11 : r11.replace(/(?:^(webkit|moz|ms|o)|)(?=[A-Z])/g, "-$&").toLowerCase()}:${s9};`;
+        }, "");
+      }
+      update(e14, [r11]) {
+        const { style: s9 } = e14.element;
+        if (void 0 === this.ft) return this.ft = new Set(Object.keys(r11)), this.render(r11);
+        for (const t8 of this.ft) null == r11[t8] && (this.ft.delete(t8), t8.includes("-") ? s9.removeProperty(t8) : s9[t8] = null);
+        for (const t8 in r11) {
+          const e15 = r11[t8];
+          if (null != e15) {
+            this.ft.add(t8);
+            const r12 = "string" == typeof e15 && e15.endsWith(i8);
+            t8.includes("-") || r12 ? s9.setProperty(t8, r12 ? e15.slice(0, -11) : e15, r12 ? n7 : "") : s9[t8] = e15;
+          }
+        }
+        return E;
+      }
+    });
+  }
+});
+
+// ../frontend/node_modules/lit/directives/style-map.js
+var init_style_map2 = __esm({
+  "../frontend/node_modules/lit/directives/style-map.js"() {
+    init_style_map();
   }
 });
 
 // ../frontend/node_modules/.pnpm/memoize-one@6.0.0/node_modules/memoize-one/dist/memoize-one.esm.js
-var safeIsNaN = Number.isNaN || function ponyfill(value) {
-  return typeof value === "number" && value !== value;
-};
 function isEqual(first, second) {
   if (first === second) {
     return true;
@@ -1559,9 +3366,22 @@ function memoizeOne(resultFn, isEqual2) {
   };
   return memoized;
 }
+var safeIsNaN;
+var init_memoize_one_esm = __esm({
+  "../frontend/node_modules/.pnpm/memoize-one@6.0.0/node_modules/memoize-one/dist/memoize-one.esm.js"() {
+    safeIsNaN = Number.isNaN || function ponyfill(value) {
+      return typeof value === "number" && value !== value;
+    };
+  }
+});
 
 // ../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/constants/index.js
-var constructFromSymbol2 = Symbol.for("constructDateFrom");
+var constructFromSymbol2;
+var init_constants2 = __esm({
+  "../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/constants/index.js"() {
+    constructFromSymbol2 = Symbol.for("constructDateFrom");
+  }
+});
 
 // ../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/tzName/index.js
 function tzName(timeZone, date, format = "long") {
@@ -1572,10 +3392,12 @@ function tzName(timeZone, date, format = "long") {
     timeZoneName: format
   }).format(date).split(/\s/g).slice(2).join(" ");
 }
+var init_tzName = __esm({
+  "../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/tzName/index.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/tzOffset/index.js
-var offsetFormatCache = {};
-var offsetCache = {};
 function tzOffset(timeZone, date) {
   try {
     const format = offsetFormatCache[timeZone] ||= new Intl.DateTimeFormat("en-US", {
@@ -1592,88 +3414,22 @@ function tzOffset(timeZone, date) {
     return NaN;
   }
 }
-var offsetRe = /([+-]\d\d):?(\d\d)?/;
 function calcOffset(cacheStr, values) {
   const hours = +(values[0] || 0);
   const minutes = +(values[1] || 0);
   const seconds = +(values[2] || 0) / 60;
   return offsetCache[cacheStr] = hours * 60 + minutes > 0 ? hours * 60 + minutes + seconds : hours * 60 - minutes - seconds;
 }
-
-// ../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/date/mini.js
-var TZDateMini = class _TZDateMini extends Date {
-  //#region static
-  constructor(...args) {
-    super();
-    if (args.length > 1 && typeof args[args.length - 1] === "string") {
-      this.timeZone = args.pop();
-    }
-    this.internal = /* @__PURE__ */ new Date();
-    if (isNaN(tzOffset(this.timeZone, this))) {
-      this.setTime(NaN);
-    } else {
-      if (!args.length) {
-        this.setTime(Date.now());
-      } else if (typeof args[0] === "number" && (args.length === 1 || args.length === 2 && typeof args[1] !== "number")) {
-        this.setTime(args[0]);
-      } else if (typeof args[0] === "string") {
-        this.setTime(+new Date(args[0]));
-      } else if (args[0] instanceof Date) {
-        this.setTime(+args[0]);
-      } else {
-        this.setTime(+new Date(...args));
-        adjustToSystemTZ(this, args);
-      }
-    }
-  }
-  static tz(tz, ...args) {
-    return args.length ? new _TZDateMini(...args, tz) : new _TZDateMini(Date.now(), tz);
-  }
-  //#endregion
-  //#region time zone
-  withTimeZone(timeZone) {
-    return new _TZDateMini(+this, timeZone);
-  }
-  getTimezoneOffset() {
-    const offset = -tzOffset(this.timeZone, this);
-    return offset > 0 ? Math.floor(offset) : Math.ceil(offset);
-  }
-  //#endregion
-  //#region time
-  setTime(_time) {
-    Date.prototype.setTime.apply(this, arguments);
-    syncToInternal(this);
-    return +this;
-  }
-  //#endregion
-  //#region date-fns integration
-  [Symbol.for("constructDateFrom")](date) {
-    return new _TZDateMini(+new Date(date), this.timeZone);
-  }
-  //#endregion
-};
-var re = /^(get|set)(?!UTC)/;
-Object.getOwnPropertyNames(Date.prototype).forEach((method) => {
-  if (!re.test(method)) return;
-  const utcMethod = method.replace(re, "$1UTC");
-  if (!TZDateMini.prototype[utcMethod]) return;
-  if (method.startsWith("get")) {
-    TZDateMini.prototype[method] = function() {
-      return this.internal[utcMethod]();
-    };
-  } else {
-    TZDateMini.prototype[method] = function() {
-      Date.prototype[utcMethod].apply(this.internal, arguments);
-      syncFromInternal(this);
-      return +this;
-    };
-    TZDateMini.prototype[utcMethod] = function() {
-      Date.prototype[utcMethod].apply(this, arguments);
-      syncToInternal(this);
-      return +this;
-    };
+var offsetFormatCache, offsetCache, offsetRe;
+var init_tzOffset = __esm({
+  "../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/tzOffset/index.js"() {
+    offsetFormatCache = {};
+    offsetCache = {};
+    offsetRe = /([+-]\d\d):?(\d\d)?/;
   }
 });
+
+// ../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/date/mini.js
 function syncToInternal(date) {
   date.internal.setTime(+date);
   date.internal.setUTCSeconds(date.internal.getUTCSeconds() - // Round after converting minutes to seconds to avoid fractional offset
@@ -1750,510 +3506,656 @@ function targetInternalTime(date, time) {
   internal.setUTCSeconds(internal.getUTCSeconds() - Math.round(-tzOffset(date.timeZone, internal) * 60));
   return +internal;
 }
+var TZDateMini, re;
+var init_mini = __esm({
+  "../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/date/mini.js"() {
+    init_tzOffset();
+    TZDateMini = class _TZDateMini extends Date {
+      //#region static
+      constructor(...args) {
+        super();
+        if (args.length > 1 && typeof args[args.length - 1] === "string") {
+          this.timeZone = args.pop();
+        }
+        this.internal = /* @__PURE__ */ new Date();
+        if (isNaN(tzOffset(this.timeZone, this))) {
+          this.setTime(NaN);
+        } else {
+          if (!args.length) {
+            this.setTime(Date.now());
+          } else if (typeof args[0] === "number" && (args.length === 1 || args.length === 2 && typeof args[1] !== "number")) {
+            this.setTime(args[0]);
+          } else if (typeof args[0] === "string") {
+            this.setTime(+new Date(args[0]));
+          } else if (args[0] instanceof Date) {
+            this.setTime(+args[0]);
+          } else {
+            this.setTime(+new Date(...args));
+            adjustToSystemTZ(this, args);
+          }
+        }
+      }
+      static tz(tz, ...args) {
+        return args.length ? new _TZDateMini(...args, tz) : new _TZDateMini(Date.now(), tz);
+      }
+      //#endregion
+      //#region time zone
+      withTimeZone(timeZone) {
+        return new _TZDateMini(+this, timeZone);
+      }
+      getTimezoneOffset() {
+        const offset = -tzOffset(this.timeZone, this);
+        return offset > 0 ? Math.floor(offset) : Math.ceil(offset);
+      }
+      //#endregion
+      //#region time
+      setTime(_time) {
+        Date.prototype.setTime.apply(this, arguments);
+        syncToInternal(this);
+        return +this;
+      }
+      //#endregion
+      //#region date-fns integration
+      [Symbol.for("constructDateFrom")](date) {
+        return new _TZDateMini(+new Date(date), this.timeZone);
+      }
+      //#endregion
+    };
+    re = /^(get|set)(?!UTC)/;
+    Object.getOwnPropertyNames(Date.prototype).forEach((method) => {
+      if (!re.test(method)) return;
+      const utcMethod = method.replace(re, "$1UTC");
+      if (!TZDateMini.prototype[utcMethod]) return;
+      if (method.startsWith("get")) {
+        TZDateMini.prototype[method] = function() {
+          return this.internal[utcMethod]();
+        };
+      } else {
+        TZDateMini.prototype[method] = function() {
+          Date.prototype[utcMethod].apply(this.internal, arguments);
+          syncFromInternal(this);
+          return +this;
+        };
+        TZDateMini.prototype[utcMethod] = function() {
+          Date.prototype[utcMethod].apply(this, arguments);
+          syncToInternal(this);
+          return +this;
+        };
+      }
+    });
+  }
+});
 
 // ../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/date/index.js
-var TZDate = class _TZDate extends TZDateMini {
-  //#region static
-  static tz(tz, ...args) {
-    return args.length ? new _TZDate(...args, tz) : new _TZDate(Date.now(), tz);
+var TZDate;
+var init_date = __esm({
+  "../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/date/index.js"() {
+    init_tzName();
+    init_mini();
+    TZDate = class _TZDate extends TZDateMini {
+      //#region static
+      static tz(tz, ...args) {
+        return args.length ? new _TZDate(...args, tz) : new _TZDate(Date.now(), tz);
+      }
+      //#endregion
+      //#region representation
+      toISOString() {
+        const [sign, hours, minutes] = this.tzComponents();
+        const tz = `${sign}${hours}:${minutes}`;
+        return this.internal.toISOString().slice(0, -1) + tz;
+      }
+      toString() {
+        return `${this.toDateString()} ${this.toTimeString()}`;
+      }
+      toDateString() {
+        const [day, date, month, year] = this.internal.toUTCString().split(" ");
+        return `${day?.slice(0, -1)} ${month} ${date} ${year}`;
+      }
+      toTimeString() {
+        const time = this.internal.toUTCString().split(" ")[4];
+        const [sign, hours, minutes] = this.tzComponents();
+        return `${time} GMT${sign}${hours}${minutes} (${tzName(this.timeZone, this)})`;
+      }
+      toLocaleString(locales, options) {
+        return Date.prototype.toLocaleString.call(this, locales, {
+          ...options,
+          timeZone: options?.timeZone || this.timeZone
+        });
+      }
+      toLocaleDateString(locales, options) {
+        return Date.prototype.toLocaleDateString.call(this, locales, {
+          ...options,
+          timeZone: options?.timeZone || this.timeZone
+        });
+      }
+      toLocaleTimeString(locales, options) {
+        return Date.prototype.toLocaleTimeString.call(this, locales, {
+          ...options,
+          timeZone: options?.timeZone || this.timeZone
+        });
+      }
+      //#endregion
+      //#region private
+      tzComponents() {
+        const offset = this.getTimezoneOffset();
+        const sign = offset > 0 ? "-" : "+";
+        const hours = String(Math.floor(Math.abs(offset) / 60)).padStart(2, "0");
+        const minutes = String(Math.abs(offset) % 60).padStart(2, "0");
+        return [sign, hours, minutes];
+      }
+      //#endregion
+      withTimeZone(timeZone) {
+        return new _TZDate(+this, timeZone);
+      }
+      //#region date-fns integration
+      [Symbol.for("constructDateFrom")](date) {
+        return new _TZDate(+new Date(date), this.timeZone);
+      }
+      //#endregion
+    };
   }
-  //#endregion
-  //#region representation
-  toISOString() {
-    const [sign, hours, minutes] = this.tzComponents();
-    const tz = `${sign}${hours}:${minutes}`;
-    return this.internal.toISOString().slice(0, -1) + tz;
+});
+
+// ../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/tz/index.js
+var init_tz = __esm({
+  "../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/tz/index.js"() {
+    init_date();
   }
-  toString() {
-    return `${this.toDateString()} ${this.toTimeString()}`;
+});
+
+// ../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/tzScan/index.js
+var init_tzScan = __esm({
+  "../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/tzScan/index.js"() {
+    init_tzOffset();
   }
-  toDateString() {
-    const [day, date, month, year] = this.internal.toUTCString().split(" ");
-    return `${day?.slice(0, -1)} ${month} ${date} ${year}`;
+});
+
+// ../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/index.js
+var init_tz2 = __esm({
+  "../frontend/node_modules/.pnpm/@date-fns+tz@1.5.0/node_modules/@date-fns/tz/index.js"() {
+    init_constants2();
+    init_date();
+    init_mini();
+    init_tz();
+    init_tzOffset();
+    init_tzScan();
+    init_tzName();
   }
-  toTimeString() {
-    const time = this.internal.toUTCString().split(" ")[4];
-    const [sign, hours, minutes] = this.tzComponents();
-    return `${time} GMT${sign}${hours}${minutes} (${tzName(this.timeZone, this)})`;
+});
+
+// frontend/src/data/frontend.ts
+var init_frontend = __esm({
+  "frontend/src/data/frontend.ts"() {
   }
-  toLocaleString(locales, options) {
-    return Date.prototype.toLocaleString.call(this, locales, {
-      ...options,
-      timeZone: options?.timeZone || this.timeZone
-    });
+});
+
+// frontend/src/data/translation.ts
+var init_translation = __esm({
+  "frontend/src/data/translation.ts"() {
+    init_frontend();
   }
-  toLocaleDateString(locales, options) {
-    return Date.prototype.toLocaleDateString.call(this, locales, {
-      ...options,
-      timeZone: options?.timeZone || this.timeZone
-    });
-  }
-  toLocaleTimeString(locales, options) {
-    return Date.prototype.toLocaleTimeString.call(this, locales, {
-      ...options,
-      timeZone: options?.timeZone || this.timeZone
-    });
-  }
-  //#endregion
-  //#region private
-  tzComponents() {
-    const offset = this.getTimezoneOffset();
-    const sign = offset > 0 ? "-" : "+";
-    const hours = String(Math.floor(Math.abs(offset) / 60)).padStart(2, "0");
-    const minutes = String(Math.abs(offset) % 60).padStart(2, "0");
-    return [sign, hours, minutes];
-  }
-  //#endregion
-  withTimeZone(timeZone) {
-    return new _TZDate(+this, timeZone);
-  }
-  //#region date-fns integration
-  [Symbol.for("constructDateFrom")](date) {
-    return new _TZDate(+new Date(date), this.timeZone);
-  }
-  //#endregion
-};
+});
 
 // ../frontend/node_modules/.pnpm/@vvo+tzdb@6.204.0/node_modules/@vvo/tzdb/dist/index.js
-var time_zones_names_default = [
-  "Africa/Abidjan",
-  "Africa/Accra",
-  "Africa/Addis_Ababa",
-  "Africa/Algiers",
-  "Africa/Asmara",
-  "Africa/Bamako",
-  "Africa/Bangui",
-  "Africa/Banjul",
-  "Africa/Bissau",
-  "Africa/Blantyre",
-  "Africa/Brazzaville",
-  "Africa/Bujumbura",
-  "Africa/Cairo",
-  "Africa/Casablanca",
-  "Africa/Ceuta",
-  "Africa/Conakry",
-  "Africa/Dakar",
-  "Africa/Dar_es_Salaam",
-  "Africa/Djibouti",
-  "Africa/Douala",
-  "Africa/El_Aaiun",
-  "Africa/Freetown",
-  "Africa/Gaborone",
-  "Africa/Harare",
-  "Africa/Johannesburg",
-  "Africa/Juba",
-  "Africa/Kampala",
-  "Africa/Khartoum",
-  "Africa/Kigali",
-  "Africa/Kinshasa",
-  "Africa/Lagos",
-  "Africa/Libreville",
-  "Africa/Lome",
-  "Africa/Luanda",
-  "Africa/Lubumbashi",
-  "Africa/Lusaka",
-  "Africa/Malabo",
-  "Africa/Maputo",
-  "Africa/Maseru",
-  "Africa/Mbabane",
-  "Africa/Mogadishu",
-  "Africa/Monrovia",
-  "Africa/Nairobi",
-  "Africa/Ndjamena",
-  "Africa/Niamey",
-  "Africa/Nouakchott",
-  "Africa/Ouagadougou",
-  "Africa/Porto-Novo",
-  "Africa/Sao_Tome",
-  "Africa/Tripoli",
-  "Africa/Tunis",
-  "Africa/Windhoek",
-  "America/Adak",
-  "America/Anchorage",
-  "America/Anguilla",
-  "America/Antigua",
-  "America/Araguaina",
-  "America/Argentina/Buenos_Aires",
-  "America/Argentina/Catamarca",
-  "America/Argentina/Cordoba",
-  "America/Argentina/Jujuy",
-  "America/Argentina/La_Rioja",
-  "America/Argentina/Mendoza",
-  "America/Argentina/Rio_Gallegos",
-  "America/Argentina/Salta",
-  "America/Argentina/San_Juan",
-  "America/Argentina/San_Luis",
-  "America/Argentina/Tucuman",
-  "America/Argentina/Ushuaia",
-  "America/Aruba",
-  "America/Asuncion",
-  "America/Atikokan",
-  "America/Bahia",
-  "America/Bahia_Banderas",
-  "America/Barbados",
-  "America/Belem",
-  "America/Belize",
-  "America/Blanc-Sablon",
-  "America/Boa_Vista",
-  "America/Bogota",
-  "America/Boise",
-  "America/Cambridge_Bay",
-  "America/Campo_Grande",
-  "America/Cancun",
-  "America/Caracas",
-  "America/Cayenne",
-  "America/Cayman",
-  "America/Chicago",
-  "America/Chihuahua",
-  "America/Ciudad_Juarez",
-  "America/Costa_Rica",
-  "America/Coyhaique",
-  "America/Creston",
-  "America/Cuiaba",
-  "America/Curacao",
-  "America/Danmarkshavn",
-  "America/Dawson",
-  "America/Dawson_Creek",
-  "America/Denver",
-  "America/Detroit",
-  "America/Dominica",
-  "America/Edmonton",
-  "America/Eirunepe",
-  "America/El_Salvador",
-  "America/Fort_Nelson",
-  "America/Fortaleza",
-  "America/Glace_Bay",
-  "America/Goose_Bay",
-  "America/Grand_Turk",
-  "America/Grenada",
-  "America/Guadeloupe",
-  "America/Guatemala",
-  "America/Guayaquil",
-  "America/Guyana",
-  "America/Halifax",
-  "America/Havana",
-  "America/Hermosillo",
-  "America/Indiana/Indianapolis",
-  "America/Indiana/Knox",
-  "America/Indiana/Marengo",
-  "America/Indiana/Petersburg",
-  "America/Indiana/Tell_City",
-  "America/Indiana/Vevay",
-  "America/Indiana/Vincennes",
-  "America/Indiana/Winamac",
-  "America/Inuvik",
-  "America/Iqaluit",
-  "America/Jamaica",
-  "America/Juneau",
-  "America/Kentucky/Louisville",
-  "America/Kentucky/Monticello",
-  "America/Kralendijk",
-  "America/La_Paz",
-  "America/Lima",
-  "America/Los_Angeles",
-  "America/Lower_Princes",
-  "America/Maceio",
-  "America/Managua",
-  "America/Manaus",
-  "America/Marigot",
-  "America/Martinique",
-  "America/Matamoros",
-  "America/Mazatlan",
-  "America/Menominee",
-  "America/Merida",
-  "America/Metlakatla",
-  "America/Mexico_City",
-  "America/Miquelon",
-  "America/Moncton",
-  "America/Monterrey",
-  "America/Montevideo",
-  "America/Montserrat",
-  "America/Nassau",
-  "America/New_York",
-  "America/Nome",
-  "America/Noronha",
-  "America/North_Dakota/Beulah",
-  "America/North_Dakota/Center",
-  "America/North_Dakota/New_Salem",
-  "America/Nuuk",
-  "America/Ojinaga",
-  "America/Panama",
-  "America/Paramaribo",
-  "America/Phoenix",
-  "America/Port-au-Prince",
-  "America/Port_of_Spain",
-  "America/Porto_Velho",
-  "America/Puerto_Rico",
-  "America/Punta_Arenas",
-  "America/Rankin_Inlet",
-  "America/Recife",
-  "America/Regina",
-  "America/Resolute",
-  "America/Rio_Branco",
-  "America/Santarem",
-  "America/Santiago",
-  "America/Santo_Domingo",
-  "America/Sao_Paulo",
-  "America/Scoresbysund",
-  "America/Sitka",
-  "America/St_Barthelemy",
-  "America/St_Johns",
-  "America/St_Kitts",
-  "America/St_Lucia",
-  "America/St_Thomas",
-  "America/St_Vincent",
-  "America/Swift_Current",
-  "America/Tegucigalpa",
-  "America/Thule",
-  "America/Tijuana",
-  "America/Toronto",
-  "America/Tortola",
-  "America/Vancouver",
-  "America/Whitehorse",
-  "America/Winnipeg",
-  "America/Yakutat",
-  "Antarctica/Casey",
-  "Antarctica/Davis",
-  "Antarctica/DumontDUrville",
-  "Antarctica/Macquarie",
-  "Antarctica/Mawson",
-  "Antarctica/McMurdo",
-  "Antarctica/Palmer",
-  "Antarctica/Rothera",
-  "Antarctica/Syowa",
-  "Antarctica/Troll",
-  "Antarctica/Vostok",
-  "Arctic/Longyearbyen",
-  "Asia/Aden",
-  "Asia/Almaty",
-  "Asia/Amman",
-  "Asia/Anadyr",
-  "Asia/Aqtau",
-  "Asia/Aqtobe",
-  "Asia/Ashgabat",
-  "Asia/Atyrau",
-  "Asia/Baghdad",
-  "Asia/Bahrain",
-  "Asia/Baku",
-  "Asia/Bangkok",
-  "Asia/Barnaul",
-  "Asia/Beirut",
-  "Asia/Bishkek",
-  "Asia/Brunei",
-  "Asia/Chita",
-  "Asia/Colombo",
-  "Asia/Damascus",
-  "Asia/Dhaka",
-  "Asia/Dili",
-  "Asia/Dubai",
-  "Asia/Dushanbe",
-  "Asia/Famagusta",
-  "Asia/Gaza",
-  "Asia/Hebron",
-  "Asia/Ho_Chi_Minh",
-  "Asia/Hong_Kong",
-  "Asia/Hovd",
-  "Asia/Irkutsk",
-  "Asia/Jakarta",
-  "Asia/Jayapura",
-  "Asia/Jerusalem",
-  "Asia/Kabul",
-  "Asia/Kamchatka",
-  "Asia/Karachi",
-  "Asia/Kathmandu",
-  "Asia/Khandyga",
-  "Asia/Kolkata",
-  "Asia/Krasnoyarsk",
-  "Asia/Kuala_Lumpur",
-  "Asia/Kuching",
-  "Asia/Kuwait",
-  "Asia/Macau",
-  "Asia/Magadan",
-  "Asia/Makassar",
-  "Asia/Manila",
-  "Asia/Muscat",
-  "Asia/Nicosia",
-  "Asia/Novokuznetsk",
-  "Asia/Novosibirsk",
-  "Asia/Omsk",
-  "Asia/Oral",
-  "Asia/Phnom_Penh",
-  "Asia/Pontianak",
-  "Asia/Pyongyang",
-  "Asia/Qatar",
-  "Asia/Qostanay",
-  "Asia/Qyzylorda",
-  "Asia/Riyadh",
-  "Asia/Sakhalin",
-  "Asia/Samarkand",
-  "Asia/Seoul",
-  "Asia/Shanghai",
-  "Asia/Singapore",
-  "Asia/Srednekolymsk",
-  "Asia/Taipei",
-  "Asia/Tashkent",
-  "Asia/Tbilisi",
-  "Asia/Tehran",
-  "Asia/Thimphu",
-  "Asia/Tokyo",
-  "Asia/Tomsk",
-  "Asia/Ulaanbaatar",
-  "Asia/Urumqi",
-  "Asia/Ust-Nera",
-  "Asia/Vientiane",
-  "Asia/Vladivostok",
-  "Asia/Yakutsk",
-  "Asia/Yangon",
-  "Asia/Yekaterinburg",
-  "Asia/Yerevan",
-  "Atlantic/Azores",
-  "Atlantic/Bermuda",
-  "Atlantic/Canary",
-  "Atlantic/Cape_Verde",
-  "Atlantic/Faroe",
-  "Atlantic/Madeira",
-  "Atlantic/Reykjavik",
-  "Atlantic/South_Georgia",
-  "Atlantic/St_Helena",
-  "Atlantic/Stanley",
-  "Australia/Adelaide",
-  "Australia/Brisbane",
-  "Australia/Broken_Hill",
-  "Australia/Darwin",
-  "Australia/Eucla",
-  "Australia/Hobart",
-  "Australia/Lindeman",
-  "Australia/Lord_Howe",
-  "Australia/Melbourne",
-  "Australia/Perth",
-  "Australia/Sydney",
-  "Europe/Amsterdam",
-  "Europe/Andorra",
-  "Europe/Astrakhan",
-  "Europe/Athens",
-  "Europe/Belgrade",
-  "Europe/Berlin",
-  "Europe/Bratislava",
-  "Europe/Brussels",
-  "Europe/Bucharest",
-  "Europe/Budapest",
-  "Europe/Busingen",
-  "Europe/Chisinau",
-  "Europe/Copenhagen",
-  "Europe/Dublin",
-  "Europe/Gibraltar",
-  "Europe/Guernsey",
-  "Europe/Helsinki",
-  "Europe/Isle_of_Man",
-  "Europe/Istanbul",
-  "Europe/Jersey",
-  "Europe/Kaliningrad",
-  "Europe/Kirov",
-  "Europe/Kyiv",
-  "Europe/Lisbon",
-  "Europe/Ljubljana",
-  "Europe/London",
-  "Europe/Luxembourg",
-  "Europe/Madrid",
-  "Europe/Malta",
-  "Europe/Mariehamn",
-  "Europe/Minsk",
-  "Europe/Monaco",
-  "Europe/Moscow",
-  "Europe/Oslo",
-  "Europe/Paris",
-  "Europe/Podgorica",
-  "Europe/Prague",
-  "Europe/Riga",
-  "Europe/Rome",
-  "Europe/Samara",
-  "Europe/San_Marino",
-  "Europe/Sarajevo",
-  "Europe/Saratov",
-  "Europe/Simferopol",
-  "Europe/Skopje",
-  "Europe/Sofia",
-  "Europe/Stockholm",
-  "Europe/Tallinn",
-  "Europe/Tirane",
-  "Europe/Ulyanovsk",
-  "Europe/Vaduz",
-  "Europe/Vatican",
-  "Europe/Vienna",
-  "Europe/Vilnius",
-  "Europe/Volgograd",
-  "Europe/Warsaw",
-  "Europe/Zagreb",
-  "Europe/Zurich",
-  "Indian/Antananarivo",
-  "Indian/Chagos",
-  "Indian/Christmas",
-  "Indian/Cocos",
-  "Indian/Comoro",
-  "Indian/Kerguelen",
-  "Indian/Mahe",
-  "Indian/Maldives",
-  "Indian/Mauritius",
-  "Indian/Mayotte",
-  "Indian/Reunion",
-  "Pacific/Apia",
-  "Pacific/Auckland",
-  "Pacific/Bougainville",
-  "Pacific/Chatham",
-  "Pacific/Chuuk",
-  "Pacific/Easter",
-  "Pacific/Efate",
-  "Pacific/Fakaofo",
-  "Pacific/Fiji",
-  "Pacific/Funafuti",
-  "Pacific/Galapagos",
-  "Pacific/Gambier",
-  "Pacific/Guadalcanal",
-  "Pacific/Guam",
-  "Pacific/Honolulu",
-  "Pacific/Kanton",
-  "Pacific/Kiritimati",
-  "Pacific/Kosrae",
-  "Pacific/Kwajalein",
-  "Pacific/Majuro",
-  "Pacific/Marquesas",
-  "Pacific/Midway",
-  "Pacific/Nauru",
-  "Pacific/Niue",
-  "Pacific/Norfolk",
-  "Pacific/Noumea",
-  "Pacific/Pago_Pago",
-  "Pacific/Palau",
-  "Pacific/Pitcairn",
-  "Pacific/Pohnpei",
-  "Pacific/Port_Moresby",
-  "Pacific/Rarotonga",
-  "Pacific/Saipan",
-  "Pacific/Tahiti",
-  "Pacific/Tarawa",
-  "Pacific/Tongatapu",
-  "Pacific/Wake",
-  "Pacific/Wallis"
-];
-var timeZonesNames = time_zones_names_default;
+var time_zones_names_default, timeZonesNames;
+var init_dist = __esm({
+  "../frontend/node_modules/.pnpm/@vvo+tzdb@6.204.0/node_modules/@vvo/tzdb/dist/index.js"() {
+    time_zones_names_default = [
+      "Africa/Abidjan",
+      "Africa/Accra",
+      "Africa/Addis_Ababa",
+      "Africa/Algiers",
+      "Africa/Asmara",
+      "Africa/Bamako",
+      "Africa/Bangui",
+      "Africa/Banjul",
+      "Africa/Bissau",
+      "Africa/Blantyre",
+      "Africa/Brazzaville",
+      "Africa/Bujumbura",
+      "Africa/Cairo",
+      "Africa/Casablanca",
+      "Africa/Ceuta",
+      "Africa/Conakry",
+      "Africa/Dakar",
+      "Africa/Dar_es_Salaam",
+      "Africa/Djibouti",
+      "Africa/Douala",
+      "Africa/El_Aaiun",
+      "Africa/Freetown",
+      "Africa/Gaborone",
+      "Africa/Harare",
+      "Africa/Johannesburg",
+      "Africa/Juba",
+      "Africa/Kampala",
+      "Africa/Khartoum",
+      "Africa/Kigali",
+      "Africa/Kinshasa",
+      "Africa/Lagos",
+      "Africa/Libreville",
+      "Africa/Lome",
+      "Africa/Luanda",
+      "Africa/Lubumbashi",
+      "Africa/Lusaka",
+      "Africa/Malabo",
+      "Africa/Maputo",
+      "Africa/Maseru",
+      "Africa/Mbabane",
+      "Africa/Mogadishu",
+      "Africa/Monrovia",
+      "Africa/Nairobi",
+      "Africa/Ndjamena",
+      "Africa/Niamey",
+      "Africa/Nouakchott",
+      "Africa/Ouagadougou",
+      "Africa/Porto-Novo",
+      "Africa/Sao_Tome",
+      "Africa/Tripoli",
+      "Africa/Tunis",
+      "Africa/Windhoek",
+      "America/Adak",
+      "America/Anchorage",
+      "America/Anguilla",
+      "America/Antigua",
+      "America/Araguaina",
+      "America/Argentina/Buenos_Aires",
+      "America/Argentina/Catamarca",
+      "America/Argentina/Cordoba",
+      "America/Argentina/Jujuy",
+      "America/Argentina/La_Rioja",
+      "America/Argentina/Mendoza",
+      "America/Argentina/Rio_Gallegos",
+      "America/Argentina/Salta",
+      "America/Argentina/San_Juan",
+      "America/Argentina/San_Luis",
+      "America/Argentina/Tucuman",
+      "America/Argentina/Ushuaia",
+      "America/Aruba",
+      "America/Asuncion",
+      "America/Atikokan",
+      "America/Bahia",
+      "America/Bahia_Banderas",
+      "America/Barbados",
+      "America/Belem",
+      "America/Belize",
+      "America/Blanc-Sablon",
+      "America/Boa_Vista",
+      "America/Bogota",
+      "America/Boise",
+      "America/Cambridge_Bay",
+      "America/Campo_Grande",
+      "America/Cancun",
+      "America/Caracas",
+      "America/Cayenne",
+      "America/Cayman",
+      "America/Chicago",
+      "America/Chihuahua",
+      "America/Ciudad_Juarez",
+      "America/Costa_Rica",
+      "America/Coyhaique",
+      "America/Creston",
+      "America/Cuiaba",
+      "America/Curacao",
+      "America/Danmarkshavn",
+      "America/Dawson",
+      "America/Dawson_Creek",
+      "America/Denver",
+      "America/Detroit",
+      "America/Dominica",
+      "America/Edmonton",
+      "America/Eirunepe",
+      "America/El_Salvador",
+      "America/Fort_Nelson",
+      "America/Fortaleza",
+      "America/Glace_Bay",
+      "America/Goose_Bay",
+      "America/Grand_Turk",
+      "America/Grenada",
+      "America/Guadeloupe",
+      "America/Guatemala",
+      "America/Guayaquil",
+      "America/Guyana",
+      "America/Halifax",
+      "America/Havana",
+      "America/Hermosillo",
+      "America/Indiana/Indianapolis",
+      "America/Indiana/Knox",
+      "America/Indiana/Marengo",
+      "America/Indiana/Petersburg",
+      "America/Indiana/Tell_City",
+      "America/Indiana/Vevay",
+      "America/Indiana/Vincennes",
+      "America/Indiana/Winamac",
+      "America/Inuvik",
+      "America/Iqaluit",
+      "America/Jamaica",
+      "America/Juneau",
+      "America/Kentucky/Louisville",
+      "America/Kentucky/Monticello",
+      "America/Kralendijk",
+      "America/La_Paz",
+      "America/Lima",
+      "America/Los_Angeles",
+      "America/Lower_Princes",
+      "America/Maceio",
+      "America/Managua",
+      "America/Manaus",
+      "America/Marigot",
+      "America/Martinique",
+      "America/Matamoros",
+      "America/Mazatlan",
+      "America/Menominee",
+      "America/Merida",
+      "America/Metlakatla",
+      "America/Mexico_City",
+      "America/Miquelon",
+      "America/Moncton",
+      "America/Monterrey",
+      "America/Montevideo",
+      "America/Montserrat",
+      "America/Nassau",
+      "America/New_York",
+      "America/Nome",
+      "America/Noronha",
+      "America/North_Dakota/Beulah",
+      "America/North_Dakota/Center",
+      "America/North_Dakota/New_Salem",
+      "America/Nuuk",
+      "America/Ojinaga",
+      "America/Panama",
+      "America/Paramaribo",
+      "America/Phoenix",
+      "America/Port-au-Prince",
+      "America/Port_of_Spain",
+      "America/Porto_Velho",
+      "America/Puerto_Rico",
+      "America/Punta_Arenas",
+      "America/Rankin_Inlet",
+      "America/Recife",
+      "America/Regina",
+      "America/Resolute",
+      "America/Rio_Branco",
+      "America/Santarem",
+      "America/Santiago",
+      "America/Santo_Domingo",
+      "America/Sao_Paulo",
+      "America/Scoresbysund",
+      "America/Sitka",
+      "America/St_Barthelemy",
+      "America/St_Johns",
+      "America/St_Kitts",
+      "America/St_Lucia",
+      "America/St_Thomas",
+      "America/St_Vincent",
+      "America/Swift_Current",
+      "America/Tegucigalpa",
+      "America/Thule",
+      "America/Tijuana",
+      "America/Toronto",
+      "America/Tortola",
+      "America/Vancouver",
+      "America/Whitehorse",
+      "America/Winnipeg",
+      "America/Yakutat",
+      "Antarctica/Casey",
+      "Antarctica/Davis",
+      "Antarctica/DumontDUrville",
+      "Antarctica/Macquarie",
+      "Antarctica/Mawson",
+      "Antarctica/McMurdo",
+      "Antarctica/Palmer",
+      "Antarctica/Rothera",
+      "Antarctica/Syowa",
+      "Antarctica/Troll",
+      "Antarctica/Vostok",
+      "Arctic/Longyearbyen",
+      "Asia/Aden",
+      "Asia/Almaty",
+      "Asia/Amman",
+      "Asia/Anadyr",
+      "Asia/Aqtau",
+      "Asia/Aqtobe",
+      "Asia/Ashgabat",
+      "Asia/Atyrau",
+      "Asia/Baghdad",
+      "Asia/Bahrain",
+      "Asia/Baku",
+      "Asia/Bangkok",
+      "Asia/Barnaul",
+      "Asia/Beirut",
+      "Asia/Bishkek",
+      "Asia/Brunei",
+      "Asia/Chita",
+      "Asia/Colombo",
+      "Asia/Damascus",
+      "Asia/Dhaka",
+      "Asia/Dili",
+      "Asia/Dubai",
+      "Asia/Dushanbe",
+      "Asia/Famagusta",
+      "Asia/Gaza",
+      "Asia/Hebron",
+      "Asia/Ho_Chi_Minh",
+      "Asia/Hong_Kong",
+      "Asia/Hovd",
+      "Asia/Irkutsk",
+      "Asia/Jakarta",
+      "Asia/Jayapura",
+      "Asia/Jerusalem",
+      "Asia/Kabul",
+      "Asia/Kamchatka",
+      "Asia/Karachi",
+      "Asia/Kathmandu",
+      "Asia/Khandyga",
+      "Asia/Kolkata",
+      "Asia/Krasnoyarsk",
+      "Asia/Kuala_Lumpur",
+      "Asia/Kuching",
+      "Asia/Kuwait",
+      "Asia/Macau",
+      "Asia/Magadan",
+      "Asia/Makassar",
+      "Asia/Manila",
+      "Asia/Muscat",
+      "Asia/Nicosia",
+      "Asia/Novokuznetsk",
+      "Asia/Novosibirsk",
+      "Asia/Omsk",
+      "Asia/Oral",
+      "Asia/Phnom_Penh",
+      "Asia/Pontianak",
+      "Asia/Pyongyang",
+      "Asia/Qatar",
+      "Asia/Qostanay",
+      "Asia/Qyzylorda",
+      "Asia/Riyadh",
+      "Asia/Sakhalin",
+      "Asia/Samarkand",
+      "Asia/Seoul",
+      "Asia/Shanghai",
+      "Asia/Singapore",
+      "Asia/Srednekolymsk",
+      "Asia/Taipei",
+      "Asia/Tashkent",
+      "Asia/Tbilisi",
+      "Asia/Tehran",
+      "Asia/Thimphu",
+      "Asia/Tokyo",
+      "Asia/Tomsk",
+      "Asia/Ulaanbaatar",
+      "Asia/Urumqi",
+      "Asia/Ust-Nera",
+      "Asia/Vientiane",
+      "Asia/Vladivostok",
+      "Asia/Yakutsk",
+      "Asia/Yangon",
+      "Asia/Yekaterinburg",
+      "Asia/Yerevan",
+      "Atlantic/Azores",
+      "Atlantic/Bermuda",
+      "Atlantic/Canary",
+      "Atlantic/Cape_Verde",
+      "Atlantic/Faroe",
+      "Atlantic/Madeira",
+      "Atlantic/Reykjavik",
+      "Atlantic/South_Georgia",
+      "Atlantic/St_Helena",
+      "Atlantic/Stanley",
+      "Australia/Adelaide",
+      "Australia/Brisbane",
+      "Australia/Broken_Hill",
+      "Australia/Darwin",
+      "Australia/Eucla",
+      "Australia/Hobart",
+      "Australia/Lindeman",
+      "Australia/Lord_Howe",
+      "Australia/Melbourne",
+      "Australia/Perth",
+      "Australia/Sydney",
+      "Europe/Amsterdam",
+      "Europe/Andorra",
+      "Europe/Astrakhan",
+      "Europe/Athens",
+      "Europe/Belgrade",
+      "Europe/Berlin",
+      "Europe/Bratislava",
+      "Europe/Brussels",
+      "Europe/Bucharest",
+      "Europe/Budapest",
+      "Europe/Busingen",
+      "Europe/Chisinau",
+      "Europe/Copenhagen",
+      "Europe/Dublin",
+      "Europe/Gibraltar",
+      "Europe/Guernsey",
+      "Europe/Helsinki",
+      "Europe/Isle_of_Man",
+      "Europe/Istanbul",
+      "Europe/Jersey",
+      "Europe/Kaliningrad",
+      "Europe/Kirov",
+      "Europe/Kyiv",
+      "Europe/Lisbon",
+      "Europe/Ljubljana",
+      "Europe/London",
+      "Europe/Luxembourg",
+      "Europe/Madrid",
+      "Europe/Malta",
+      "Europe/Mariehamn",
+      "Europe/Minsk",
+      "Europe/Monaco",
+      "Europe/Moscow",
+      "Europe/Oslo",
+      "Europe/Paris",
+      "Europe/Podgorica",
+      "Europe/Prague",
+      "Europe/Riga",
+      "Europe/Rome",
+      "Europe/Samara",
+      "Europe/San_Marino",
+      "Europe/Sarajevo",
+      "Europe/Saratov",
+      "Europe/Simferopol",
+      "Europe/Skopje",
+      "Europe/Sofia",
+      "Europe/Stockholm",
+      "Europe/Tallinn",
+      "Europe/Tirane",
+      "Europe/Ulyanovsk",
+      "Europe/Vaduz",
+      "Europe/Vatican",
+      "Europe/Vienna",
+      "Europe/Vilnius",
+      "Europe/Volgograd",
+      "Europe/Warsaw",
+      "Europe/Zagreb",
+      "Europe/Zurich",
+      "Indian/Antananarivo",
+      "Indian/Chagos",
+      "Indian/Christmas",
+      "Indian/Cocos",
+      "Indian/Comoro",
+      "Indian/Kerguelen",
+      "Indian/Mahe",
+      "Indian/Maldives",
+      "Indian/Mauritius",
+      "Indian/Mayotte",
+      "Indian/Reunion",
+      "Pacific/Apia",
+      "Pacific/Auckland",
+      "Pacific/Bougainville",
+      "Pacific/Chatham",
+      "Pacific/Chuuk",
+      "Pacific/Easter",
+      "Pacific/Efate",
+      "Pacific/Fakaofo",
+      "Pacific/Fiji",
+      "Pacific/Funafuti",
+      "Pacific/Galapagos",
+      "Pacific/Gambier",
+      "Pacific/Guadalcanal",
+      "Pacific/Guam",
+      "Pacific/Honolulu",
+      "Pacific/Kanton",
+      "Pacific/Kiritimati",
+      "Pacific/Kosrae",
+      "Pacific/Kwajalein",
+      "Pacific/Majuro",
+      "Pacific/Marquesas",
+      "Pacific/Midway",
+      "Pacific/Nauru",
+      "Pacific/Niue",
+      "Pacific/Norfolk",
+      "Pacific/Noumea",
+      "Pacific/Pago_Pago",
+      "Pacific/Palau",
+      "Pacific/Pitcairn",
+      "Pacific/Pohnpei",
+      "Pacific/Port_Moresby",
+      "Pacific/Rarotonga",
+      "Pacific/Saipan",
+      "Pacific/Tahiti",
+      "Pacific/Tarawa",
+      "Pacific/Tongatapu",
+      "Pacific/Wake",
+      "Pacific/Wallis"
+    ];
+    timeZonesNames = time_zones_names_default;
+  }
+});
 
 // frontend/src/common/datetime/resolve-time-zone.ts
-var isKnownTimeZone = (zone) => !!zone && (zone === "UTC" || zone === "Etc/UTC" || timeZonesNames.includes(zone));
-var RESOLVED_TIME_ZONE = [
-  globalThis.__haNativeTimeZone,
-  Intl.DateTimeFormat?.().resolvedOptions?.().timeZone
-].find(isKnownTimeZone);
+var isKnownTimeZone, RESOLVED_TIME_ZONE;
+var init_resolve_time_zone = __esm({
+  "frontend/src/common/datetime/resolve-time-zone.ts"() {
+    init_dist();
+    init_translation();
+    isKnownTimeZone = (zone) => !!zone && (zone === "UTC" || zone === "Etc/UTC" || timeZonesNames.includes(zone));
+    RESOLVED_TIME_ZONE = [
+      globalThis.__haNativeTimeZone,
+      Intl.DateTimeFormat?.().resolvedOptions?.().timeZone
+    ].find(isKnownTimeZone);
+  }
+});
 
 // frontend/src/common/datetime/calc_date.ts
-var calcZonedDate = (date, tz, fn5, options) => {
-  const tzDate = new TZDate(date, tz);
-  const fnResult = fn5(tzDate, options);
-  if (fnResult instanceof Date) {
-    return new Date(fnResult.getTime());
+var calcZonedDate, calcDate;
+var init_calc_date = __esm({
+  "frontend/src/common/datetime/calc_date.ts"() {
+    init_tz2();
+    init_translation();
+    init_resolve_time_zone();
+    calcZonedDate = (date, tz, fn5, options) => {
+      const tzDate = new TZDate(date, tz);
+      const fnResult = fn5(tzDate, options);
+      if (fnResult instanceof Date) {
+        return new Date(fnResult.getTime());
+      }
+      return fnResult;
+    };
+    calcDate = (date, fn5, locale, config, options) => locale.time_zone === "server" /* server */ ? calcZonedDate(date, config.time_zone, fn5, options) : fn5(date, options);
   }
-  return fnResult;
-};
-var calcDate = (date, fn5, locale, config, options) => locale.time_zone === "server" /* server */ ? calcZonedDate(date, config.time_zone, fn5, options) : fn5(date, options);
+});
 
 // ../frontend/node_modules/.pnpm/weekstart@2.0.0/node_modules/weekstart/dist/es-module/api.js
 function getWeekStartByRegion(regionCode, regionDayMap2) {
@@ -2281,460 +4183,582 @@ function getWeekStartByLocale(locale, langRegionMap2, regionDayMap2) {
   }
   return 1;
 }
+var init_api = __esm({
+  "../frontend/node_modules/.pnpm/weekstart@2.0.0/node_modules/weekstart/dist/es-module/api.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/weekstart@2.0.0/node_modules/weekstart/dist/es-module/langRegionMap.js
-var langRegionMap = {
-  en: "US",
-  hi: "IN",
-  deva: "IN",
-  te: "IN",
-  mr: "IN",
-  ta: "IN",
-  gu: "IN",
-  kn: "IN",
-  or: "IN",
-  ml: "IN",
-  pa: "IN",
-  bho: "IN",
-  awa: "IN",
-  as: "IN",
-  mwr: "IN",
-  mai: "IN",
-  mag: "IN",
-  bgc: "IN",
-  hne: "IN",
-  dcc: "IN",
-  bn: "BD",
-  beng: "BD",
-  rkt: "BD",
-  dz: "BT",
-  tibt: "BT",
-  tn: "BW",
-  am: "ET",
-  ethi: "ET",
-  om: "ET",
-  quc: "GT",
-  id: "ID",
-  jv: "ID",
-  su: "ID",
-  mad: "ID",
-  ms_arab: "ID",
-  he: "IL",
-  hebr: "IL",
-  jam: "JM",
-  ja: "JP",
-  jpan: "JP",
-  km: "KH",
-  khmr: "KH",
-  ko: "KR",
-  kore: "KR",
-  lo: "LA",
-  laoo: "LA",
-  mh: "MH",
-  my: "MM",
-  mymr: "MM",
-  mt: "MT",
-  ne: "NP",
-  fil: "PH",
-  ceb: "PH",
-  ilo: "PH",
-  ur: "PK",
-  pa_arab: "PK",
-  lah: "PK",
-  ps: "PK",
-  sd: "PK",
-  skr: "PK",
-  gn: "PY",
-  th: "TH",
-  thai: "TH",
-  tts: "TH",
-  zh_hant: "TW",
-  hant: "TW",
-  sm: "WS",
-  zu: "ZA",
-  sn: "ZW",
-  arq: "DZ",
-  ar: "EG",
-  arab: "EG",
-  arz: "EG",
-  fa: "IR",
-  az_arab: "IR",
-  dv: "MV",
-  thaa: "MV"
-};
-var langRegionMap_default = langRegionMap;
+var langRegionMap, langRegionMap_default;
+var init_langRegionMap = __esm({
+  "../frontend/node_modules/.pnpm/weekstart@2.0.0/node_modules/weekstart/dist/es-module/langRegionMap.js"() {
+    langRegionMap = {
+      en: "US",
+      hi: "IN",
+      deva: "IN",
+      te: "IN",
+      mr: "IN",
+      ta: "IN",
+      gu: "IN",
+      kn: "IN",
+      or: "IN",
+      ml: "IN",
+      pa: "IN",
+      bho: "IN",
+      awa: "IN",
+      as: "IN",
+      mwr: "IN",
+      mai: "IN",
+      mag: "IN",
+      bgc: "IN",
+      hne: "IN",
+      dcc: "IN",
+      bn: "BD",
+      beng: "BD",
+      rkt: "BD",
+      dz: "BT",
+      tibt: "BT",
+      tn: "BW",
+      am: "ET",
+      ethi: "ET",
+      om: "ET",
+      quc: "GT",
+      id: "ID",
+      jv: "ID",
+      su: "ID",
+      mad: "ID",
+      ms_arab: "ID",
+      he: "IL",
+      hebr: "IL",
+      jam: "JM",
+      ja: "JP",
+      jpan: "JP",
+      km: "KH",
+      khmr: "KH",
+      ko: "KR",
+      kore: "KR",
+      lo: "LA",
+      laoo: "LA",
+      mh: "MH",
+      my: "MM",
+      mymr: "MM",
+      mt: "MT",
+      ne: "NP",
+      fil: "PH",
+      ceb: "PH",
+      ilo: "PH",
+      ur: "PK",
+      pa_arab: "PK",
+      lah: "PK",
+      ps: "PK",
+      sd: "PK",
+      skr: "PK",
+      gn: "PY",
+      th: "TH",
+      thai: "TH",
+      tts: "TH",
+      zh_hant: "TW",
+      hant: "TW",
+      sm: "WS",
+      zu: "ZA",
+      sn: "ZW",
+      arq: "DZ",
+      ar: "EG",
+      arab: "EG",
+      arz: "EG",
+      fa: "IR",
+      az_arab: "IR",
+      dv: "MV",
+      thaa: "MV"
+    };
+    langRegionMap_default = langRegionMap;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/weekstart@2.0.0/node_modules/weekstart/dist/es-module/regionDayMap.js
-var regionDayMap = {
-  AG: 0,
-  ATG: 0,
-  28: 0,
-  AS: 0,
-  ASM: 0,
-  16: 0,
-  BD: 0,
-  BGD: 0,
-  50: 0,
-  BR: 0,
-  BRA: 0,
-  76: 0,
-  BS: 0,
-  BHS: 0,
-  44: 0,
-  BT: 0,
-  BTN: 0,
-  64: 0,
-  BW: 0,
-  BWA: 0,
-  72: 0,
-  BZ: 0,
-  BLZ: 0,
-  84: 0,
-  CA: 0,
-  CAN: 0,
-  124: 0,
-  CO: 0,
-  COL: 0,
-  170: 0,
-  DM: 0,
-  DMA: 0,
-  212: 0,
-  DO: 0,
-  DOM: 0,
-  214: 0,
-  ET: 0,
-  ETH: 0,
-  231: 0,
-  GT: 0,
-  GTM: 0,
-  320: 0,
-  GU: 0,
-  GUM: 0,
-  316: 0,
-  HK: 0,
-  HKG: 0,
-  344: 0,
-  HN: 0,
-  HND: 0,
-  340: 0,
-  ID: 0,
-  IDN: 0,
-  360: 0,
-  IL: 0,
-  ISR: 0,
-  376: 0,
-  IN: 0,
-  IND: 0,
-  356: 0,
-  JM: 0,
-  JAM: 0,
-  388: 0,
-  JP: 0,
-  JPN: 0,
-  392: 0,
-  KE: 0,
-  KEN: 0,
-  404: 0,
-  KH: 0,
-  KHM: 0,
-  116: 0,
-  KR: 0,
-  KOR: 0,
-  410: 0,
-  LA: 0,
-  LA0: 0,
-  418: 0,
-  MH: 0,
-  MHL: 0,
-  584: 0,
-  MM: 0,
-  MMR: 0,
-  104: 0,
-  MO: 0,
-  MAC: 0,
-  446: 0,
-  MT: 0,
-  MLT: 0,
-  470: 0,
-  MX: 0,
-  MEX: 0,
-  484: 0,
-  MZ: 0,
-  MOZ: 0,
-  508: 0,
-  NI: 0,
-  NIC: 0,
-  558: 0,
-  NP: 0,
-  NPL: 0,
-  524: 0,
-  PA: 0,
-  PAN: 0,
-  591: 0,
-  PE: 0,
-  PER: 0,
-  604: 0,
-  PH: 0,
-  PHL: 0,
-  608: 0,
-  PK: 0,
-  PAK: 0,
-  586: 0,
-  PR: 0,
-  PRI: 0,
-  630: 0,
-  PT: 0,
-  PRT: 0,
-  620: 0,
-  PY: 0,
-  PRY: 0,
-  600: 0,
-  SA: 0,
-  SAU: 0,
-  682: 0,
-  SG: 0,
-  SGP: 0,
-  702: 0,
-  SV: 0,
-  SLV: 0,
-  222: 0,
-  TH: 0,
-  THA: 0,
-  764: 0,
-  TT: 0,
-  TTO: 0,
-  780: 0,
-  TW: 0,
-  TWN: 0,
-  158: 0,
-  UM: 0,
-  UMI: 0,
-  581: 0,
-  US: 0,
-  USA: 0,
-  840: 0,
-  VE: 0,
-  VEN: 0,
-  862: 0,
-  VI: 0,
-  VIR: 0,
-  850: 0,
-  WS: 0,
-  WSM: 0,
-  882: 0,
-  YE: 0,
-  YEM: 0,
-  887: 0,
-  ZA: 0,
-  ZAF: 0,
-  710: 0,
-  ZW: 0,
-  ZWE: 0,
-  716: 0,
-  AE: 6,
-  ARE: 6,
-  784: 6,
-  AF: 6,
-  AFG: 6,
-  4: 6,
-  BH: 6,
-  BHR: 6,
-  48: 6,
-  DJ: 6,
-  DJI: 6,
-  262: 6,
-  DZ: 6,
-  DZA: 6,
-  12: 6,
-  EG: 6,
-  EGY: 6,
-  818: 6,
-  IQ: 6,
-  IRQ: 6,
-  368: 6,
-  IR: 6,
-  IRN: 6,
-  364: 6,
-  JO: 6,
-  JOR: 6,
-  400: 6,
-  KW: 6,
-  KWT: 6,
-  414: 6,
-  LY: 6,
-  LBY: 6,
-  434: 6,
-  OM: 6,
-  OMN: 6,
-  512: 6,
-  QA: 6,
-  QAT: 6,
-  634: 6,
-  SD: 6,
-  SDN: 6,
-  729: 6,
-  SY: 6,
-  SYR: 6,
-  760: 6,
-  MV: 5,
-  MDV: 5,
-  462: 5
-};
-var regionDayMap_default = regionDayMap;
+var regionDayMap, regionDayMap_default;
+var init_regionDayMap = __esm({
+  "../frontend/node_modules/.pnpm/weekstart@2.0.0/node_modules/weekstart/dist/es-module/regionDayMap.js"() {
+    regionDayMap = {
+      AG: 0,
+      ATG: 0,
+      28: 0,
+      AS: 0,
+      ASM: 0,
+      16: 0,
+      BD: 0,
+      BGD: 0,
+      50: 0,
+      BR: 0,
+      BRA: 0,
+      76: 0,
+      BS: 0,
+      BHS: 0,
+      44: 0,
+      BT: 0,
+      BTN: 0,
+      64: 0,
+      BW: 0,
+      BWA: 0,
+      72: 0,
+      BZ: 0,
+      BLZ: 0,
+      84: 0,
+      CA: 0,
+      CAN: 0,
+      124: 0,
+      CO: 0,
+      COL: 0,
+      170: 0,
+      DM: 0,
+      DMA: 0,
+      212: 0,
+      DO: 0,
+      DOM: 0,
+      214: 0,
+      ET: 0,
+      ETH: 0,
+      231: 0,
+      GT: 0,
+      GTM: 0,
+      320: 0,
+      GU: 0,
+      GUM: 0,
+      316: 0,
+      HK: 0,
+      HKG: 0,
+      344: 0,
+      HN: 0,
+      HND: 0,
+      340: 0,
+      ID: 0,
+      IDN: 0,
+      360: 0,
+      IL: 0,
+      ISR: 0,
+      376: 0,
+      IN: 0,
+      IND: 0,
+      356: 0,
+      JM: 0,
+      JAM: 0,
+      388: 0,
+      JP: 0,
+      JPN: 0,
+      392: 0,
+      KE: 0,
+      KEN: 0,
+      404: 0,
+      KH: 0,
+      KHM: 0,
+      116: 0,
+      KR: 0,
+      KOR: 0,
+      410: 0,
+      LA: 0,
+      LA0: 0,
+      418: 0,
+      MH: 0,
+      MHL: 0,
+      584: 0,
+      MM: 0,
+      MMR: 0,
+      104: 0,
+      MO: 0,
+      MAC: 0,
+      446: 0,
+      MT: 0,
+      MLT: 0,
+      470: 0,
+      MX: 0,
+      MEX: 0,
+      484: 0,
+      MZ: 0,
+      MOZ: 0,
+      508: 0,
+      NI: 0,
+      NIC: 0,
+      558: 0,
+      NP: 0,
+      NPL: 0,
+      524: 0,
+      PA: 0,
+      PAN: 0,
+      591: 0,
+      PE: 0,
+      PER: 0,
+      604: 0,
+      PH: 0,
+      PHL: 0,
+      608: 0,
+      PK: 0,
+      PAK: 0,
+      586: 0,
+      PR: 0,
+      PRI: 0,
+      630: 0,
+      PT: 0,
+      PRT: 0,
+      620: 0,
+      PY: 0,
+      PRY: 0,
+      600: 0,
+      SA: 0,
+      SAU: 0,
+      682: 0,
+      SG: 0,
+      SGP: 0,
+      702: 0,
+      SV: 0,
+      SLV: 0,
+      222: 0,
+      TH: 0,
+      THA: 0,
+      764: 0,
+      TT: 0,
+      TTO: 0,
+      780: 0,
+      TW: 0,
+      TWN: 0,
+      158: 0,
+      UM: 0,
+      UMI: 0,
+      581: 0,
+      US: 0,
+      USA: 0,
+      840: 0,
+      VE: 0,
+      VEN: 0,
+      862: 0,
+      VI: 0,
+      VIR: 0,
+      850: 0,
+      WS: 0,
+      WSM: 0,
+      882: 0,
+      YE: 0,
+      YEM: 0,
+      887: 0,
+      ZA: 0,
+      ZAF: 0,
+      710: 0,
+      ZW: 0,
+      ZWE: 0,
+      716: 0,
+      AE: 6,
+      ARE: 6,
+      784: 6,
+      AF: 6,
+      AFG: 6,
+      4: 6,
+      BH: 6,
+      BHR: 6,
+      48: 6,
+      DJ: 6,
+      DJI: 6,
+      262: 6,
+      DZ: 6,
+      DZA: 6,
+      12: 6,
+      EG: 6,
+      EGY: 6,
+      818: 6,
+      IQ: 6,
+      IRQ: 6,
+      368: 6,
+      IR: 6,
+      IRN: 6,
+      364: 6,
+      JO: 6,
+      JOR: 6,
+      400: 6,
+      KW: 6,
+      KWT: 6,
+      414: 6,
+      LY: 6,
+      LBY: 6,
+      434: 6,
+      OM: 6,
+      OMN: 6,
+      512: 6,
+      QA: 6,
+      QAT: 6,
+      634: 6,
+      SD: 6,
+      SDN: 6,
+      729: 6,
+      SY: 6,
+      SYR: 6,
+      760: 6,
+      MV: 5,
+      MDV: 5,
+      462: 5
+    };
+    regionDayMap_default = regionDayMap;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/weekstart@2.0.0/node_modules/weekstart/dist/es-module/main.js
 function getWeekStartByLocale$1(locale) {
   return getWeekStartByLocale(locale, langRegionMap_default, regionDayMap_default);
 }
+var init_main = __esm({
+  "../frontend/node_modules/.pnpm/weekstart@2.0.0/node_modules/weekstart/dist/es-module/main.js"() {
+    init_api();
+    init_langRegionMap();
+    init_regionDayMap();
+  }
+});
 
 // frontend/src/common/datetime/weekday.ts
-var WEEKDAYS_LONG = [
-  "sunday",
-  "monday",
-  "tuesday",
-  "wednesday",
-  "thursday",
-  "friday",
-  "saturday"
-];
+var WEEKDAYS_LONG;
+var init_weekday = __esm({
+  "frontend/src/common/datetime/weekday.ts"() {
+    WEEKDAYS_LONG = [
+      "sunday",
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday"
+    ];
+  }
+});
 
 // frontend/src/common/datetime/first_weekday.ts
-var firstWeekdayIndex = (locale) => {
-  if (locale.first_weekday === "language" /* language */) {
-    if ("weekInfo" in Intl.Locale.prototype) {
-      return new Intl.Locale(locale.language).weekInfo.firstDay % 7;
-    }
-    return getWeekStartByLocale$1(locale.language) % 7;
+var firstWeekdayIndex;
+var init_first_weekday = __esm({
+  "frontend/src/common/datetime/first_weekday.ts"() {
+    init_main();
+    init_translation();
+    init_weekday();
+    firstWeekdayIndex = (locale) => {
+      if (locale.first_weekday === "language" /* language */) {
+        if ("weekInfo" in Intl.Locale.prototype) {
+          return new Intl.Locale(locale.language).weekInfo.firstDay % 7;
+        }
+        return getWeekStartByLocale$1(locale.language) % 7;
+      }
+      return WEEKDAYS_LONG.includes(locale.first_weekday) ? WEEKDAYS_LONG.indexOf(locale.first_weekday) : 1;
+    };
   }
-  return WEEKDAYS_LONG.includes(locale.first_weekday) ? WEEKDAYS_LONG.indexOf(locale.first_weekday) : 1;
-};
+});
 
 // ../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/context-request-event.js
-var s6 = class extends Event {
-  constructor(s9, t8, e14, o10) {
-    super("context-request", { bubbles: true, composed: true }), this.context = s9, this.contextTarget = t8, this.callback = e14, this.subscribe = o10 ?? false;
+var s6;
+var init_context_request_event = __esm({
+  "../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/context-request-event.js"() {
+    s6 = class extends Event {
+      constructor(s9, t8, e14, o10) {
+        super("context-request", { bubbles: true, composed: true }), this.context = s9, this.contextTarget = t8, this.callback = e14, this.subscribe = o10 ?? false;
+      }
+    };
   }
-};
+});
 
 // ../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/create-context.js
 function n8(n9) {
   return n9;
 }
+var init_create_context = __esm({
+  "../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/create-context.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/controllers/context-consumer.js
+var init_context_consumer = __esm({
+  "../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/controllers/context-consumer.js"() {
+    init_context_request_event();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/value-notifier.js
+var init_value_notifier = __esm({
+  "../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/value-notifier.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/controllers/context-provider.js
+var init_context_provider = __esm({
+  "../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/controllers/context-provider.js"() {
+    init_context_request_event();
+    init_value_notifier();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/context-root.js
+var init_context_root = __esm({
+  "../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/context-root.js"() {
+    init_context_request_event();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/decorators/provide.js
+var init_provide = __esm({
+  "../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/decorators/provide.js"() {
+    init_context_provider();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/decorators/consume.js
+var init_consume = __esm({
+  "../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/lib/decorators/consume.js"() {
+    init_context_consumer();
+  }
+});
+
+// ../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/index.js
+var init_context = __esm({
+  "../frontend/node_modules/.pnpm/@lit+context@1.1.6/node_modules/@lit/context/index.js"() {
+    init_context_request_event();
+    init_create_context();
+    init_context_consumer();
+    init_context_provider();
+    init_context_root();
+    init_provide();
+    init_consume();
+  }
+});
 
 // frontend/src/common/decorators/consume.ts
-var ContextSubscriptionController = class {
-  constructor(_host, _context, _assign, _subscribe = true) {
-    this._host = _host;
-    this._context = _context;
-    this._assign = _assign;
-    this._subscribe = _subscribe;
-    // Class field arrow function so the identity is stable per instance, which the
-    // provider's subscription bookkeeping and `ContextRoot` deduping rely on.
-    this._callback = (value, unsubscribe) => {
-      if (this._unsubscribe && this._unsubscribe !== unsubscribe) {
-        this._unsubscribe();
+var ContextSubscriptionController, consumeImpl, consume;
+var init_consume2 = __esm({
+  "frontend/src/common/decorators/consume.ts"() {
+    init_context();
+    ContextSubscriptionController = class {
+      constructor(_host, _context, _assign, _subscribe = true) {
+        this._host = _host;
+        this._context = _context;
+        this._assign = _assign;
+        this._subscribe = _subscribe;
+        // Class field arrow function so the identity is stable per instance, which the
+        // provider's subscription bookkeeping and `ContextRoot` deduping rely on.
+        this._callback = (value, unsubscribe) => {
+          if (this._unsubscribe && this._unsubscribe !== unsubscribe) {
+            this._unsubscribe();
+          }
+          if (!this._subscribe) {
+            unsubscribe?.();
+            this._unsubscribe = void 0;
+          } else {
+            this._unsubscribe = unsubscribe;
+          }
+          this._assign(value);
+        };
+        this._host.addController(this);
       }
-      if (!this._subscribe) {
-        unsubscribe?.();
+      hostConnected() {
+        this._host.dispatchEvent(
+          new s6(
+            this._context,
+            this._host,
+            this._callback,
+            this._subscribe
+          )
+        );
+      }
+      hostDisconnected() {
+        this._unsubscribe?.();
         this._unsubscribe = void 0;
-      } else {
-        this._unsubscribe = unsubscribe;
       }
-      this._assign(value);
     };
-    this._host.addController(this);
-  }
-  hostConnected() {
-    this._host.dispatchEvent(
-      new s6(
-        this._context,
-        this._host,
-        this._callback,
-        this._subscribe
-      )
-    );
-  }
-  hostDisconnected() {
-    this._unsubscribe?.();
-    this._unsubscribe = void 0;
-  }
-};
-var consumeImpl = ({
-  context,
-  subscribe = false
-}) => (proto, propertyKey) => {
-  if (typeof propertyKey === "object") {
-    throw new Error("This decorator does not support this compilation type.");
-  }
-  proto.constructor.addInitializer(
-    (host) => {
-      new ContextSubscriptionController(
-        host,
-        context,
-        (value) => {
-          host[propertyKey] = value;
-        },
-        subscribe
+    consumeImpl = ({
+      context,
+      subscribe = false
+    }) => (proto, propertyKey) => {
+      if (typeof propertyKey === "object") {
+        throw new Error("This decorator does not support this compilation type.");
+      }
+      proto.constructor.addInitializer(
+        (host) => {
+          new ContextSubscriptionController(
+            host,
+            context,
+            (value) => {
+              host[propertyKey] = value;
+            },
+            subscribe
+          );
+        }
       );
-    }
-  );
-};
-var consume = consumeImpl;
+    };
+    consume = consumeImpl;
+  }
+});
 
 // frontend/src/common/dom/fire_event.ts
-var fireEvent = (node, type, detail, options) => {
-  options = options || {};
-  detail = detail === null || detail === void 0 ? {} : detail;
-  const event = new Event(type, {
-    bubbles: options.bubbles === void 0 ? true : options.bubbles,
-    cancelable: Boolean(options.cancelable),
-    composed: options.composed === void 0 ? true : options.composed
-  });
-  event.detail = detail;
-  node.dispatchEvent(event);
-  return event;
-};
+var fireEvent;
+var init_fire_event = __esm({
+  "frontend/src/common/dom/fire_event.ts"() {
+    fireEvent = (node, type2, detail, options) => {
+      options = options || {};
+      detail = detail === null || detail === void 0 ? {} : detail;
+      const event = new Event(type2, {
+        bubbles: options.bubbles === void 0 ? true : options.bubbles,
+        cancelable: Boolean(options.cancelable),
+        composed: options.composed === void 0 ? true : options.composed
+      });
+      event.detail = detail;
+      node.dispatchEvent(event);
+      return event;
+    };
+  }
+});
 
 // frontend/src/data/context/index.ts
-var registriesContext = n8("hassRegistries");
-var statesContext = n8("states");
-var servicesContext = n8("services");
-var internationalizationContext = n8("hassInternationalization");
-var apiContext = n8("hassApi");
-var connectionContext = n8("hassConnection");
-var uiContext = n8("hassUi");
-var configContext = n8("hassConfig");
-var formattersContext = n8("hassFormatters");
-var entitiesContext = n8("entities");
-var devicesContext = n8("devices");
-var areasContext = n8("areas");
-var floorsContext = n8("floors");
-var narrowViewportContext = n8("narrowViewport");
-var reducedMotionContext = n8("reducedMotion");
-var brandsAccessTokenContext = n8(
-  "brandsAccessToken"
-);
-var labelsContext = n8("labels");
-var fullEntitiesContext = n8("extendedEntities");
-var configEntriesContext = n8("configEntries");
-var manifestsContext = n8("manifests");
-var triggerDescriptionsContext = n8(
-  "triggerDescriptions"
-);
-var conditionDescriptionsContext = n8("conditionDescriptions");
-var connectionSingleContext = n8("connection");
-var localizeContext = n8("localize");
-var localeContext = n8("locale");
-var configSingleContext = n8("config");
-var themesContext = n8("themes");
-var selectedThemeContext = n8("selectedTheme");
-var userContext = n8("user");
-var userDataContext = n8("userData");
-var panelsContext = n8("panels");
-var authContext = n8("auth");
-var relatedContext = n8(
-  "related"
-);
+var registriesContext, statesContext, servicesContext, internationalizationContext, apiContext, connectionContext, uiContext, configContext, formattersContext, entitiesContext, devicesContext, areasContext, floorsContext, narrowViewportContext, reducedMotionContext, brandsAccessTokenContext, labelsContext, fullEntitiesContext, configEntriesContext, manifestsContext, triggerDescriptionsContext, conditionDescriptionsContext, connectionSingleContext, localizeContext, localeContext, configSingleContext, themesContext, selectedThemeContext, userContext, userDataContext, panelsContext, authContext, relatedContext;
+var init_context2 = __esm({
+  "frontend/src/data/context/index.ts"() {
+    init_context();
+    init_fire_event();
+    registriesContext = n8("hassRegistries");
+    statesContext = n8("states");
+    servicesContext = n8("services");
+    internationalizationContext = n8("hassInternationalization");
+    apiContext = n8("hassApi");
+    connectionContext = n8("hassConnection");
+    uiContext = n8("hassUi");
+    configContext = n8("hassConfig");
+    formattersContext = n8("hassFormatters");
+    entitiesContext = n8("entities");
+    devicesContext = n8("devices");
+    areasContext = n8("areas");
+    floorsContext = n8("floors");
+    narrowViewportContext = n8("narrowViewport");
+    reducedMotionContext = n8("reducedMotion");
+    brandsAccessTokenContext = n8(
+      "brandsAccessToken"
+    );
+    labelsContext = n8("labels");
+    fullEntitiesContext = n8("extendedEntities");
+    configEntriesContext = n8("configEntries");
+    manifestsContext = n8("manifests");
+    triggerDescriptionsContext = n8(
+      "triggerDescriptions"
+    );
+    conditionDescriptionsContext = n8("conditionDescriptions");
+    connectionSingleContext = n8("connection");
+    localizeContext = n8("localize");
+    localeContext = n8("locale");
+    configSingleContext = n8("config");
+    themesContext = n8("themes");
+    selectedThemeContext = n8("selectedTheme");
+    userContext = n8("user");
+    userDataContext = n8("userData");
+    panelsContext = n8("panels");
+    authContext = n8("auth");
+    relatedContext = n8(
+      "related"
+    );
+  }
+});
+
+// frontend/src/common/array/ensure-array.ts
+var init_ensure_array = __esm({
+  "frontend/src/common/array/ensure-array.ts"() {
+  }
+});
 
 // frontend/src/common/decorators/transform.ts
 function transform(config) {
@@ -2822,109 +4846,219 @@ function transform(config) {
     Object.defineProperty(proto, propertyKey, newDescriptor);
   };
 }
+var init_transform = __esm({
+  "frontend/src/common/decorators/transform.ts"() {
+  }
+});
 
 // frontend/src/common/decorators/consume-context-entry.ts
-var resolveAtPath = (host, path) => {
-  let cur = host;
-  for (const seg of path) {
-    if (cur == null) return void 0;
-    cur = cur[seg];
+var resolveAtPath, subscribeContext, composeDecorator, consumeEntityState;
+var init_consume_context_entry = __esm({
+  "frontend/src/common/decorators/consume-context-entry.ts"() {
+    init_context2();
+    init_ensure_array();
+    init_consume2();
+    init_transform();
+    resolveAtPath = (host, path) => {
+      let cur = host;
+      for (const seg of path) {
+        if (cur == null) return void 0;
+        cur = cur[seg];
+      }
+      return cur;
+    };
+    subscribeContext = (context) => consume({ context, subscribe: true });
+    composeDecorator = (context, watchKey, select) => {
+      const transformDec = transform({
+        transformer: function(value) {
+          return select.call(this, value);
+        },
+        watch: watchKey ? [watchKey] : []
+      });
+      const consumeDec = subscribeContext(context);
+      return (proto, propertyKey) => {
+        transformDec(proto, propertyKey);
+        consumeDec(proto, propertyKey);
+      };
+    };
+    consumeEntityState = (config) => composeDecorator(
+      statesContext,
+      config.entityIdPath[0],
+      function(states) {
+        const id = resolveAtPath(this, config.entityIdPath);
+        return typeof id === "string" ? states?.[id] : void 0;
+      }
+    );
   }
-  return cur;
-};
-var subscribeContext = (context) => consume({ context, subscribe: true });
-var composeDecorator = (context, watchKey, select) => {
-  const transformDec = transform({
-    transformer: function(value) {
-      return select.call(this, value);
-    },
-    watch: watchKey ? [watchKey] : []
-  });
-  const consumeDec = subscribeContext(context);
-  return (proto, propertyKey) => {
-    transformDec(proto, propertyKey);
-    consumeDec(proto, propertyKey);
-  };
-};
-var consumeEntityState = (config) => composeDecorator(
-  statesContext,
-  config.entityIdPath[0],
-  function(states) {
-    const id = resolveAtPath(this, config.entityIdPath);
-    return typeof id === "string" ? states?.[id] : void 0;
+});
+
+// ../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/errors.js
+var init_errors = __esm({
+  "../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/errors.js"() {
   }
-);
+});
+
+// ../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/socket.js
+var init_socket = __esm({
+  "../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/socket.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/connection.js
+var init_connection = __esm({
+  "../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/connection.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/auth.js
+var init_auth = __esm({
+  "../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/auth.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/store.js
+var init_store = __esm({
+  "../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/store.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/collection.js
+var init_collection = __esm({
+  "../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/collection.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/commands.js
+var init_commands = __esm({
+  "../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/commands.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/config.js
-var STATE_NOT_RUNNING = "NOT_RUNNING";
+var STATE_NOT_RUNNING;
+var init_config = __esm({
+  "../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/config.js"() {
+    STATE_NOT_RUNNING = "NOT_RUNNING";
+  }
+});
+
+// ../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/services.js
+var init_services = __esm({
+  "../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/services.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/states.js
+var init_states = __esm({
+  "../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/states.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/types.js
+var init_types = __esm({
+  "../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/types.js"() {
+  }
+});
+
+// ../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/index.js
+var init_dist2 = __esm({
+  "../frontend/node_modules/.pnpm/home-assistant-js-websocket@9.9.0/node_modules/home-assistant-js-websocket/dist/index.js"() {
+    init_auth();
+    init_collection();
+    init_connection();
+    init_config();
+    init_services();
+    init_states();
+    init_errors();
+    init_socket();
+    init_types();
+    init_commands();
+    init_store();
+  }
+});
 
 // frontend/src/data/ws-themes.ts
-var getThemeVariables = (theme, darkMode) => {
-  const { modes: modes2, ...baseVariables } = theme;
-  return {
-    ...baseVariables,
-    ...darkMode ? modes2?.dark : modes2?.light
-  };
-};
-var themeDefinesColor = (themeVariables, color) => {
-  if (color === "accent") {
-    return "accent-color" in themeVariables;
+var getThemeVariables, themeDefinesColor, themeDefinesPrimaryPalette;
+var init_ws_themes = __esm({
+  "frontend/src/data/ws-themes.ts"() {
+    getThemeVariables = (theme, darkMode) => {
+      const { modes: modes2, ...baseVariables } = theme;
+      return {
+        ...baseVariables,
+        ...darkMode ? modes2?.dark : modes2?.light
+      };
+    };
+    themeDefinesColor = (themeVariables, color) => {
+      if (color === "accent") {
+        return "accent-color" in themeVariables;
+      }
+      return "primary-color" in themeVariables || themeDefinesPrimaryPalette(themeVariables);
+    };
+    themeDefinesPrimaryPalette = (themeVariables) => Object.keys(themeVariables).some(
+      (key) => key.startsWith("ha-color-primary-")
+    );
   }
-  return "primary-color" in themeVariables || themeDefinesPrimaryPalette(themeVariables);
-};
-var themeDefinesPrimaryPalette = (themeVariables) => Object.keys(themeVariables).some(
-  (key) => key.startsWith("ha-color-primary-")
-);
+});
 
 // frontend/src/common/style/derived-css-vars.ts
-var _extractCssVars = (cssString, condition = () => true) => {
-  const variables = {};
-  cssString.split(";").forEach((rawLine) => {
-    const line = rawLine.substring(rawLine.indexOf("--")).trim();
-    if (line.startsWith("--") && condition(line)) {
-      const [name, value] = line.split(":").map((part) => part.replaceAll("}", "").trim());
-      variables[name.substring(2, name.length)] = value;
-    }
-  });
-  return variables;
-};
-var extractVarFromBase = (varName, baseVars) => {
-  const value = baseVars[varName];
-  if (value && value.startsWith("var(")) {
-    const baseVarName = value.substring(6, value.length - 1).trim();
-    return extractVarFromBase(baseVarName, baseVars);
+var _extractCssVars, extractVarFromBase, extractVar, extractVars, extractDerivedVars;
+var init_derived_css_vars = __esm({
+  "frontend/src/common/style/derived-css-vars.ts"() {
+    _extractCssVars = (cssString, condition = () => true) => {
+      const variables = {};
+      cssString.split(";").forEach((rawLine) => {
+        const line = rawLine.substring(rawLine.indexOf("--")).trim();
+        if (line.startsWith("--") && condition(line)) {
+          const [name, value] = line.split(":").map((part) => part.replaceAll("}", "").trim());
+          variables[name.substring(2, name.length)] = value;
+        }
+      });
+      return variables;
+    };
+    extractVarFromBase = (varName, baseVars) => {
+      const value = baseVars[varName];
+      if (value && value.startsWith("var(")) {
+        const baseVarName = value.substring(6, value.length - 1).trim();
+        return extractVarFromBase(baseVarName, baseVars);
+      }
+      return value;
+    };
+    extractVar = (css, varName, baseVars) => {
+      const cssString = css.toString();
+      const search = `--${varName}:`;
+      const startIndex = cssString.indexOf(search);
+      if (startIndex === -1) {
+        return "";
+      }
+      const endIndex = cssString.indexOf(";", startIndex + search.length);
+      const value = cssString.substring(startIndex + search.length, endIndex).replaceAll("}", "").trim();
+      if (baseVars && value.startsWith("var(")) {
+        const baseVarName = value.substring(6, value.length - 1).trim();
+        return extractVarFromBase(baseVarName, baseVars) || value;
+      }
+      return value;
+    };
+    extractVars = (css) => {
+      const cssString = css.toString();
+      return _extractCssVars(cssString);
+    };
+    extractDerivedVars = (css) => {
+      const cssString = css.toString();
+      if (!cssString.includes("var(")) {
+        return {};
+      }
+      return _extractCssVars(cssString, (line) => line.includes("var("));
+    };
   }
-  return value;
-};
-var extractVar = (css, varName, baseVars) => {
-  const cssString = css.toString();
-  const search = `--${varName}:`;
-  const startIndex = cssString.indexOf(search);
-  if (startIndex === -1) {
-    return "";
-  }
-  const endIndex = cssString.indexOf(";", startIndex + search.length);
-  const value = cssString.substring(startIndex + search.length, endIndex).replaceAll("}", "").trim();
-  if (baseVars && value.startsWith("var(")) {
-    const baseVarName = value.substring(6, value.length - 1).trim();
-    return extractVarFromBase(baseVarName, baseVars) || value;
-  }
-  return value;
-};
-var extractVars = (css) => {
-  const cssString = css.toString();
-  return _extractCssVars(cssString);
-};
-var extractDerivedVars = (css) => {
-  const cssString = css.toString();
-  if (!cssString.includes("var(")) {
-    return {};
-  }
-  return _extractCssVars(cssString, (line) => line.includes("var("));
-};
+});
 
 // frontend/src/resources/theme/color/core.globals.ts
-var coreColorStyles = i5`
+var coreColorStyles, coreColorVariables;
+var init_core_globals = __esm({
+  "frontend/src/resources/theme/color/core.globals.ts"() {
+    init_lit();
+    init_derived_css_vars();
+    coreColorStyles = i5`
   html {
     /* pure */
     --ha-color-black: #000000;
@@ -2996,10 +5130,18 @@ var coreColorStyles = i5`
     --ha-color-green-95: #e3f9e3;
   }
 `;
-var coreColorVariables = extractVars(coreColorStyles);
+    coreColorVariables = extractVars(coreColorStyles);
+  }
+});
 
 // frontend/src/resources/theme/color/color.globals.ts
-var colorStyles = i5`
+var colorStyles, darkColorStyles, DefaultPrimaryColor, DefaultAccentColor;
+var init_color_globals = __esm({
+  "frontend/src/resources/theme/color/color.globals.ts"() {
+    init_lit();
+    init_derived_css_vars();
+    init_core_globals();
+    colorStyles = i5`
   html {
     /* text */
     --primary-text-color: var(--ha-color-text-primary);
@@ -3334,7 +5476,7 @@ var colorStyles = i5`
     --chip-background-color: rgba(var(--rgb-primary-text-color), 0.15);
   }
 `;
-var darkColorStyles = i5`
+    darkColorStyles = i5`
   html {
     --primary-background-color: #111111;
     --card-background-color: #1c1c1c;
@@ -3396,11 +5538,17 @@ var darkColorStyles = i5`
     --bar-box-shadow: 0 2px 12px var(--shadow-color);
   }
 `;
-var DefaultPrimaryColor = extractVar(colorStyles, "primary-color", coreColorVariables);
-var DefaultAccentColor = extractVar(colorStyles, "accent-color");
+    DefaultPrimaryColor = extractVar(colorStyles, "primary-color", coreColorVariables);
+    DefaultAccentColor = extractVar(colorStyles, "accent-color");
+  }
+});
 
 // frontend/src/resources/theme/color/semantic.globals.ts
-var semanticColorStyles = i5`
+var semanticColorStyles, darkSemanticColorStyles;
+var init_semantic_globals = __esm({
+  "frontend/src/resources/theme/color/semantic.globals.ts"() {
+    init_lit();
+    semanticColorStyles = i5`
   html {
     --ha-color-focus: var(--ha-color-neutral-60);
 
@@ -3573,7 +5721,7 @@ var semanticColorStyles = i5`
     --ha-color-shadow-scrollable-fade: rgba(0, 0, 0, 0.08);
   }
 `;
-var darkSemanticColorStyles = i5`
+    darkSemanticColorStyles = i5`
   html {
     /* text */
     --ha-color-text-primary: var(--white-color);
@@ -3725,9 +5873,15 @@ var darkSemanticColorStyles = i5`
     --ha-color-form-background-disabled: var(--ha-color-neutral-20);
   }
 `;
+  }
+});
 
 // frontend/src/resources/theme/color/wa.globals.ts
-var waColorStyles = i5`
+var waColorStyles;
+var init_wa_globals = __esm({
+  "frontend/src/resources/theme/color/wa.globals.ts"() {
+    init_lit();
+    waColorStyles = i5`
   html {
     --wa-color-brand-fill-loud: var(--ha-color-fill-primary-loud-resting);
     --wa-color-brand-fill-normal: var(--ha-color-fill-primary-normal-resting);
@@ -3798,43 +5952,66 @@ var waColorStyles = i5`
     --wa-form-control-placeholder-color: var(--ha-color-text-secondary);
   }
 `;
+  }
+});
 
 // frontend/src/resources/theme/color/index.ts
-var darkColorVariables = {
-  ...extractVars(darkColorStyles),
-  ...extractVars(darkSemanticColorStyles)
-};
-var colorDerivedVariables = {
-  ...extractDerivedVars(colorStyles),
-  ...extractDerivedVars(semanticColorStyles),
-  ...extractDerivedVars(waColorStyles)
-};
-var colorStylesCollection = [
-  coreColorStyles.toString(),
-  semanticColorStyles.toString(),
-  colorStyles.toString(),
-  waColorStyles.toString()
-];
+var darkColorVariables, colorDerivedVariables, colorStylesCollection;
+var init_color = __esm({
+  "frontend/src/resources/theme/color/index.ts"() {
+    init_derived_css_vars();
+    init_color_globals();
+    init_core_globals();
+    init_semantic_globals();
+    init_wa_globals();
+    darkColorVariables = {
+      ...extractVars(darkColorStyles),
+      ...extractVars(darkSemanticColorStyles)
+    };
+    colorDerivedVariables = {
+      ...extractDerivedVars(colorStyles),
+      ...extractDerivedVars(semanticColorStyles),
+      ...extractDerivedVars(waColorStyles)
+    };
+    colorStylesCollection = [
+      coreColorStyles.toString(),
+      semanticColorStyles.toString(),
+      colorStyles.toString(),
+      waColorStyles.toString()
+    ];
+  }
+});
 
 // frontend/src/resources/theme/semantic.globals.ts
-var semanticStyles = i5`
+var semanticStyles, darkSemanticStyles, darkSemanticVariables;
+var init_semantic_globals2 = __esm({
+  "frontend/src/resources/theme/semantic.globals.ts"() {
+    init_lit();
+    init_derived_css_vars();
+    semanticStyles = i5`
   html {
     --ha-box-shadow-s: 0 1px 2px 0 rgba(0, 0, 0, 0.08), 0 1px 3px 0 rgba(0, 0, 0, 0.12);
     --ha-box-shadow-m: 0 3px 6px -1px rgba(0, 0, 0, 0.1), 0 8px 16px -2px rgba(0, 0, 0, 0.15);
     --ha-box-shadow-l: 0 6px 12px -3px rgba(0, 0, 0, 0.12), 0 16px 32px -6px rgba(0, 0, 0, 0.2);
   }
 `;
-var darkSemanticStyles = i5`
+    darkSemanticStyles = i5`
   html {
     --ha-box-shadow-s: 0 1px 2px 0 rgba(0, 0, 0, 0.4), 0 1px 3px 0 rgba(0, 0, 0, 0.5);
     --ha-box-shadow-m: 0 3px 6px -1px rgba(0, 0, 0, 0.35), 0 8px 16px -2px rgba(0, 0, 0, 0.45);
     --ha-box-shadow-l: 0 6px 12px -3px rgba(0, 0, 0, 0.4), 0 16px 32px -6px rgba(0, 0, 0, 0.55);
   }
 `;
-var darkSemanticVariables = extractVars(darkSemanticStyles);
+    darkSemanticVariables = extractVars(darkSemanticStyles);
+  }
+});
 
 // frontend/src/resources/roboto.ts
-var fontStyles = i5`
+var fontStyles;
+var init_roboto = __esm({
+  "frontend/src/resources/roboto.ts"() {
+    init_lit();
+    fontStyles = i5`
   @font-face {
     font-family: "Roboto";
     font-display: swap;
@@ -3968,9 +6145,15 @@ var fontStyles = i5`
     font-style: italic;
   }
 `;
+  }
+});
 
 // frontend/src/resources/theme/animations.globals.ts
-var animationStyles = i5`
+var animationStyles;
+var init_animations_globals = __esm({
+  "frontend/src/resources/theme/animations.globals.ts"() {
+    init_lit();
+    animationStyles = i5`
   @keyframes fade-in {
     from {
       opacity: 0;
@@ -3998,9 +6181,16 @@ var animationStyles = i5`
     }
   }
 `;
+  }
+});
 
 // frontend/src/resources/theme/core.globals.ts
-var coreStyles = i5`
+var coreStyles, coreDerivedVariables;
+var init_core_globals2 = __esm({
+  "frontend/src/resources/theme/core.globals.ts"() {
+    init_lit();
+    init_derived_css_vars();
+    coreStyles = i5`
   html {
     --ha-border-width-sm: 1px;
     --ha-border-width-md: 2px;
@@ -4065,10 +6255,17 @@ var coreStyles = i5`
     }
   }
 `;
-var coreDerivedVariables = extractDerivedVars(coreStyles);
+    coreDerivedVariables = extractDerivedVars(coreStyles);
+  }
+});
 
 // frontend/src/resources/theme/main.globals.ts
-var mainStyles = i5`
+var mainStyles, mainDerivedVariables;
+var init_main_globals = __esm({
+  "frontend/src/resources/theme/main.globals.ts"() {
+    init_lit();
+    init_derived_css_vars();
+    mainStyles = i5`
   html {
     height: 100vh;
 
@@ -4135,10 +6332,17 @@ var mainStyles = i5`
     border: 3px solid transparent;
   }
 `;
-var mainDerivedVariables = extractDerivedVars(mainStyles);
+    mainDerivedVariables = extractDerivedVars(mainStyles);
+  }
+});
 
 // frontend/src/resources/theme/typography.globals.ts
-var typographyStyles = i5`
+var typographyStyles, typographyDerivedVariables, haFontFamilyBody, haFontSmoothing, haMozOsxFontSmoothing;
+var init_typography_globals = __esm({
+  "frontend/src/resources/theme/typography.globals.ts"() {
+    init_lit();
+    init_derived_css_vars();
+    typographyStyles = i5`
   html {
     --ha-font-family-body: Roboto, Noto, sans-serif;
     --ha-font-family-code: monospace;
@@ -4174,13 +6378,19 @@ var typographyStyles = i5`
     --ha-moz-osx-font-smoothing: grayscale;
   }
 `;
-var typographyDerivedVariables = extractDerivedVars(typographyStyles);
-var haFontFamilyBody = extractVar(typographyStyles, "ha-font-family-body");
-var haFontSmoothing = extractVar(typographyStyles, "ha-font-smoothing");
-var haMozOsxFontSmoothing = extractVar(typographyStyles, "ha-moz-osx-font-smoothing");
+    typographyDerivedVariables = extractDerivedVars(typographyStyles);
+    haFontFamilyBody = extractVar(typographyStyles, "ha-font-family-body");
+    haFontSmoothing = extractVar(typographyStyles, "ha-font-smoothing");
+    haMozOsxFontSmoothing = extractVar(typographyStyles, "ha-moz-osx-font-smoothing");
+  }
+});
 
 // ../frontend/node_modules/.pnpm/@home-assistant+webawesome@_7cf525ef60867bbba184ee9292141e68/node_modules/@home-assistant/webawesome/dist/styles/utilities/scroll-lock.css.js
-var scroll_lock_css_default = i5`@layer wa-utilities {
+var scroll_lock_css_default;
+var init_scroll_lock_css = __esm({
+  "../frontend/node_modules/.pnpm/@home-assistant+webawesome@_7cf525ef60867bbba184ee9292141e68/node_modules/@home-assistant/webawesome/dist/styles/utilities/scroll-lock.css.js"() {
+    init_lit();
+    scroll_lock_css_default = i5`@layer wa-utilities {
   @supports (scrollbar-gutter: stable) {
     .wa-scroll-lock {
       scrollbar-gutter: var(--wa-scroll-lock-gutter) !important;
@@ -4197,9 +6407,17 @@ var scroll_lock_css_default = i5`@layer wa-utilities {
   }
 }
 `;
+  }
+});
 
 // frontend/src/resources/theme/wa.globals.ts
-var waMainStyles = i5`
+var waMainStyles, waMainDerivedVariables;
+var init_wa_globals2 = __esm({
+  "frontend/src/resources/theme/wa.globals.ts"() {
+    init_scroll_lock_css();
+    init_lit();
+    init_derived_css_vars();
+    waMainStyles = i5`
   html {
     --wa-focus-ring-style: solid;
     --wa-focus-ring-width: 2px;
@@ -4247,397 +6465,606 @@ var waMainStyles = i5`
 
   ${scroll_lock_css_default}
 `;
-var waMainDerivedVariables = extractDerivedVars(waMainStyles);
+    waMainDerivedVariables = extractDerivedVars(waMainStyles);
+  }
+});
 
 // frontend/src/resources/theme/theme.ts
-var themeStyles = [
-  coreStyles.toString(),
-  mainStyles.toString(),
-  typographyStyles.toString(),
-  semanticStyles.toString(),
-  ...colorStylesCollection,
-  fontStyles.toString(),
-  waMainStyles.toString(),
-  animationStyles.toString()
-].join("");
-var derivedStyles = {
-  ...coreDerivedVariables,
-  ...mainDerivedVariables,
-  ...typographyDerivedVariables,
-  ...colorDerivedVariables,
-  ...waMainDerivedVariables
-};
+var themeStyles, derivedStyles;
+var init_theme = __esm({
+  "frontend/src/resources/theme/theme.ts"() {
+    init_roboto();
+    init_animations_globals();
+    init_color();
+    init_core_globals2();
+    init_main_globals();
+    init_semantic_globals2();
+    init_typography_globals();
+    init_wa_globals2();
+    themeStyles = [
+      coreStyles.toString(),
+      mainStyles.toString(),
+      typographyStyles.toString(),
+      semanticStyles.toString(),
+      ...colorStylesCollection,
+      fontStyles.toString(),
+      waMainStyles.toString(),
+      animationStyles.toString()
+    ].join("");
+    derivedStyles = {
+      ...coreDerivedVariables,
+      ...mainDerivedVariables,
+      ...typographyDerivedVariables,
+      ...colorDerivedVariables,
+      ...waMainDerivedVariables
+    };
+  }
+});
 
-// frontend/src/common/color/convert-color.ts
-var import_color_name = __toESM(require_color_name(), 1);
+// ../../node_modules/color-name/index.js
+var require_color_name = __commonJS({
+  "../../node_modules/color-name/index.js"(exports, module) {
+    "use strict";
+    module.exports = {
+      "aliceblue": [240, 248, 255],
+      "antiquewhite": [250, 235, 215],
+      "aqua": [0, 255, 255],
+      "aquamarine": [127, 255, 212],
+      "azure": [240, 255, 255],
+      "beige": [245, 245, 220],
+      "bisque": [255, 228, 196],
+      "black": [0, 0, 0],
+      "blanchedalmond": [255, 235, 205],
+      "blue": [0, 0, 255],
+      "blueviolet": [138, 43, 226],
+      "brown": [165, 42, 42],
+      "burlywood": [222, 184, 135],
+      "cadetblue": [95, 158, 160],
+      "chartreuse": [127, 255, 0],
+      "chocolate": [210, 105, 30],
+      "coral": [255, 127, 80],
+      "cornflowerblue": [100, 149, 237],
+      "cornsilk": [255, 248, 220],
+      "crimson": [220, 20, 60],
+      "cyan": [0, 255, 255],
+      "darkblue": [0, 0, 139],
+      "darkcyan": [0, 139, 139],
+      "darkgoldenrod": [184, 134, 11],
+      "darkgray": [169, 169, 169],
+      "darkgreen": [0, 100, 0],
+      "darkgrey": [169, 169, 169],
+      "darkkhaki": [189, 183, 107],
+      "darkmagenta": [139, 0, 139],
+      "darkolivegreen": [85, 107, 47],
+      "darkorange": [255, 140, 0],
+      "darkorchid": [153, 50, 204],
+      "darkred": [139, 0, 0],
+      "darksalmon": [233, 150, 122],
+      "darkseagreen": [143, 188, 143],
+      "darkslateblue": [72, 61, 139],
+      "darkslategray": [47, 79, 79],
+      "darkslategrey": [47, 79, 79],
+      "darkturquoise": [0, 206, 209],
+      "darkviolet": [148, 0, 211],
+      "deeppink": [255, 20, 147],
+      "deepskyblue": [0, 191, 255],
+      "dimgray": [105, 105, 105],
+      "dimgrey": [105, 105, 105],
+      "dodgerblue": [30, 144, 255],
+      "firebrick": [178, 34, 34],
+      "floralwhite": [255, 250, 240],
+      "forestgreen": [34, 139, 34],
+      "fuchsia": [255, 0, 255],
+      "gainsboro": [220, 220, 220],
+      "ghostwhite": [248, 248, 255],
+      "gold": [255, 215, 0],
+      "goldenrod": [218, 165, 32],
+      "gray": [128, 128, 128],
+      "green": [0, 128, 0],
+      "greenyellow": [173, 255, 47],
+      "grey": [128, 128, 128],
+      "honeydew": [240, 255, 240],
+      "hotpink": [255, 105, 180],
+      "indianred": [205, 92, 92],
+      "indigo": [75, 0, 130],
+      "ivory": [255, 255, 240],
+      "khaki": [240, 230, 140],
+      "lavender": [230, 230, 250],
+      "lavenderblush": [255, 240, 245],
+      "lawngreen": [124, 252, 0],
+      "lemonchiffon": [255, 250, 205],
+      "lightblue": [173, 216, 230],
+      "lightcoral": [240, 128, 128],
+      "lightcyan": [224, 255, 255],
+      "lightgoldenrodyellow": [250, 250, 210],
+      "lightgray": [211, 211, 211],
+      "lightgreen": [144, 238, 144],
+      "lightgrey": [211, 211, 211],
+      "lightpink": [255, 182, 193],
+      "lightsalmon": [255, 160, 122],
+      "lightseagreen": [32, 178, 170],
+      "lightskyblue": [135, 206, 250],
+      "lightslategray": [119, 136, 153],
+      "lightslategrey": [119, 136, 153],
+      "lightsteelblue": [176, 196, 222],
+      "lightyellow": [255, 255, 224],
+      "lime": [0, 255, 0],
+      "limegreen": [50, 205, 50],
+      "linen": [250, 240, 230],
+      "magenta": [255, 0, 255],
+      "maroon": [128, 0, 0],
+      "mediumaquamarine": [102, 205, 170],
+      "mediumblue": [0, 0, 205],
+      "mediumorchid": [186, 85, 211],
+      "mediumpurple": [147, 112, 219],
+      "mediumseagreen": [60, 179, 113],
+      "mediumslateblue": [123, 104, 238],
+      "mediumspringgreen": [0, 250, 154],
+      "mediumturquoise": [72, 209, 204],
+      "mediumvioletred": [199, 21, 133],
+      "midnightblue": [25, 25, 112],
+      "mintcream": [245, 255, 250],
+      "mistyrose": [255, 228, 225],
+      "moccasin": [255, 228, 181],
+      "navajowhite": [255, 222, 173],
+      "navy": [0, 0, 128],
+      "oldlace": [253, 245, 230],
+      "olive": [128, 128, 0],
+      "olivedrab": [107, 142, 35],
+      "orange": [255, 165, 0],
+      "orangered": [255, 69, 0],
+      "orchid": [218, 112, 214],
+      "palegoldenrod": [238, 232, 170],
+      "palegreen": [152, 251, 152],
+      "paleturquoise": [175, 238, 238],
+      "palevioletred": [219, 112, 147],
+      "papayawhip": [255, 239, 213],
+      "peachpuff": [255, 218, 185],
+      "peru": [205, 133, 63],
+      "pink": [255, 192, 203],
+      "plum": [221, 160, 221],
+      "powderblue": [176, 224, 230],
+      "purple": [128, 0, 128],
+      "rebeccapurple": [102, 51, 153],
+      "red": [255, 0, 0],
+      "rosybrown": [188, 143, 143],
+      "royalblue": [65, 105, 225],
+      "saddlebrown": [139, 69, 19],
+      "salmon": [250, 128, 114],
+      "sandybrown": [244, 164, 96],
+      "seagreen": [46, 139, 87],
+      "seashell": [255, 245, 238],
+      "sienna": [160, 82, 45],
+      "silver": [192, 192, 192],
+      "skyblue": [135, 206, 235],
+      "slateblue": [106, 90, 205],
+      "slategray": [112, 128, 144],
+      "slategrey": [112, 128, 144],
+      "snow": [255, 250, 250],
+      "springgreen": [0, 255, 127],
+      "steelblue": [70, 130, 180],
+      "tan": [210, 180, 140],
+      "teal": [0, 128, 128],
+      "thistle": [216, 191, 216],
+      "tomato": [255, 99, 71],
+      "turquoise": [64, 224, 208],
+      "violet": [238, 130, 238],
+      "wheat": [245, 222, 179],
+      "white": [255, 255, 255],
+      "whitesmoke": [245, 245, 245],
+      "yellow": [255, 255, 0],
+      "yellowgreen": [154, 205, 50]
+    };
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/parseNumber.js
-var parseNumber = (color, len) => {
-  if (typeof color !== "number") return;
-  if (len === 3) {
-    return {
-      mode: "rgb",
-      r: (color >> 8 & 15 | color >> 4 & 240) / 255,
-      g: (color >> 4 & 15 | color & 240) / 255,
-      b: (color & 15 | color << 4 & 240) / 255
+var parseNumber, parseNumber_default;
+var init_parseNumber = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/parseNumber.js"() {
+    parseNumber = (color, len) => {
+      if (typeof color !== "number") return;
+      if (len === 3) {
+        return {
+          mode: "rgb",
+          r: (color >> 8 & 15 | color >> 4 & 240) / 255,
+          g: (color >> 4 & 15 | color & 240) / 255,
+          b: (color & 15 | color << 4 & 240) / 255
+        };
+      }
+      if (len === 4) {
+        return {
+          mode: "rgb",
+          r: (color >> 12 & 15 | color >> 8 & 240) / 255,
+          g: (color >> 8 & 15 | color >> 4 & 240) / 255,
+          b: (color >> 4 & 15 | color & 240) / 255,
+          alpha: (color & 15 | color << 4 & 240) / 255
+        };
+      }
+      if (len === 6) {
+        return {
+          mode: "rgb",
+          r: (color >> 16 & 255) / 255,
+          g: (color >> 8 & 255) / 255,
+          b: (color & 255) / 255
+        };
+      }
+      if (len === 8) {
+        return {
+          mode: "rgb",
+          r: (color >> 24 & 255) / 255,
+          g: (color >> 16 & 255) / 255,
+          b: (color >> 8 & 255) / 255,
+          alpha: (color & 255) / 255
+        };
+      }
     };
+    parseNumber_default = parseNumber;
   }
-  if (len === 4) {
-    return {
-      mode: "rgb",
-      r: (color >> 12 & 15 | color >> 8 & 240) / 255,
-      g: (color >> 8 & 15 | color >> 4 & 240) / 255,
-      b: (color >> 4 & 15 | color & 240) / 255,
-      alpha: (color & 15 | color << 4 & 240) / 255
-    };
-  }
-  if (len === 6) {
-    return {
-      mode: "rgb",
-      r: (color >> 16 & 255) / 255,
-      g: (color >> 8 & 255) / 255,
-      b: (color & 255) / 255
-    };
-  }
-  if (len === 8) {
-    return {
-      mode: "rgb",
-      r: (color >> 24 & 255) / 255,
-      g: (color >> 16 & 255) / 255,
-      b: (color >> 8 & 255) / 255,
-      alpha: (color & 255) / 255
-    };
-  }
-};
-var parseNumber_default = parseNumber;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/colors/named.js
-var named = {
-  aliceblue: 15792383,
-  antiquewhite: 16444375,
-  aqua: 65535,
-  aquamarine: 8388564,
-  azure: 15794175,
-  beige: 16119260,
-  bisque: 16770244,
-  black: 0,
-  blanchedalmond: 16772045,
-  blue: 255,
-  blueviolet: 9055202,
-  brown: 10824234,
-  burlywood: 14596231,
-  cadetblue: 6266528,
-  chartreuse: 8388352,
-  chocolate: 13789470,
-  coral: 16744272,
-  cornflowerblue: 6591981,
-  cornsilk: 16775388,
-  crimson: 14423100,
-  cyan: 65535,
-  darkblue: 139,
-  darkcyan: 35723,
-  darkgoldenrod: 12092939,
-  darkgray: 11119017,
-  darkgreen: 25600,
-  darkgrey: 11119017,
-  darkkhaki: 12433259,
-  darkmagenta: 9109643,
-  darkolivegreen: 5597999,
-  darkorange: 16747520,
-  darkorchid: 10040012,
-  darkred: 9109504,
-  darksalmon: 15308410,
-  darkseagreen: 9419919,
-  darkslateblue: 4734347,
-  darkslategray: 3100495,
-  darkslategrey: 3100495,
-  darkturquoise: 52945,
-  darkviolet: 9699539,
-  deeppink: 16716947,
-  deepskyblue: 49151,
-  dimgray: 6908265,
-  dimgrey: 6908265,
-  dodgerblue: 2003199,
-  firebrick: 11674146,
-  floralwhite: 16775920,
-  forestgreen: 2263842,
-  fuchsia: 16711935,
-  gainsboro: 14474460,
-  ghostwhite: 16316671,
-  gold: 16766720,
-  goldenrod: 14329120,
-  gray: 8421504,
-  green: 32768,
-  greenyellow: 11403055,
-  grey: 8421504,
-  honeydew: 15794160,
-  hotpink: 16738740,
-  indianred: 13458524,
-  indigo: 4915330,
-  ivory: 16777200,
-  khaki: 15787660,
-  lavender: 15132410,
-  lavenderblush: 16773365,
-  lawngreen: 8190976,
-  lemonchiffon: 16775885,
-  lightblue: 11393254,
-  lightcoral: 15761536,
-  lightcyan: 14745599,
-  lightgoldenrodyellow: 16448210,
-  lightgray: 13882323,
-  lightgreen: 9498256,
-  lightgrey: 13882323,
-  lightpink: 16758465,
-  lightsalmon: 16752762,
-  lightseagreen: 2142890,
-  lightskyblue: 8900346,
-  lightslategray: 7833753,
-  lightslategrey: 7833753,
-  lightsteelblue: 11584734,
-  lightyellow: 16777184,
-  lime: 65280,
-  limegreen: 3329330,
-  linen: 16445670,
-  magenta: 16711935,
-  maroon: 8388608,
-  mediumaquamarine: 6737322,
-  mediumblue: 205,
-  mediumorchid: 12211667,
-  mediumpurple: 9662683,
-  mediumseagreen: 3978097,
-  mediumslateblue: 8087790,
-  mediumspringgreen: 64154,
-  mediumturquoise: 4772300,
-  mediumvioletred: 13047173,
-  midnightblue: 1644912,
-  mintcream: 16121850,
-  mistyrose: 16770273,
-  moccasin: 16770229,
-  navajowhite: 16768685,
-  navy: 128,
-  oldlace: 16643558,
-  olive: 8421376,
-  olivedrab: 7048739,
-  orange: 16753920,
-  orangered: 16729344,
-  orchid: 14315734,
-  palegoldenrod: 15657130,
-  palegreen: 10025880,
-  paleturquoise: 11529966,
-  palevioletred: 14381203,
-  papayawhip: 16773077,
-  peachpuff: 16767673,
-  peru: 13468991,
-  pink: 16761035,
-  plum: 14524637,
-  powderblue: 11591910,
-  purple: 8388736,
-  // Added in CSS Colors Level 4:
-  // https://drafts.csswg.org/css-color/#changes-from-3
-  rebeccapurple: 6697881,
-  red: 16711680,
-  rosybrown: 12357519,
-  royalblue: 4286945,
-  saddlebrown: 9127187,
-  salmon: 16416882,
-  sandybrown: 16032864,
-  seagreen: 3050327,
-  seashell: 16774638,
-  sienna: 10506797,
-  silver: 12632256,
-  skyblue: 8900331,
-  slateblue: 6970061,
-  slategray: 7372944,
-  slategrey: 7372944,
-  snow: 16775930,
-  springgreen: 65407,
-  steelblue: 4620980,
-  tan: 13808780,
-  teal: 32896,
-  thistle: 14204888,
-  tomato: 16737095,
-  turquoise: 4251856,
-  violet: 15631086,
-  wheat: 16113331,
-  white: 16777215,
-  whitesmoke: 16119285,
-  yellow: 16776960,
-  yellowgreen: 10145074
-};
-var named_default = named;
+var named, named_default;
+var init_named = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/colors/named.js"() {
+    named = {
+      aliceblue: 15792383,
+      antiquewhite: 16444375,
+      aqua: 65535,
+      aquamarine: 8388564,
+      azure: 15794175,
+      beige: 16119260,
+      bisque: 16770244,
+      black: 0,
+      blanchedalmond: 16772045,
+      blue: 255,
+      blueviolet: 9055202,
+      brown: 10824234,
+      burlywood: 14596231,
+      cadetblue: 6266528,
+      chartreuse: 8388352,
+      chocolate: 13789470,
+      coral: 16744272,
+      cornflowerblue: 6591981,
+      cornsilk: 16775388,
+      crimson: 14423100,
+      cyan: 65535,
+      darkblue: 139,
+      darkcyan: 35723,
+      darkgoldenrod: 12092939,
+      darkgray: 11119017,
+      darkgreen: 25600,
+      darkgrey: 11119017,
+      darkkhaki: 12433259,
+      darkmagenta: 9109643,
+      darkolivegreen: 5597999,
+      darkorange: 16747520,
+      darkorchid: 10040012,
+      darkred: 9109504,
+      darksalmon: 15308410,
+      darkseagreen: 9419919,
+      darkslateblue: 4734347,
+      darkslategray: 3100495,
+      darkslategrey: 3100495,
+      darkturquoise: 52945,
+      darkviolet: 9699539,
+      deeppink: 16716947,
+      deepskyblue: 49151,
+      dimgray: 6908265,
+      dimgrey: 6908265,
+      dodgerblue: 2003199,
+      firebrick: 11674146,
+      floralwhite: 16775920,
+      forestgreen: 2263842,
+      fuchsia: 16711935,
+      gainsboro: 14474460,
+      ghostwhite: 16316671,
+      gold: 16766720,
+      goldenrod: 14329120,
+      gray: 8421504,
+      green: 32768,
+      greenyellow: 11403055,
+      grey: 8421504,
+      honeydew: 15794160,
+      hotpink: 16738740,
+      indianred: 13458524,
+      indigo: 4915330,
+      ivory: 16777200,
+      khaki: 15787660,
+      lavender: 15132410,
+      lavenderblush: 16773365,
+      lawngreen: 8190976,
+      lemonchiffon: 16775885,
+      lightblue: 11393254,
+      lightcoral: 15761536,
+      lightcyan: 14745599,
+      lightgoldenrodyellow: 16448210,
+      lightgray: 13882323,
+      lightgreen: 9498256,
+      lightgrey: 13882323,
+      lightpink: 16758465,
+      lightsalmon: 16752762,
+      lightseagreen: 2142890,
+      lightskyblue: 8900346,
+      lightslategray: 7833753,
+      lightslategrey: 7833753,
+      lightsteelblue: 11584734,
+      lightyellow: 16777184,
+      lime: 65280,
+      limegreen: 3329330,
+      linen: 16445670,
+      magenta: 16711935,
+      maroon: 8388608,
+      mediumaquamarine: 6737322,
+      mediumblue: 205,
+      mediumorchid: 12211667,
+      mediumpurple: 9662683,
+      mediumseagreen: 3978097,
+      mediumslateblue: 8087790,
+      mediumspringgreen: 64154,
+      mediumturquoise: 4772300,
+      mediumvioletred: 13047173,
+      midnightblue: 1644912,
+      mintcream: 16121850,
+      mistyrose: 16770273,
+      moccasin: 16770229,
+      navajowhite: 16768685,
+      navy: 128,
+      oldlace: 16643558,
+      olive: 8421376,
+      olivedrab: 7048739,
+      orange: 16753920,
+      orangered: 16729344,
+      orchid: 14315734,
+      palegoldenrod: 15657130,
+      palegreen: 10025880,
+      paleturquoise: 11529966,
+      palevioletred: 14381203,
+      papayawhip: 16773077,
+      peachpuff: 16767673,
+      peru: 13468991,
+      pink: 16761035,
+      plum: 14524637,
+      powderblue: 11591910,
+      purple: 8388736,
+      // Added in CSS Colors Level 4:
+      // https://drafts.csswg.org/css-color/#changes-from-3
+      rebeccapurple: 6697881,
+      red: 16711680,
+      rosybrown: 12357519,
+      royalblue: 4286945,
+      saddlebrown: 9127187,
+      salmon: 16416882,
+      sandybrown: 16032864,
+      seagreen: 3050327,
+      seashell: 16774638,
+      sienna: 10506797,
+      silver: 12632256,
+      skyblue: 8900331,
+      slateblue: 6970061,
+      slategray: 7372944,
+      slategrey: 7372944,
+      snow: 16775930,
+      springgreen: 65407,
+      steelblue: 4620980,
+      tan: 13808780,
+      teal: 32896,
+      thistle: 14204888,
+      tomato: 16737095,
+      turquoise: 4251856,
+      violet: 15631086,
+      wheat: 16113331,
+      white: 16777215,
+      whitesmoke: 16119285,
+      yellow: 16776960,
+      yellowgreen: 10145074
+    };
+    named_default = named;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/parseNamed.js
-var parseNamed = (color) => {
-  return parseNumber_default(named_default[color.toLowerCase()], 6);
-};
-var parseNamed_default = parseNamed;
+var parseNamed, parseNamed_default;
+var init_parseNamed = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/parseNamed.js"() {
+    init_parseNumber();
+    init_named();
+    parseNamed = (color) => {
+      return parseNumber_default(named_default[color.toLowerCase()], 6);
+    };
+    parseNamed_default = parseNamed;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/parseHex.js
-var hex = /^#?([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})$/i;
-var parseHex = (color) => {
-  let match;
-  return (match = color.match(hex)) ? parseNumber_default(parseInt(match[1], 16), match[1].length) : void 0;
-};
-var parseHex_default = parseHex;
+var hex, parseHex, parseHex_default;
+var init_parseHex = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/parseHex.js"() {
+    init_parseNumber();
+    hex = /^#?([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})$/i;
+    parseHex = (color) => {
+      let match;
+      return (match = color.match(hex)) ? parseNumber_default(parseInt(match[1], 16), match[1].length) : void 0;
+    };
+    parseHex_default = parseHex;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/util/regex.js
-var num = "([+-]?\\d*\\.?\\d+(?:[eE][+-]?\\d+)?)";
-var num_none = `(?:${num}|none)`;
-var per = `${num}%`;
-var per_none = `(?:${num}%|none)`;
-var num_per = `(?:${num}%|${num})`;
-var num_per_none = `(?:${num}%|${num}|none)`;
-var hue = `(?:${num}(deg|grad|rad|turn)|${num})`;
-var hue_none = `(?:${num}(deg|grad|rad|turn)|${num}|none)`;
-var c8 = `\\s*,\\s*`;
-var rx_num_per_none = new RegExp("^" + num_per_none + "$");
+var num, num_none, per, per_none, num_per, num_per_none, hue, hue_none, c8, rx_num_per_none;
+var init_regex = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/util/regex.js"() {
+    num = "([+-]?\\d*\\.?\\d+(?:[eE][+-]?\\d+)?)";
+    num_none = `(?:${num}|none)`;
+    per = `${num}%`;
+    per_none = `(?:${num}%|none)`;
+    num_per = `(?:${num}%|${num})`;
+    num_per_none = `(?:${num}%|${num}|none)`;
+    hue = `(?:${num}(deg|grad|rad|turn)|${num})`;
+    hue_none = `(?:${num}(deg|grad|rad|turn)|${num}|none)`;
+    c8 = `\\s*,\\s*`;
+    rx_num_per_none = new RegExp("^" + num_per_none + "$");
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/parseRgbLegacy.js
-var rgb_num_old = new RegExp(
-  `^rgba?\\(\\s*${num}${c8}${num}${c8}${num}\\s*(?:,\\s*${num_per}\\s*)?\\)$`
-);
-var rgb_per_old = new RegExp(
-  `^rgba?\\(\\s*${per}${c8}${per}${c8}${per}\\s*(?:,\\s*${num_per}\\s*)?\\)$`
-);
-var parseRgbLegacy = (color) => {
-  let res = { mode: "rgb" };
-  let match;
-  if (match = color.match(rgb_num_old)) {
-    if (match[1] !== void 0) {
-      res.r = match[1] / 255;
-    }
-    if (match[2] !== void 0) {
-      res.g = match[2] / 255;
-    }
-    if (match[3] !== void 0) {
-      res.b = match[3] / 255;
-    }
-  } else if (match = color.match(rgb_per_old)) {
-    if (match[1] !== void 0) {
-      res.r = match[1] / 100;
-    }
-    if (match[2] !== void 0) {
-      res.g = match[2] / 100;
-    }
-    if (match[3] !== void 0) {
-      res.b = match[3] / 100;
-    }
-  } else {
-    return void 0;
+var rgb_num_old, rgb_per_old, parseRgbLegacy, parseRgbLegacy_default;
+var init_parseRgbLegacy = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/parseRgbLegacy.js"() {
+    init_regex();
+    rgb_num_old = new RegExp(
+      `^rgba?\\(\\s*${num}${c8}${num}${c8}${num}\\s*(?:,\\s*${num_per}\\s*)?\\)$`
+    );
+    rgb_per_old = new RegExp(
+      `^rgba?\\(\\s*${per}${c8}${per}${c8}${per}\\s*(?:,\\s*${num_per}\\s*)?\\)$`
+    );
+    parseRgbLegacy = (color) => {
+      let res = { mode: "rgb" };
+      let match;
+      if (match = color.match(rgb_num_old)) {
+        if (match[1] !== void 0) {
+          res.r = match[1] / 255;
+        }
+        if (match[2] !== void 0) {
+          res.g = match[2] / 255;
+        }
+        if (match[3] !== void 0) {
+          res.b = match[3] / 255;
+        }
+      } else if (match = color.match(rgb_per_old)) {
+        if (match[1] !== void 0) {
+          res.r = match[1] / 100;
+        }
+        if (match[2] !== void 0) {
+          res.g = match[2] / 100;
+        }
+        if (match[3] !== void 0) {
+          res.b = match[3] / 100;
+        }
+      } else {
+        return void 0;
+      }
+      if (match[4] !== void 0) {
+        res.alpha = Math.max(0, Math.min(1, match[4] / 100));
+      } else if (match[5] !== void 0) {
+        res.alpha = Math.max(0, Math.min(1, +match[5]));
+      }
+      return res;
+    };
+    parseRgbLegacy_default = parseRgbLegacy;
   }
-  if (match[4] !== void 0) {
-    res.alpha = Math.max(0, Math.min(1, match[4] / 100));
-  } else if (match[5] !== void 0) {
-    res.alpha = Math.max(0, Math.min(1, +match[5]));
-  }
-  return res;
-};
-var parseRgbLegacy_default = parseRgbLegacy;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/_prepare.js
-var prepare = (color, mode) => color === void 0 ? void 0 : typeof color !== "object" ? parse_default(color) : color.mode !== void 0 ? color : mode ? { ...color, mode } : void 0;
-var prepare_default = prepare;
+var prepare, prepare_default;
+var init_prepare = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/_prepare.js"() {
+    init_parse2();
+    prepare = (color, mode) => color === void 0 ? void 0 : typeof color !== "object" ? parse_default(color) : color.mode !== void 0 ? color : mode ? { ...color, mode } : void 0;
+    prepare_default = prepare;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/converter.js
-var converter = (target_mode = "rgb") => (color) => (color = prepare_default(color, target_mode)) !== void 0 ? (
-  // if the color's mode corresponds to our target mode
-  color.mode === target_mode ? (
-    // then just return the color
-    color
-  ) : (
-    // otherwise check to see if we have a dedicated
-    // converter for the target mode
-    converters[color.mode][target_mode] ? (
-      // and return its result...
-      converters[color.mode][target_mode](color)
-    ) : (
-      // ...otherwise pass through RGB as an intermediary step.
-      // if the target mode is RGB...
-      target_mode === "rgb" ? (
-        // just return the RGB
-        converters[color.mode].rgb(color)
+var converter, converter_default;
+var init_converter = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/converter.js"() {
+    init_modes();
+    init_prepare();
+    converter = (target_mode = "rgb") => (color) => (color = prepare_default(color, target_mode)) !== void 0 ? (
+      // if the color's mode corresponds to our target mode
+      color.mode === target_mode ? (
+        // then just return the color
+        color
       ) : (
-        // otherwise convert color.mode -> RGB -> target_mode
-        converters.rgb[target_mode](converters[color.mode].rgb(color))
+        // otherwise check to see if we have a dedicated
+        // converter for the target mode
+        converters[color.mode][target_mode] ? (
+          // and return its result...
+          converters[color.mode][target_mode](color)
+        ) : (
+          // ...otherwise pass through RGB as an intermediary step.
+          // if the target mode is RGB...
+          target_mode === "rgb" ? (
+            // just return the RGB
+            converters[color.mode].rgb(color)
+          ) : (
+            // otherwise convert color.mode -> RGB -> target_mode
+            converters.rgb[target_mode](converters[color.mode].rgb(color))
+          )
+        )
       )
-    )
-  )
-) : void 0;
-var converter_default = converter;
+    ) : void 0;
+    converter_default = converter;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/modes.js
-var converters = {};
-var modes = {};
-var parsers = [];
-var colorProfiles = {};
-var identity = (v4) => v4;
-var useMode = (definition29) => {
-  converters[definition29.mode] = {
-    ...converters[definition29.mode],
-    ...definition29.toMode
-  };
-  Object.keys(definition29.fromMode || {}).forEach((k5) => {
-    if (!converters[k5]) {
-      converters[k5] = {};
-    }
-    converters[k5][definition29.mode] = definition29.fromMode[k5];
-  });
-  if (!definition29.ranges) {
-    definition29.ranges = {};
-  }
-  if (!definition29.difference) {
-    definition29.difference = {};
-  }
-  definition29.channels.forEach((channel) => {
-    if (definition29.ranges[channel] === void 0) {
-      definition29.ranges[channel] = [0, 1];
-    }
-    if (!definition29.interpolate[channel]) {
-      throw new Error(`Missing interpolator for: ${channel}`);
-    }
-    if (typeof definition29.interpolate[channel] === "function") {
-      definition29.interpolate[channel] = {
-        use: definition29.interpolate[channel]
+var converters, modes, parsers, colorProfiles, identity, useMode, getMode, useParser;
+var init_modes = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/modes.js"() {
+    init_converter();
+    converters = {};
+    modes = {};
+    parsers = [];
+    colorProfiles = {};
+    identity = (v4) => v4;
+    useMode = (definition29) => {
+      converters[definition29.mode] = {
+        ...converters[definition29.mode],
+        ...definition29.toMode
       };
-    }
-    if (!definition29.interpolate[channel].fixup) {
-      definition29.interpolate[channel].fixup = identity;
-    }
-  });
-  modes[definition29.mode] = definition29;
-  (definition29.parse || []).forEach((parser) => {
-    useParser(parser, definition29.mode);
-  });
-  return converter_default(definition29.mode);
-};
-var getMode = (mode) => modes[mode];
-var useParser = (parser, mode) => {
-  if (typeof parser === "string") {
-    if (!mode) {
-      throw new Error(`'mode' required when 'parser' is a string`);
-    }
-    colorProfiles[parser] = mode;
-  } else if (typeof parser === "function") {
-    if (parsers.indexOf(parser) < 0) {
-      parsers.push(parser);
-    }
+      Object.keys(definition29.fromMode || {}).forEach((k5) => {
+        if (!converters[k5]) {
+          converters[k5] = {};
+        }
+        converters[k5][definition29.mode] = definition29.fromMode[k5];
+      });
+      if (!definition29.ranges) {
+        definition29.ranges = {};
+      }
+      if (!definition29.difference) {
+        definition29.difference = {};
+      }
+      definition29.channels.forEach((channel) => {
+        if (definition29.ranges[channel] === void 0) {
+          definition29.ranges[channel] = [0, 1];
+        }
+        if (!definition29.interpolate[channel]) {
+          throw new Error(`Missing interpolator for: ${channel}`);
+        }
+        if (typeof definition29.interpolate[channel] === "function") {
+          definition29.interpolate[channel] = {
+            use: definition29.interpolate[channel]
+          };
+        }
+        if (!definition29.interpolate[channel].fixup) {
+          definition29.interpolate[channel].fixup = identity;
+        }
+      });
+      modes[definition29.mode] = definition29;
+      (definition29.parse || []).forEach((parser) => {
+        useParser(parser, definition29.mode);
+      });
+      return converter_default(definition29.mode);
+    };
+    getMode = (mode) => modes[mode];
+    useParser = (parser, mode) => {
+      if (typeof parser === "string") {
+        if (!mode) {
+          throw new Error(`'mode' required when 'parser' is a string`);
+        }
+        colorProfiles[parser] = mode;
+      } else if (typeof parser === "function") {
+        if (parsers.indexOf(parser) < 0) {
+          parsers.push(parser);
+        }
+      }
+    };
   }
-};
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/parse.js
-var IdentStartCodePoint = /[^\x00-\x7F]|[a-zA-Z_]/;
-var IdentCodePoint = /[^\x00-\x7F]|[-\w]/;
-var Tok = {
-  Function: "function",
-  Ident: "ident",
-  Number: "number",
-  Percentage: "percentage",
-  ParenClose: ")",
-  None: "none",
-  Hue: "hue",
-  Alpha: "alpha"
-};
-var _i = 0;
 function is_num(chars) {
   let ch = chars[_i];
   let ch1 = chars[_i + 1];
@@ -4669,12 +7096,6 @@ function is_ident(chars) {
   }
   return false;
 }
-var huenits = {
-  deg: 1,
-  rad: 180 / Math.PI,
-  grad: 9 / 10,
-  turn: 360
-};
 function num2(chars) {
   let value = "";
   if (chars[_i] === "-" || chars[_i] === "+") {
@@ -4890,23 +7311,48 @@ function parseModernSyntax(tokens, includeHue) {
   coords.unshift(token.value);
   return coords;
 }
-var parse = (color) => {
-  if (typeof color !== "string") {
-    return void 0;
+var IdentStartCodePoint, IdentCodePoint, Tok, _i, huenits, parse, parse_default;
+var init_parse2 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/parse.js"() {
+    init_modes();
+    IdentStartCodePoint = /[^\x00-\x7F]|[a-zA-Z_]/;
+    IdentCodePoint = /[^\x00-\x7F]|[-\w]/;
+    Tok = {
+      Function: "function",
+      Ident: "ident",
+      Number: "number",
+      Percentage: "percentage",
+      ParenClose: ")",
+      None: "none",
+      Hue: "hue",
+      Alpha: "alpha"
+    };
+    _i = 0;
+    huenits = {
+      deg: 1,
+      rad: 180 / Math.PI,
+      grad: 9 / 10,
+      turn: 360
+    };
+    parse = (color) => {
+      if (typeof color !== "string") {
+        return void 0;
+      }
+      const tokens = tokenize(color);
+      const parsed = tokens ? parseModernSyntax(tokens, true) : void 0;
+      let result = void 0;
+      let i10 = 0;
+      let len = parsers.length;
+      while (i10 < len) {
+        if ((result = parsers[i10++](color, parsed)) !== void 0) {
+          return result;
+        }
+      }
+      return tokens ? parseColorSyntax(tokens) : void 0;
+    };
+    parse_default = parse;
   }
-  const tokens = tokenize(color);
-  const parsed = tokens ? parseModernSyntax(tokens, true) : void 0;
-  let result = void 0;
-  let i10 = 0;
-  let len = parsers.length;
-  while (i10 < len) {
-    if ((result = parsers[i10++](color, parsed)) !== void 0) {
-      return result;
-    }
-  }
-  return tokens ? parseColorSyntax(tokens) : void 0;
-};
-var parse_default = parse;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/parseRgb.js
 function parseRgb(color, parsed) {
@@ -4938,595 +7384,829 @@ function parseRgb(color, parsed) {
   }
   return res;
 }
-var parseRgb_default = parseRgb;
+var parseRgb_default;
+var init_parseRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/parseRgb.js"() {
+    init_parse2();
+    parseRgb_default = parseRgb;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/parseTransparent.js
-var parseTransparent = (c9) => c9 === "transparent" ? { mode: "rgb", r: 0, g: 0, b: 0, alpha: 0 } : void 0;
-var parseTransparent_default = parseTransparent;
+var parseTransparent, parseTransparent_default;
+var init_parseTransparent = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/parseTransparent.js"() {
+    parseTransparent = (c9) => c9 === "transparent" ? { mode: "rgb", r: 0, g: 0, b: 0, alpha: 0 } : void 0;
+    parseTransparent_default = parseTransparent;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/interpolate/lerp.js
-var lerp = (a4, b4, t8) => a4 + t8 * (b4 - a4);
+var lerp;
+var init_lerp = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/interpolate/lerp.js"() {
+    lerp = (a4, b4, t8) => a4 + t8 * (b4 - a4);
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/interpolate/piecewise.js
-var get_classes = (arr) => {
-  let classes = [];
-  for (let i10 = 0; i10 < arr.length - 1; i10++) {
-    let a4 = arr[i10];
-    let b4 = arr[i10 + 1];
-    if (a4 === void 0 && b4 === void 0) {
-      classes.push(void 0);
-    } else if (a4 !== void 0 && b4 !== void 0) {
-      classes.push([a4, b4]);
-    } else {
-      classes.push(a4 !== void 0 ? [a4, a4] : [b4, b4]);
-    }
+var get_classes, interpolatorPiecewise;
+var init_piecewise = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/interpolate/piecewise.js"() {
+    get_classes = (arr) => {
+      let classes = [];
+      for (let i10 = 0; i10 < arr.length - 1; i10++) {
+        let a4 = arr[i10];
+        let b4 = arr[i10 + 1];
+        if (a4 === void 0 && b4 === void 0) {
+          classes.push(void 0);
+        } else if (a4 !== void 0 && b4 !== void 0) {
+          classes.push([a4, b4]);
+        } else {
+          classes.push(a4 !== void 0 ? [a4, a4] : [b4, b4]);
+        }
+      }
+      return classes;
+    };
+    interpolatorPiecewise = (interpolator) => (arr) => {
+      let classes = get_classes(arr);
+      return (t8) => {
+        let cls = t8 * classes.length;
+        let idx = t8 >= 1 ? classes.length - 1 : Math.max(Math.floor(cls), 0);
+        let pair = classes[idx];
+        return pair === void 0 ? void 0 : interpolator(pair[0], pair[1], cls - idx);
+      };
+    };
   }
-  return classes;
-};
-var interpolatorPiecewise = (interpolator) => (arr) => {
-  let classes = get_classes(arr);
-  return (t8) => {
-    let cls = t8 * classes.length;
-    let idx = t8 >= 1 ? classes.length - 1 : Math.max(Math.floor(cls), 0);
-    let pair = classes[idx];
-    return pair === void 0 ? void 0 : interpolator(pair[0], pair[1], cls - idx);
-  };
-};
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/interpolate/linear.js
-var interpolatorLinear = interpolatorPiecewise(lerp);
+var interpolatorLinear;
+var init_linear = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/interpolate/linear.js"() {
+    init_lerp();
+    init_piecewise();
+    interpolatorLinear = interpolatorPiecewise(lerp);
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/fixup/alpha.js
-var fixupAlpha = (arr) => {
-  let some_defined = false;
-  let res = arr.map((v4) => {
-    if (v4 !== void 0) {
-      some_defined = true;
-      return v4;
-    }
-    return 1;
-  });
-  return some_defined ? res : arr;
-};
+var fixupAlpha;
+var init_alpha = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/fixup/alpha.js"() {
+    fixupAlpha = (arr) => {
+      let some_defined = false;
+      let res = arr.map((v4) => {
+        if (v4 !== void 0) {
+          some_defined = true;
+          return v4;
+        }
+        return 1;
+      });
+      return some_defined ? res : arr;
+    };
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/definition.js
-var definition = {
-  mode: "rgb",
-  channels: ["r", "g", "b", "alpha"],
-  parse: [
-    parseRgb_default,
-    parseHex_default,
-    parseRgbLegacy_default,
-    parseNamed_default,
-    parseTransparent_default,
-    "srgb"
-  ],
-  serialize: "srgb",
-  interpolate: {
-    r: interpolatorLinear,
-    g: interpolatorLinear,
-    b: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
-  },
-  gamut: true,
-  white: { r: 1, g: 1, b: 1 },
-  black: { r: 0, g: 0, b: 0 }
-};
-var definition_default = definition;
+var definition, definition_default;
+var init_definition = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rgb/definition.js"() {
+    init_parseNamed();
+    init_parseHex();
+    init_parseRgbLegacy();
+    init_parseRgb();
+    init_parseTransparent();
+    init_linear();
+    init_alpha();
+    definition = {
+      mode: "rgb",
+      channels: ["r", "g", "b", "alpha"],
+      parse: [
+        parseRgb_default,
+        parseHex_default,
+        parseRgbLegacy_default,
+        parseNamed_default,
+        parseTransparent_default,
+        "srgb"
+      ],
+      serialize: "srgb",
+      interpolate: {
+        r: interpolatorLinear,
+        g: interpolatorLinear,
+        b: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      },
+      gamut: true,
+      white: { r: 1, g: 1, b: 1 },
+      black: { r: 0, g: 0, b: 0 }
+    };
+    definition_default = definition;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/a98/convertA98ToXyz65.js
-var linearize = (v4 = 0) => Math.pow(Math.abs(v4), 563 / 256) * Math.sign(v4);
-var convertA98ToXyz65 = (a982) => {
-  let r11 = linearize(a982.r);
-  let g3 = linearize(a982.g);
-  let b4 = linearize(a982.b);
-  let res = {
-    mode: "xyz65",
-    x: 0.5766690429101305 * r11 + 0.1855582379065463 * g3 + 0.1882286462349947 * b4,
-    y: 0.297344975250536 * r11 + 0.6273635662554661 * g3 + 0.0752914584939979 * b4,
-    z: 0.0270313613864123 * r11 + 0.0706888525358272 * g3 + 0.9913375368376386 * b4
-  };
-  if (a982.alpha !== void 0) {
-    res.alpha = a982.alpha;
+var linearize, convertA98ToXyz65, convertA98ToXyz65_default;
+var init_convertA98ToXyz65 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/a98/convertA98ToXyz65.js"() {
+    linearize = (v4 = 0) => Math.pow(Math.abs(v4), 563 / 256) * Math.sign(v4);
+    convertA98ToXyz65 = (a982) => {
+      let r11 = linearize(a982.r);
+      let g3 = linearize(a982.g);
+      let b4 = linearize(a982.b);
+      let res = {
+        mode: "xyz65",
+        x: 0.5766690429101305 * r11 + 0.1855582379065463 * g3 + 0.1882286462349947 * b4,
+        y: 0.297344975250536 * r11 + 0.6273635662554661 * g3 + 0.0752914584939979 * b4,
+        z: 0.0270313613864123 * r11 + 0.0706888525358272 * g3 + 0.9913375368376386 * b4
+      };
+      if (a982.alpha !== void 0) {
+        res.alpha = a982.alpha;
+      }
+      return res;
+    };
+    convertA98ToXyz65_default = convertA98ToXyz65;
   }
-  return res;
-};
-var convertA98ToXyz65_default = convertA98ToXyz65;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/a98/convertXyz65ToA98.js
-var gamma = (v4) => Math.pow(Math.abs(v4), 256 / 563) * Math.sign(v4);
-var convertXyz65ToA98 = ({ x: x3, y: y4, z: z2, alpha }) => {
-  if (x3 === void 0) x3 = 0;
-  if (y4 === void 0) y4 = 0;
-  if (z2 === void 0) z2 = 0;
-  let res = {
-    mode: "a98",
-    r: gamma(
-      x3 * 2.0415879038107465 - y4 * 0.5650069742788597 - 0.3447313507783297 * z2
-    ),
-    g: gamma(
-      x3 * -0.9692436362808798 + y4 * 1.8759675015077206 + 0.0415550574071756 * z2
-    ),
-    b: gamma(
-      x3 * 0.0134442806320312 - y4 * 0.1183623922310184 + 1.0151749943912058 * z2
-    )
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var gamma, convertXyz65ToA98, convertXyz65ToA98_default;
+var init_convertXyz65ToA98 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/a98/convertXyz65ToA98.js"() {
+    gamma = (v4) => Math.pow(Math.abs(v4), 256 / 563) * Math.sign(v4);
+    convertXyz65ToA98 = ({ x: x3, y: y4, z: z2, alpha }) => {
+      if (x3 === void 0) x3 = 0;
+      if (y4 === void 0) y4 = 0;
+      if (z2 === void 0) z2 = 0;
+      let res = {
+        mode: "a98",
+        r: gamma(
+          x3 * 2.0415879038107465 - y4 * 0.5650069742788597 - 0.3447313507783297 * z2
+        ),
+        g: gamma(
+          x3 * -0.9692436362808798 + y4 * 1.8759675015077206 + 0.0415550574071756 * z2
+        ),
+        b: gamma(
+          x3 * 0.0134442806320312 - y4 * 0.1183623922310184 + 1.0151749943912058 * z2
+        )
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertXyz65ToA98_default = convertXyz65ToA98;
   }
-  return res;
-};
-var convertXyz65ToA98_default = convertXyz65ToA98;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lrgb/convertRgbToLrgb.js
-var fn = (c9 = 0) => {
-  const abs2 = Math.abs(c9);
-  if (abs2 <= 0.04045) {
-    return c9 / 12.92;
+var fn, convertRgbToLrgb, convertRgbToLrgb_default;
+var init_convertRgbToLrgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lrgb/convertRgbToLrgb.js"() {
+    fn = (c9 = 0) => {
+      const abs2 = Math.abs(c9);
+      if (abs2 <= 0.04045) {
+        return c9 / 12.92;
+      }
+      return (Math.sign(c9) || 1) * Math.pow((abs2 + 0.055) / 1.055, 2.4);
+    };
+    convertRgbToLrgb = ({ r: r11, g: g3, b: b4, alpha }) => {
+      let res = {
+        mode: "lrgb",
+        r: fn(r11),
+        g: fn(g3),
+        b: fn(b4)
+      };
+      if (alpha !== void 0) res.alpha = alpha;
+      return res;
+    };
+    convertRgbToLrgb_default = convertRgbToLrgb;
   }
-  return (Math.sign(c9) || 1) * Math.pow((abs2 + 0.055) / 1.055, 2.4);
-};
-var convertRgbToLrgb = ({ r: r11, g: g3, b: b4, alpha }) => {
-  let res = {
-    mode: "lrgb",
-    r: fn(r11),
-    g: fn(g3),
-    b: fn(b4)
-  };
-  if (alpha !== void 0) res.alpha = alpha;
-  return res;
-};
-var convertRgbToLrgb_default = convertRgbToLrgb;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz65/convertRgbToXyz65.js
-var convertRgbToXyz65 = (rgb3) => {
-  let { r: r11, g: g3, b: b4, alpha } = convertRgbToLrgb_default(rgb3);
-  let res = {
-    mode: "xyz65",
-    x: 0.4123907992659593 * r11 + 0.357584339383878 * g3 + 0.1804807884018343 * b4,
-    y: 0.2126390058715102 * r11 + 0.715168678767756 * g3 + 0.0721923153607337 * b4,
-    z: 0.0193308187155918 * r11 + 0.119194779794626 * g3 + 0.9505321522496607 * b4
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var convertRgbToXyz65, convertRgbToXyz65_default;
+var init_convertRgbToXyz65 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz65/convertRgbToXyz65.js"() {
+    init_convertRgbToLrgb();
+    convertRgbToXyz65 = (rgb3) => {
+      let { r: r11, g: g3, b: b4, alpha } = convertRgbToLrgb_default(rgb3);
+      let res = {
+        mode: "xyz65",
+        x: 0.4123907992659593 * r11 + 0.357584339383878 * g3 + 0.1804807884018343 * b4,
+        y: 0.2126390058715102 * r11 + 0.715168678767756 * g3 + 0.0721923153607337 * b4,
+        z: 0.0193308187155918 * r11 + 0.119194779794626 * g3 + 0.9505321522496607 * b4
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertRgbToXyz65_default = convertRgbToXyz65;
   }
-  return res;
-};
-var convertRgbToXyz65_default = convertRgbToXyz65;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lrgb/convertLrgbToRgb.js
-var fn2 = (c9 = 0) => {
-  const abs2 = Math.abs(c9);
-  if (abs2 > 31308e-7) {
-    return (Math.sign(c9) || 1) * (1.055 * Math.pow(abs2, 1 / 2.4) - 0.055);
+var fn2, convertLrgbToRgb, convertLrgbToRgb_default;
+var init_convertLrgbToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lrgb/convertLrgbToRgb.js"() {
+    fn2 = (c9 = 0) => {
+      const abs2 = Math.abs(c9);
+      if (abs2 > 31308e-7) {
+        return (Math.sign(c9) || 1) * (1.055 * Math.pow(abs2, 1 / 2.4) - 0.055);
+      }
+      return c9 * 12.92;
+    };
+    convertLrgbToRgb = ({ r: r11, g: g3, b: b4, alpha }, mode = "rgb") => {
+      let res = {
+        mode,
+        r: fn2(r11),
+        g: fn2(g3),
+        b: fn2(b4)
+      };
+      if (alpha !== void 0) res.alpha = alpha;
+      return res;
+    };
+    convertLrgbToRgb_default = convertLrgbToRgb;
   }
-  return c9 * 12.92;
-};
-var convertLrgbToRgb = ({ r: r11, g: g3, b: b4, alpha }, mode = "rgb") => {
-  let res = {
-    mode,
-    r: fn2(r11),
-    g: fn2(g3),
-    b: fn2(b4)
-  };
-  if (alpha !== void 0) res.alpha = alpha;
-  return res;
-};
-var convertLrgbToRgb_default = convertLrgbToRgb;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz65/convertXyz65ToRgb.js
-var convertXyz65ToRgb = ({ x: x3, y: y4, z: z2, alpha }) => {
-  if (x3 === void 0) x3 = 0;
-  if (y4 === void 0) y4 = 0;
-  if (z2 === void 0) z2 = 0;
-  let res = convertLrgbToRgb_default({
-    r: x3 * 3.2409699419045226 - y4 * 1.537383177570094 - 0.4986107602930034 * z2,
-    g: x3 * -0.9692436362808796 + y4 * 1.8759675015077204 + 0.0415550574071756 * z2,
-    b: x3 * 0.0556300796969936 - y4 * 0.2039769588889765 + 1.0569715142428784 * z2
-  });
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var convertXyz65ToRgb, convertXyz65ToRgb_default;
+var init_convertXyz65ToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz65/convertXyz65ToRgb.js"() {
+    init_convertLrgbToRgb();
+    convertXyz65ToRgb = ({ x: x3, y: y4, z: z2, alpha }) => {
+      if (x3 === void 0) x3 = 0;
+      if (y4 === void 0) y4 = 0;
+      if (z2 === void 0) z2 = 0;
+      let res = convertLrgbToRgb_default({
+        r: x3 * 3.2409699419045226 - y4 * 1.537383177570094 - 0.4986107602930034 * z2,
+        g: x3 * -0.9692436362808796 + y4 * 1.8759675015077204 + 0.0415550574071756 * z2,
+        b: x3 * 0.0556300796969936 - y4 * 0.2039769588889765 + 1.0569715142428784 * z2
+      });
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertXyz65ToRgb_default = convertXyz65ToRgb;
   }
-  return res;
-};
-var convertXyz65ToRgb_default = convertXyz65ToRgb;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/a98/definition.js
-var definition2 = {
-  ...definition_default,
-  mode: "a98",
-  parse: ["a98-rgb"],
-  serialize: "a98-rgb",
-  fromMode: {
-    rgb: (color) => convertXyz65ToA98_default(convertRgbToXyz65_default(color)),
-    xyz65: convertXyz65ToA98_default
-  },
-  toMode: {
-    rgb: (color) => convertXyz65ToRgb_default(convertA98ToXyz65_default(color)),
-    xyz65: convertA98ToXyz65_default
+var definition2, definition_default2;
+var init_definition2 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/a98/definition.js"() {
+    init_definition();
+    init_convertA98ToXyz65();
+    init_convertXyz65ToA98();
+    init_convertRgbToXyz65();
+    init_convertXyz65ToRgb();
+    definition2 = {
+      ...definition_default,
+      mode: "a98",
+      parse: ["a98-rgb"],
+      serialize: "a98-rgb",
+      fromMode: {
+        rgb: (color) => convertXyz65ToA98_default(convertRgbToXyz65_default(color)),
+        xyz65: convertXyz65ToA98_default
+      },
+      toMode: {
+        rgb: (color) => convertXyz65ToRgb_default(convertA98ToXyz65_default(color)),
+        xyz65: convertA98ToXyz65_default
+      }
+    };
+    definition_default2 = definition2;
   }
-};
-var definition_default2 = definition2;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/util/normalizeHue.js
-var normalizeHue = (hue3) => (hue3 = hue3 % 360) < 0 ? hue3 + 360 : hue3;
-var normalizeHue_default = normalizeHue;
+var normalizeHue, normalizeHue_default;
+var init_normalizeHue = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/util/normalizeHue.js"() {
+    normalizeHue = (hue3) => (hue3 = hue3 % 360) < 0 ? hue3 + 360 : hue3;
+    normalizeHue_default = normalizeHue;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/fixup/hue.js
-var hue2 = (hues, fn5) => {
-  return hues.map((hue3, idx, arr) => {
-    if (hue3 === void 0) {
-      return hue3;
-    }
-    let normalized = normalizeHue_default(hue3);
-    if (idx === 0 || hues[idx - 1] === void 0) {
-      return normalized;
-    }
-    return fn5(normalized - normalizeHue_default(arr[idx - 1]));
-  }).reduce((acc, curr) => {
-    if (!acc.length || curr === void 0 || acc[acc.length - 1] === void 0) {
-      acc.push(curr);
-      return acc;
-    }
-    acc.push(curr + acc[acc.length - 1]);
-    return acc;
-  }, []);
-};
-var fixupHueShorter = (arr) => hue2(arr, (d4) => Math.abs(d4) <= 180 ? d4 : d4 - 360 * Math.sign(d4));
+var hue2, fixupHueShorter;
+var init_hue = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/fixup/hue.js"() {
+    init_normalizeHue();
+    hue2 = (hues, fn5) => {
+      return hues.map((hue3, idx, arr) => {
+        if (hue3 === void 0) {
+          return hue3;
+        }
+        let normalized = normalizeHue_default(hue3);
+        if (idx === 0 || hues[idx - 1] === void 0) {
+          return normalized;
+        }
+        return fn5(normalized - normalizeHue_default(arr[idx - 1]));
+      }).reduce((acc, curr) => {
+        if (!acc.length || curr === void 0 || acc[acc.length - 1] === void 0) {
+          acc.push(curr);
+          return acc;
+        }
+        acc.push(curr + acc[acc.length - 1]);
+        return acc;
+      }, []);
+    };
+    fixupHueShorter = (arr) => hue2(arr, (d4) => Math.abs(d4) <= 180 ? d4 : d4 - 360 * Math.sign(d4));
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/cubehelix/constants.js
-var M3 = [-0.14861, 1.78277, -0.29227, -0.90649, 1.97294, 0];
-var degToRad = Math.PI / 180;
-var radToDeg = 180 / Math.PI;
+var M3, degToRad, radToDeg;
+var init_constants3 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/cubehelix/constants.js"() {
+    M3 = [-0.14861, 1.78277, -0.29227, -0.90649, 1.97294, 0];
+    degToRad = Math.PI / 180;
+    radToDeg = 180 / Math.PI;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/cubehelix/convertRgbToCubehelix.js
-var DE = M3[3] * M3[4];
-var BE = M3[1] * M3[4];
-var BCAD = M3[1] * M3[2] - M3[0] * M3[3];
-var convertRgbToCubehelix = ({ r: r11, g: g3, b: b4, alpha }) => {
-  if (r11 === void 0) r11 = 0;
-  if (g3 === void 0) g3 = 0;
-  if (b4 === void 0) b4 = 0;
-  let l4 = (BCAD * b4 + r11 * DE - g3 * BE) / (BCAD + DE - BE);
-  let x3 = b4 - l4;
-  let y4 = (M3[4] * (g3 - l4) - M3[2] * x3) / M3[3];
-  let res = {
-    mode: "cubehelix",
-    l: l4,
-    s: l4 === 0 || l4 === 1 ? void 0 : Math.sqrt(x3 * x3 + y4 * y4) / (M3[4] * l4 * (1 - l4))
-  };
-  if (res.s) res.h = Math.atan2(y4, x3) * radToDeg - 120;
-  if (alpha !== void 0) res.alpha = alpha;
-  return res;
-};
-var convertRgbToCubehelix_default = convertRgbToCubehelix;
+var DE, BE, BCAD, convertRgbToCubehelix, convertRgbToCubehelix_default;
+var init_convertRgbToCubehelix = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/cubehelix/convertRgbToCubehelix.js"() {
+    init_constants3();
+    DE = M3[3] * M3[4];
+    BE = M3[1] * M3[4];
+    BCAD = M3[1] * M3[2] - M3[0] * M3[3];
+    convertRgbToCubehelix = ({ r: r11, g: g3, b: b4, alpha }) => {
+      if (r11 === void 0) r11 = 0;
+      if (g3 === void 0) g3 = 0;
+      if (b4 === void 0) b4 = 0;
+      let l4 = (BCAD * b4 + r11 * DE - g3 * BE) / (BCAD + DE - BE);
+      let x3 = b4 - l4;
+      let y4 = (M3[4] * (g3 - l4) - M3[2] * x3) / M3[3];
+      let res = {
+        mode: "cubehelix",
+        l: l4,
+        s: l4 === 0 || l4 === 1 ? void 0 : Math.sqrt(x3 * x3 + y4 * y4) / (M3[4] * l4 * (1 - l4))
+      };
+      if (res.s) res.h = Math.atan2(y4, x3) * radToDeg - 120;
+      if (alpha !== void 0) res.alpha = alpha;
+      return res;
+    };
+    convertRgbToCubehelix_default = convertRgbToCubehelix;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/cubehelix/convertCubehelixToRgb.js
-var convertCubehelixToRgb = ({ h: h7, s: s9, l: l4, alpha }) => {
-  let res = { mode: "rgb" };
-  h7 = (h7 === void 0 ? 0 : h7 + 120) * degToRad;
-  if (l4 === void 0) l4 = 0;
-  let amp = s9 === void 0 ? 0 : s9 * l4 * (1 - l4);
-  let cosh = Math.cos(h7);
-  let sinh = Math.sin(h7);
-  res.r = l4 + amp * (M3[0] * cosh + M3[1] * sinh);
-  res.g = l4 + amp * (M3[2] * cosh + M3[3] * sinh);
-  res.b = l4 + amp * (M3[4] * cosh + M3[5] * sinh);
-  if (alpha !== void 0) res.alpha = alpha;
-  return res;
-};
-var convertCubehelixToRgb_default = convertCubehelixToRgb;
+var convertCubehelixToRgb, convertCubehelixToRgb_default;
+var init_convertCubehelixToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/cubehelix/convertCubehelixToRgb.js"() {
+    init_constants3();
+    convertCubehelixToRgb = ({ h: h7, s: s9, l: l4, alpha }) => {
+      let res = { mode: "rgb" };
+      h7 = (h7 === void 0 ? 0 : h7 + 120) * degToRad;
+      if (l4 === void 0) l4 = 0;
+      let amp = s9 === void 0 ? 0 : s9 * l4 * (1 - l4);
+      let cosh = Math.cos(h7);
+      let sinh = Math.sin(h7);
+      res.r = l4 + amp * (M3[0] * cosh + M3[1] * sinh);
+      res.g = l4 + amp * (M3[2] * cosh + M3[3] * sinh);
+      res.b = l4 + amp * (M3[4] * cosh + M3[5] * sinh);
+      if (alpha !== void 0) res.alpha = alpha;
+      return res;
+    };
+    convertCubehelixToRgb_default = convertCubehelixToRgb;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/difference.js
-var differenceHueSaturation = (std, smp) => {
-  if (std.h === void 0 || smp.h === void 0 || !std.s || !smp.s) {
-    return 0;
+var differenceHueSaturation, differenceHueNaive, differenceHueChroma;
+var init_difference = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/difference.js"() {
+    init_normalizeHue();
+    differenceHueSaturation = (std, smp) => {
+      if (std.h === void 0 || smp.h === void 0 || !std.s || !smp.s) {
+        return 0;
+      }
+      let std_h = normalizeHue_default(std.h);
+      let smp_h = normalizeHue_default(smp.h);
+      let dH = Math.sin((smp_h - std_h + 360) / 2 * Math.PI / 180);
+      return 2 * Math.sqrt(std.s * smp.s) * dH;
+    };
+    differenceHueNaive = (std, smp) => {
+      if (std.h === void 0 || smp.h === void 0) {
+        return 0;
+      }
+      let std_h = normalizeHue_default(std.h);
+      let smp_h = normalizeHue_default(smp.h);
+      if (Math.abs(smp_h - std_h) > 180) {
+        return std_h - (smp_h - 360 * Math.sign(smp_h - std_h));
+      }
+      return smp_h - std_h;
+    };
+    differenceHueChroma = (std, smp) => {
+      if (std.h === void 0 || smp.h === void 0 || !std.c || !smp.c) {
+        return 0;
+      }
+      let std_h = normalizeHue_default(std.h);
+      let smp_h = normalizeHue_default(smp.h);
+      let dH = Math.sin((smp_h - std_h + 360) / 2 * Math.PI / 180);
+      return 2 * Math.sqrt(std.c * smp.c) * dH;
+    };
   }
-  let std_h = normalizeHue_default(std.h);
-  let smp_h = normalizeHue_default(smp.h);
-  let dH = Math.sin((smp_h - std_h + 360) / 2 * Math.PI / 180);
-  return 2 * Math.sqrt(std.s * smp.s) * dH;
-};
-var differenceHueNaive = (std, smp) => {
-  if (std.h === void 0 || smp.h === void 0) {
-    return 0;
-  }
-  let std_h = normalizeHue_default(std.h);
-  let smp_h = normalizeHue_default(smp.h);
-  if (Math.abs(smp_h - std_h) > 180) {
-    return std_h - (smp_h - 360 * Math.sign(smp_h - std_h));
-  }
-  return smp_h - std_h;
-};
-var differenceHueChroma = (std, smp) => {
-  if (std.h === void 0 || smp.h === void 0 || !std.c || !smp.c) {
-    return 0;
-  }
-  let std_h = normalizeHue_default(std.h);
-  let smp_h = normalizeHue_default(smp.h);
-  let dH = Math.sin((smp_h - std_h + 360) / 2 * Math.PI / 180);
-  return 2 * Math.sqrt(std.c * smp.c) * dH;
-};
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/average.js
-var averageAngle = (val) => {
-  let sum = val.reduce(
-    (sum2, val2) => {
-      if (val2 !== void 0) {
-        let rad = val2 * Math.PI / 180;
-        sum2.sin += Math.sin(rad);
-        sum2.cos += Math.cos(rad);
-      }
-      return sum2;
-    },
-    { sin: 0, cos: 0 }
-  );
-  let angle = Math.atan2(sum.sin, sum.cos) * 180 / Math.PI;
-  return angle < 0 ? 360 + angle : angle;
-};
+var averageAngle;
+var init_average = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/average.js"() {
+    averageAngle = (val) => {
+      let sum = val.reduce(
+        (sum2, val2) => {
+          if (val2 !== void 0) {
+            let rad = val2 * Math.PI / 180;
+            sum2.sin += Math.sin(rad);
+            sum2.cos += Math.cos(rad);
+          }
+          return sum2;
+        },
+        { sin: 0, cos: 0 }
+      );
+      let angle = Math.atan2(sum.sin, sum.cos) * 180 / Math.PI;
+      return angle < 0 ? 360 + angle : angle;
+    };
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/cubehelix/definition.js
-var definition3 = {
-  mode: "cubehelix",
-  channels: ["h", "s", "l", "alpha"],
-  parse: ["--cubehelix"],
-  serialize: "--cubehelix",
-  ranges: {
-    h: [0, 360],
-    s: [0, 4.614],
-    l: [0, 1]
-  },
-  fromMode: {
-    rgb: convertRgbToCubehelix_default
-  },
-  toMode: {
-    rgb: convertCubehelixToRgb_default
-  },
-  interpolate: {
-    h: {
-      use: interpolatorLinear,
-      fixup: fixupHueShorter
-    },
-    s: interpolatorLinear,
-    l: interpolatorLinear,
-    alpha: {
-      use: interpolatorLinear,
-      fixup: fixupAlpha
-    }
-  },
-  difference: {
-    h: differenceHueSaturation
-  },
-  average: {
-    h: averageAngle
+var definition3, definition_default3;
+var init_definition3 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/cubehelix/definition.js"() {
+    init_hue();
+    init_alpha();
+    init_linear();
+    init_convertRgbToCubehelix();
+    init_convertCubehelixToRgb();
+    init_difference();
+    init_average();
+    definition3 = {
+      mode: "cubehelix",
+      channels: ["h", "s", "l", "alpha"],
+      parse: ["--cubehelix"],
+      serialize: "--cubehelix",
+      ranges: {
+        h: [0, 360],
+        s: [0, 4.614],
+        l: [0, 1]
+      },
+      fromMode: {
+        rgb: convertRgbToCubehelix_default
+      },
+      toMode: {
+        rgb: convertCubehelixToRgb_default
+      },
+      interpolate: {
+        h: {
+          use: interpolatorLinear,
+          fixup: fixupHueShorter
+        },
+        s: interpolatorLinear,
+        l: interpolatorLinear,
+        alpha: {
+          use: interpolatorLinear,
+          fixup: fixupAlpha
+        }
+      },
+      difference: {
+        h: differenceHueSaturation
+      },
+      average: {
+        h: averageAngle
+      }
+    };
+    definition_default3 = definition3;
   }
-};
-var definition_default3 = definition3;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lch/convertLabToLch.js
-var convertLabToLch = ({ l: l4, a: a4, b: b4, alpha }, mode = "lch") => {
-  if (a4 === void 0) a4 = 0;
-  if (b4 === void 0) b4 = 0;
-  let c9 = Math.sqrt(a4 * a4 + b4 * b4);
-  let res = { mode, l: l4, c: c9 };
-  if (c9) res.h = normalizeHue_default(Math.atan2(b4, a4) * 180 / Math.PI);
-  if (alpha !== void 0) res.alpha = alpha;
-  return res;
-};
-var convertLabToLch_default = convertLabToLch;
+var convertLabToLch, convertLabToLch_default;
+var init_convertLabToLch = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lch/convertLabToLch.js"() {
+    init_normalizeHue();
+    convertLabToLch = ({ l: l4, a: a4, b: b4, alpha }, mode = "lch") => {
+      if (a4 === void 0) a4 = 0;
+      if (b4 === void 0) b4 = 0;
+      let c9 = Math.sqrt(a4 * a4 + b4 * b4);
+      let res = { mode, l: l4, c: c9 };
+      if (c9) res.h = normalizeHue_default(Math.atan2(b4, a4) * 180 / Math.PI);
+      if (alpha !== void 0) res.alpha = alpha;
+      return res;
+    };
+    convertLabToLch_default = convertLabToLch;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lch/convertLchToLab.js
-var convertLchToLab = ({ l: l4, c: c9, h: h7, alpha }, mode = "lab") => {
-  if (h7 === void 0) h7 = 0;
-  let res = {
-    mode,
-    l: l4,
-    a: c9 ? c9 * Math.cos(h7 / 180 * Math.PI) : 0,
-    b: c9 ? c9 * Math.sin(h7 / 180 * Math.PI) : 0
-  };
-  if (alpha !== void 0) res.alpha = alpha;
-  return res;
-};
-var convertLchToLab_default = convertLchToLab;
+var convertLchToLab, convertLchToLab_default;
+var init_convertLchToLab = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lch/convertLchToLab.js"() {
+    convertLchToLab = ({ l: l4, c: c9, h: h7, alpha }, mode = "lab") => {
+      if (h7 === void 0) h7 = 0;
+      let res = {
+        mode,
+        l: l4,
+        a: c9 ? c9 * Math.cos(h7 / 180 * Math.PI) : 0,
+        b: c9 ? c9 * Math.sin(h7 / 180 * Math.PI) : 0
+      };
+      if (alpha !== void 0) res.alpha = alpha;
+      return res;
+    };
+    convertLchToLab_default = convertLchToLab;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz65/constants.js
-var k2 = Math.pow(29, 3) / Math.pow(3, 3);
-var e10 = Math.pow(6, 3) / Math.pow(29, 3);
+var k2, e10;
+var init_constants4 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz65/constants.js"() {
+    k2 = Math.pow(29, 3) / Math.pow(3, 3);
+    e10 = Math.pow(6, 3) / Math.pow(29, 3);
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/constants.js
-var D50 = {
-  X: 0.3457 / 0.3585,
-  Y: 1,
-  Z: (1 - 0.3457 - 0.3585) / 0.3585
-};
-var D65 = {
-  X: 0.3127 / 0.329,
-  Y: 1,
-  Z: (1 - 0.3127 - 0.329) / 0.329
-};
-var k3 = Math.pow(29, 3) / Math.pow(3, 3);
-var e11 = Math.pow(6, 3) / Math.pow(29, 3);
+var D50, D65, k3, e11;
+var init_constants5 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/constants.js"() {
+    D50 = {
+      X: 0.3457 / 0.3585,
+      Y: 1,
+      Z: (1 - 0.3457 - 0.3585) / 0.3585
+    };
+    D65 = {
+      X: 0.3127 / 0.329,
+      Y: 1,
+      Z: (1 - 0.3127 - 0.329) / 0.329
+    };
+    k3 = Math.pow(29, 3) / Math.pow(3, 3);
+    e11 = Math.pow(6, 3) / Math.pow(29, 3);
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab65/convertLab65ToXyz65.js
-var fn3 = (v4) => Math.pow(v4, 3) > e10 ? Math.pow(v4, 3) : (116 * v4 - 16) / k2;
-var convertLab65ToXyz65 = ({ l: l4, a: a4, b: b4, alpha }) => {
-  if (l4 === void 0) l4 = 0;
-  if (a4 === void 0) a4 = 0;
-  if (b4 === void 0) b4 = 0;
-  let fy = (l4 + 16) / 116;
-  let fx = a4 / 500 + fy;
-  let fz = fy - b4 / 200;
-  let res = {
-    mode: "xyz65",
-    x: fn3(fx) * D65.X,
-    y: fn3(fy) * D65.Y,
-    z: fn3(fz) * D65.Z
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var fn3, convertLab65ToXyz65, convertLab65ToXyz65_default;
+var init_convertLab65ToXyz65 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab65/convertLab65ToXyz65.js"() {
+    init_constants4();
+    init_constants5();
+    fn3 = (v4) => Math.pow(v4, 3) > e10 ? Math.pow(v4, 3) : (116 * v4 - 16) / k2;
+    convertLab65ToXyz65 = ({ l: l4, a: a4, b: b4, alpha }) => {
+      if (l4 === void 0) l4 = 0;
+      if (a4 === void 0) a4 = 0;
+      if (b4 === void 0) b4 = 0;
+      let fy = (l4 + 16) / 116;
+      let fx = a4 / 500 + fy;
+      let fz = fy - b4 / 200;
+      let res = {
+        mode: "xyz65",
+        x: fn3(fx) * D65.X,
+        y: fn3(fy) * D65.Y,
+        z: fn3(fz) * D65.Z
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertLab65ToXyz65_default = convertLab65ToXyz65;
   }
-  return res;
-};
-var convertLab65ToXyz65_default = convertLab65ToXyz65;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab65/convertLab65ToRgb.js
-var convertLab65ToRgb = (lab2) => convertXyz65ToRgb_default(convertLab65ToXyz65_default(lab2));
-var convertLab65ToRgb_default = convertLab65ToRgb;
+var convertLab65ToRgb, convertLab65ToRgb_default;
+var init_convertLab65ToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab65/convertLab65ToRgb.js"() {
+    init_convertLab65ToXyz65();
+    init_convertXyz65ToRgb();
+    convertLab65ToRgb = (lab2) => convertXyz65ToRgb_default(convertLab65ToXyz65_default(lab2));
+    convertLab65ToRgb_default = convertLab65ToRgb;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab65/convertXyz65ToLab65.js
-var f5 = (value) => value > e10 ? Math.cbrt(value) : (k2 * value + 16) / 116;
-var convertXyz65ToLab65 = ({ x: x3, y: y4, z: z2, alpha }) => {
-  if (x3 === void 0) x3 = 0;
-  if (y4 === void 0) y4 = 0;
-  if (z2 === void 0) z2 = 0;
-  let f0 = f5(x3 / D65.X);
-  let f1 = f5(y4 / D65.Y);
-  let f22 = f5(z2 / D65.Z);
-  let res = {
-    mode: "lab65",
-    l: 116 * f1 - 16,
-    a: 500 * (f0 - f1),
-    b: 200 * (f1 - f22)
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var f5, convertXyz65ToLab65, convertXyz65ToLab65_default;
+var init_convertXyz65ToLab65 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab65/convertXyz65ToLab65.js"() {
+    init_constants4();
+    init_constants5();
+    f5 = (value) => value > e10 ? Math.cbrt(value) : (k2 * value + 16) / 116;
+    convertXyz65ToLab65 = ({ x: x3, y: y4, z: z2, alpha }) => {
+      if (x3 === void 0) x3 = 0;
+      if (y4 === void 0) y4 = 0;
+      if (z2 === void 0) z2 = 0;
+      let f0 = f5(x3 / D65.X);
+      let f1 = f5(y4 / D65.Y);
+      let f22 = f5(z2 / D65.Z);
+      let res = {
+        mode: "lab65",
+        l: 116 * f1 - 16,
+        a: 500 * (f0 - f1),
+        b: 200 * (f1 - f22)
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertXyz65ToLab65_default = convertXyz65ToLab65;
   }
-  return res;
-};
-var convertXyz65ToLab65_default = convertXyz65ToLab65;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab65/convertRgbToLab65.js
-var convertRgbToLab65 = (rgb3) => {
-  let res = convertXyz65ToLab65_default(convertRgbToXyz65_default(rgb3));
-  if (rgb3.r === rgb3.b && rgb3.b === rgb3.g) {
-    res.a = res.b = 0;
+var convertRgbToLab65, convertRgbToLab65_default;
+var init_convertRgbToLab65 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab65/convertRgbToLab65.js"() {
+    init_convertRgbToXyz65();
+    init_convertXyz65ToLab65();
+    convertRgbToLab65 = (rgb3) => {
+      let res = convertXyz65ToLab65_default(convertRgbToXyz65_default(rgb3));
+      if (rgb3.r === rgb3.b && rgb3.b === rgb3.g) {
+        res.a = res.b = 0;
+      }
+      return res;
+    };
+    convertRgbToLab65_default = convertRgbToLab65;
   }
-  return res;
-};
-var convertRgbToLab65_default = convertRgbToLab65;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/dlch/constants.js
-var kE = 1;
-var kCH = 1;
-var \u03B8 = 26 / 180 * Math.PI;
-var cos\u03B8 = Math.cos(\u03B8);
-var sin\u03B8 = Math.sin(\u03B8);
-var factor = 100 / Math.log(139 / 100);
+var kE, kCH, \u03B8, cos\u03B8, sin\u03B8, factor;
+var init_constants6 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/dlch/constants.js"() {
+    kE = 1;
+    kCH = 1;
+    \u03B8 = 26 / 180 * Math.PI;
+    cos\u03B8 = Math.cos(\u03B8);
+    sin\u03B8 = Math.sin(\u03B8);
+    factor = 100 / Math.log(139 / 100);
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/dlch/convertDlchToLab65.js
-var convertDlchToLab65 = ({ l: l4, c: c9, h: h7, alpha }) => {
-  if (l4 === void 0) l4 = 0;
-  if (c9 === void 0) c9 = 0;
-  if (h7 === void 0) h7 = 0;
-  let res = {
-    mode: "lab65",
-    l: (Math.exp(l4 * kE / factor) - 1) / 39e-4
-  };
-  let G = (Math.exp(0.0435 * c9 * kCH * kE) - 1) / 0.075;
-  let e14 = G * Math.cos(h7 / 180 * Math.PI - \u03B8);
-  let f7 = G * Math.sin(h7 / 180 * Math.PI - \u03B8);
-  res.a = e14 * cos\u03B8 - f7 / 0.83 * sin\u03B8;
-  res.b = e14 * sin\u03B8 + f7 / 0.83 * cos\u03B8;
-  if (alpha !== void 0) res.alpha = alpha;
-  return res;
-};
-var convertDlchToLab65_default = convertDlchToLab65;
+var convertDlchToLab65, convertDlchToLab65_default;
+var init_convertDlchToLab65 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/dlch/convertDlchToLab65.js"() {
+    init_constants6();
+    convertDlchToLab65 = ({ l: l4, c: c9, h: h7, alpha }) => {
+      if (l4 === void 0) l4 = 0;
+      if (c9 === void 0) c9 = 0;
+      if (h7 === void 0) h7 = 0;
+      let res = {
+        mode: "lab65",
+        l: (Math.exp(l4 * kE / factor) - 1) / 39e-4
+      };
+      let G = (Math.exp(0.0435 * c9 * kCH * kE) - 1) / 0.075;
+      let e14 = G * Math.cos(h7 / 180 * Math.PI - \u03B8);
+      let f7 = G * Math.sin(h7 / 180 * Math.PI - \u03B8);
+      res.a = e14 * cos\u03B8 - f7 / 0.83 * sin\u03B8;
+      res.b = e14 * sin\u03B8 + f7 / 0.83 * cos\u03B8;
+      if (alpha !== void 0) res.alpha = alpha;
+      return res;
+    };
+    convertDlchToLab65_default = convertDlchToLab65;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/dlch/convertLab65ToDlch.js
-var convertLab65ToDlch = ({ l: l4, a: a4, b: b4, alpha }) => {
-  if (l4 === void 0) l4 = 0;
-  if (a4 === void 0) a4 = 0;
-  if (b4 === void 0) b4 = 0;
-  let e14 = a4 * cos\u03B8 + b4 * sin\u03B8;
-  let f7 = 0.83 * (b4 * cos\u03B8 - a4 * sin\u03B8);
-  let G = Math.sqrt(e14 * e14 + f7 * f7);
-  let res = {
-    mode: "dlch",
-    l: factor / kE * Math.log(1 + 39e-4 * l4),
-    c: Math.log(1 + 0.075 * G) / (0.0435 * kCH * kE)
-  };
-  if (res.c) {
-    res.h = normalizeHue_default((Math.atan2(f7, e14) + \u03B8) / Math.PI * 180);
+var convertLab65ToDlch, convertLab65ToDlch_default;
+var init_convertLab65ToDlch = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/dlch/convertLab65ToDlch.js"() {
+    init_constants6();
+    init_normalizeHue();
+    convertLab65ToDlch = ({ l: l4, a: a4, b: b4, alpha }) => {
+      if (l4 === void 0) l4 = 0;
+      if (a4 === void 0) a4 = 0;
+      if (b4 === void 0) b4 = 0;
+      let e14 = a4 * cos\u03B8 + b4 * sin\u03B8;
+      let f7 = 0.83 * (b4 * cos\u03B8 - a4 * sin\u03B8);
+      let G = Math.sqrt(e14 * e14 + f7 * f7);
+      let res = {
+        mode: "dlch",
+        l: factor / kE * Math.log(1 + 39e-4 * l4),
+        c: Math.log(1 + 0.075 * G) / (0.0435 * kCH * kE)
+      };
+      if (res.c) {
+        res.h = normalizeHue_default((Math.atan2(f7, e14) + \u03B8) / Math.PI * 180);
+      }
+      if (alpha !== void 0) res.alpha = alpha;
+      return res;
+    };
+    convertLab65ToDlch_default = convertLab65ToDlch;
   }
-  if (alpha !== void 0) res.alpha = alpha;
-  return res;
-};
-var convertLab65ToDlch_default = convertLab65ToDlch;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/dlab/definition.js
-var convertDlabToLab65 = (c9) => convertDlchToLab65_default(convertLabToLch_default(c9, "dlch"));
-var convertLab65ToDlab = (c9) => convertLchToLab_default(convertLab65ToDlch_default(c9), "dlab");
-var definition4 = {
-  mode: "dlab",
-  parse: ["--din99o-lab"],
-  serialize: "--din99o-lab",
-  toMode: {
-    lab65: convertDlabToLab65,
-    rgb: (c9) => convertLab65ToRgb_default(convertDlabToLab65(c9))
-  },
-  fromMode: {
-    lab65: convertLab65ToDlab,
-    rgb: (c9) => convertLab65ToDlab(convertRgbToLab65_default(c9))
-  },
-  channels: ["l", "a", "b", "alpha"],
-  ranges: {
-    l: [0, 100],
-    a: [-40.09, 45.501],
-    b: [-40.469, 44.344]
-  },
-  interpolate: {
-    l: interpolatorLinear,
-    a: interpolatorLinear,
-    b: interpolatorLinear,
-    alpha: {
-      use: interpolatorLinear,
-      fixup: fixupAlpha
-    }
+var convertDlabToLab65, convertLab65ToDlab, definition4, definition_default4;
+var init_definition4 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/dlab/definition.js"() {
+    init_convertLabToLch();
+    init_convertLchToLab();
+    init_convertLab65ToRgb();
+    init_convertRgbToLab65();
+    init_convertDlchToLab65();
+    init_convertLab65ToDlch();
+    init_linear();
+    init_alpha();
+    convertDlabToLab65 = (c9) => convertDlchToLab65_default(convertLabToLch_default(c9, "dlch"));
+    convertLab65ToDlab = (c9) => convertLchToLab_default(convertLab65ToDlch_default(c9), "dlab");
+    definition4 = {
+      mode: "dlab",
+      parse: ["--din99o-lab"],
+      serialize: "--din99o-lab",
+      toMode: {
+        lab65: convertDlabToLab65,
+        rgb: (c9) => convertLab65ToRgb_default(convertDlabToLab65(c9))
+      },
+      fromMode: {
+        lab65: convertLab65ToDlab,
+        rgb: (c9) => convertLab65ToDlab(convertRgbToLab65_default(c9))
+      },
+      channels: ["l", "a", "b", "alpha"],
+      ranges: {
+        l: [0, 100],
+        a: [-40.09, 45.501],
+        b: [-40.469, 44.344]
+      },
+      interpolate: {
+        l: interpolatorLinear,
+        a: interpolatorLinear,
+        b: interpolatorLinear,
+        alpha: {
+          use: interpolatorLinear,
+          fixup: fixupAlpha
+        }
+      }
+    };
+    definition_default4 = definition4;
   }
-};
-var definition_default4 = definition4;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/dlch/definition.js
-var definition5 = {
-  mode: "dlch",
-  parse: ["--din99o-lch"],
-  serialize: "--din99o-lch",
-  toMode: {
-    lab65: convertDlchToLab65_default,
-    dlab: (c9) => convertLchToLab_default(c9, "dlab"),
-    rgb: (c9) => convertLab65ToRgb_default(convertDlchToLab65_default(c9))
-  },
-  fromMode: {
-    lab65: convertLab65ToDlch_default,
-    dlab: (c9) => convertLabToLch_default(c9, "dlch"),
-    rgb: (c9) => convertLab65ToDlch_default(convertRgbToLab65_default(c9))
-  },
-  channels: ["l", "c", "h", "alpha"],
-  ranges: {
-    l: [0, 100],
-    c: [0, 51.484],
-    h: [0, 360]
-  },
-  interpolate: {
-    l: interpolatorLinear,
-    c: interpolatorLinear,
-    h: {
-      use: interpolatorLinear,
-      fixup: fixupHueShorter
-    },
-    alpha: {
-      use: interpolatorLinear,
-      fixup: fixupAlpha
-    }
-  },
-  difference: {
-    h: differenceHueChroma
-  },
-  average: {
-    h: averageAngle
+var definition5, definition_default5;
+var init_definition5 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/dlch/definition.js"() {
+    init_convertLabToLch();
+    init_convertLchToLab();
+    init_convertDlchToLab65();
+    init_convertLab65ToDlch();
+    init_convertLab65ToRgb();
+    init_convertRgbToLab65();
+    init_hue();
+    init_alpha();
+    init_linear();
+    init_difference();
+    init_average();
+    definition5 = {
+      mode: "dlch",
+      parse: ["--din99o-lch"],
+      serialize: "--din99o-lch",
+      toMode: {
+        lab65: convertDlchToLab65_default,
+        dlab: (c9) => convertLchToLab_default(c9, "dlab"),
+        rgb: (c9) => convertLab65ToRgb_default(convertDlchToLab65_default(c9))
+      },
+      fromMode: {
+        lab65: convertLab65ToDlch_default,
+        dlab: (c9) => convertLabToLch_default(c9, "dlch"),
+        rgb: (c9) => convertLab65ToDlch_default(convertRgbToLab65_default(c9))
+      },
+      channels: ["l", "c", "h", "alpha"],
+      ranges: {
+        l: [0, 100],
+        c: [0, 51.484],
+        h: [0, 360]
+      },
+      interpolate: {
+        l: interpolatorLinear,
+        c: interpolatorLinear,
+        h: {
+          use: interpolatorLinear,
+          fixup: fixupHueShorter
+        },
+        alpha: {
+          use: interpolatorLinear,
+          fixup: fixupAlpha
+        }
+      },
+      difference: {
+        h: differenceHueChroma
+      },
+      average: {
+        h: averageAngle
+      }
+    };
+    definition_default5 = definition5;
   }
-};
-var definition_default5 = definition5;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsi/convertHsiToRgb.js
 function convertHsiToRgb({ h: h7, s: s9, i: i10, alpha }) {
@@ -5585,6 +8265,11 @@ function convertHsiToRgb({ h: h7, s: s9, i: i10, alpha }) {
   if (alpha !== void 0) res.alpha = alpha;
   return res;
 }
+var init_convertHsiToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsi/convertHsiToRgb.js"() {
+    init_normalizeHue();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsi/convertRgbToHsi.js
 function convertRgbToHsi({ r: r11, g: g3, b: b4, alpha }) {
@@ -5602,37 +8287,53 @@ function convertRgbToHsi({ r: r11, g: g3, b: b4, alpha }) {
   if (alpha !== void 0) res.alpha = alpha;
   return res;
 }
+var init_convertRgbToHsi = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsi/convertRgbToHsi.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsi/definition.js
-var definition6 = {
-  mode: "hsi",
-  toMode: {
-    rgb: convertHsiToRgb
-  },
-  parse: ["--hsi"],
-  serialize: "--hsi",
-  fromMode: {
-    rgb: convertRgbToHsi
-  },
-  channels: ["h", "s", "i", "alpha"],
-  ranges: {
-    h: [0, 360]
-  },
-  gamut: "rgb",
-  interpolate: {
-    h: { use: interpolatorLinear, fixup: fixupHueShorter },
-    s: interpolatorLinear,
-    i: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
-  },
-  difference: {
-    h: differenceHueSaturation
-  },
-  average: {
-    h: averageAngle
+var definition6, definition_default6;
+var init_definition6 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsi/definition.js"() {
+    init_convertHsiToRgb();
+    init_convertRgbToHsi();
+    init_hue();
+    init_alpha();
+    init_linear();
+    init_difference();
+    init_average();
+    definition6 = {
+      mode: "hsi",
+      toMode: {
+        rgb: convertHsiToRgb
+      },
+      parse: ["--hsi"],
+      serialize: "--hsi",
+      fromMode: {
+        rgb: convertRgbToHsi
+      },
+      channels: ["h", "s", "i", "alpha"],
+      ranges: {
+        h: [0, 360]
+      },
+      gamut: "rgb",
+      interpolate: {
+        h: { use: interpolatorLinear, fixup: fixupHueShorter },
+        s: interpolatorLinear,
+        i: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      },
+      difference: {
+        h: differenceHueSaturation
+      },
+      average: {
+        h: averageAngle
+      }
+    };
+    definition_default6 = definition6;
   }
-};
-var definition_default6 = definition6;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsl/convertHslToRgb.js
 function convertHslToRgb({ h: h7, s: s9, l: l4, alpha }) {
@@ -5668,6 +8369,11 @@ function convertHslToRgb({ h: h7, s: s9, l: l4, alpha }) {
   if (alpha !== void 0) res.alpha = alpha;
   return res;
 }
+var init_convertHslToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsl/convertHslToRgb.js"() {
+    init_normalizeHue();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsl/convertRgbToHsl.js
 function convertRgbToHsl({ r: r11, g: g3, b: b4, alpha }) {
@@ -5685,49 +8391,65 @@ function convertRgbToHsl({ r: r11, g: g3, b: b4, alpha }) {
   if (alpha !== void 0) res.alpha = alpha;
   return res;
 }
+var init_convertRgbToHsl = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsl/convertRgbToHsl.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/util/hue.js
-var hueToDeg = (val, unit) => {
-  switch (unit) {
-    case "deg":
-      return +val;
-    case "rad":
-      return val / Math.PI * 180;
-    case "grad":
-      return val / 10 * 9;
-    case "turn":
-      return val * 360;
+var hueToDeg, hue_default;
+var init_hue2 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/util/hue.js"() {
+    hueToDeg = (val, unit) => {
+      switch (unit) {
+        case "deg":
+          return +val;
+        case "rad":
+          return val / Math.PI * 180;
+        case "grad":
+          return val / 10 * 9;
+        case "turn":
+          return val * 360;
+      }
+    };
+    hue_default = hueToDeg;
   }
-};
-var hue_default = hueToDeg;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsl/parseHslLegacy.js
-var hsl_old = new RegExp(
-  `^hsla?\\(\\s*${hue}${c8}${per}${c8}${per}\\s*(?:,\\s*${num_per}\\s*)?\\)$`
-);
-var parseHslLegacy = (color) => {
-  let match = color.match(hsl_old);
-  if (!match) return;
-  let res = { mode: "hsl" };
-  if (match[3] !== void 0) {
-    res.h = +match[3];
-  } else if (match[1] !== void 0 && match[2] !== void 0) {
-    res.h = hue_default(match[1], match[2]);
+var hsl_old, parseHslLegacy, parseHslLegacy_default;
+var init_parseHslLegacy = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsl/parseHslLegacy.js"() {
+    init_hue2();
+    init_regex();
+    hsl_old = new RegExp(
+      `^hsla?\\(\\s*${hue}${c8}${per}${c8}${per}\\s*(?:,\\s*${num_per}\\s*)?\\)$`
+    );
+    parseHslLegacy = (color) => {
+      let match = color.match(hsl_old);
+      if (!match) return;
+      let res = { mode: "hsl" };
+      if (match[3] !== void 0) {
+        res.h = +match[3];
+      } else if (match[1] !== void 0 && match[2] !== void 0) {
+        res.h = hue_default(match[1], match[2]);
+      }
+      if (match[4] !== void 0) {
+        res.s = Math.min(Math.max(0, match[4] / 100), 1);
+      }
+      if (match[5] !== void 0) {
+        res.l = Math.min(Math.max(0, match[5] / 100), 1);
+      }
+      if (match[6] !== void 0) {
+        res.alpha = Math.max(0, Math.min(1, match[6] / 100));
+      } else if (match[7] !== void 0) {
+        res.alpha = Math.max(0, Math.min(1, +match[7]));
+      }
+      return res;
+    };
+    parseHslLegacy_default = parseHslLegacy;
   }
-  if (match[4] !== void 0) {
-    res.s = Math.min(Math.max(0, match[4] / 100), 1);
-  }
-  if (match[5] !== void 0) {
-    res.l = Math.min(Math.max(0, match[5] / 100), 1);
-  }
-  if (match[6] !== void 0) {
-    res.alpha = Math.max(0, Math.min(1, match[6] / 100));
-  } else if (match[7] !== void 0) {
-    res.alpha = Math.max(0, Math.min(1, +match[7]));
-  }
-  return res;
-};
-var parseHslLegacy_default = parseHslLegacy;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsl/parseHsl.js
 function parseHsl(color, parsed) {
@@ -5765,38 +8487,58 @@ function parseHsl(color, parsed) {
   }
   return res;
 }
-var parseHsl_default = parseHsl;
+var parseHsl_default;
+var init_parseHsl = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsl/parseHsl.js"() {
+    init_parse2();
+    parseHsl_default = parseHsl;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsl/definition.js
-var definition7 = {
-  mode: "hsl",
-  toMode: {
-    rgb: convertHslToRgb
-  },
-  fromMode: {
-    rgb: convertRgbToHsl
-  },
-  channels: ["h", "s", "l", "alpha"],
-  ranges: {
-    h: [0, 360]
-  },
-  gamut: "rgb",
-  parse: [parseHsl_default, parseHslLegacy_default],
-  serialize: (c9) => `hsl(${c9.h !== void 0 ? c9.h : "none"} ${c9.s !== void 0 ? c9.s * 100 + "%" : "none"} ${c9.l !== void 0 ? c9.l * 100 + "%" : "none"}${c9.alpha < 1 ? ` / ${c9.alpha}` : ""})`,
-  interpolate: {
-    h: { use: interpolatorLinear, fixup: fixupHueShorter },
-    s: interpolatorLinear,
-    l: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
-  },
-  difference: {
-    h: differenceHueSaturation
-  },
-  average: {
-    h: averageAngle
+var definition7, definition_default7;
+var init_definition7 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsl/definition.js"() {
+    init_convertHslToRgb();
+    init_convertRgbToHsl();
+    init_parseHslLegacy();
+    init_parseHsl();
+    init_hue();
+    init_alpha();
+    init_linear();
+    init_difference();
+    init_average();
+    definition7 = {
+      mode: "hsl",
+      toMode: {
+        rgb: convertHslToRgb
+      },
+      fromMode: {
+        rgb: convertRgbToHsl
+      },
+      channels: ["h", "s", "l", "alpha"],
+      ranges: {
+        h: [0, 360]
+      },
+      gamut: "rgb",
+      parse: [parseHsl_default, parseHslLegacy_default],
+      serialize: (c9) => `hsl(${c9.h !== void 0 ? c9.h : "none"} ${c9.s !== void 0 ? c9.s * 100 + "%" : "none"} ${c9.l !== void 0 ? c9.l * 100 + "%" : "none"}${c9.alpha < 1 ? ` / ${c9.alpha}` : ""})`,
+      interpolate: {
+        h: { use: interpolatorLinear, fixup: fixupHueShorter },
+        s: interpolatorLinear,
+        l: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      },
+      difference: {
+        h: differenceHueSaturation
+      },
+      average: {
+        h: averageAngle
+      }
+    };
+    definition_default7 = definition7;
   }
-};
-var definition_default7 = definition7;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsv/convertHsvToRgb.js
 function convertHsvToRgb({ h: h7, s: s9, v: v4, alpha }) {
@@ -5831,6 +8573,11 @@ function convertHsvToRgb({ h: h7, s: s9, v: v4, alpha }) {
   if (alpha !== void 0) res.alpha = alpha;
   return res;
 }
+var init_convertHsvToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsv/convertHsvToRgb.js"() {
+    init_normalizeHue();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsv/convertRgbToHsv.js
 function convertRgbToHsv({ r: r11, g: g3, b: b4, alpha }) {
@@ -5848,37 +8595,53 @@ function convertRgbToHsv({ r: r11, g: g3, b: b4, alpha }) {
   if (alpha !== void 0) res.alpha = alpha;
   return res;
 }
+var init_convertRgbToHsv = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsv/convertRgbToHsv.js"() {
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsv/definition.js
-var definition8 = {
-  mode: "hsv",
-  toMode: {
-    rgb: convertHsvToRgb
-  },
-  parse: ["--hsv"],
-  serialize: "--hsv",
-  fromMode: {
-    rgb: convertRgbToHsv
-  },
-  channels: ["h", "s", "v", "alpha"],
-  ranges: {
-    h: [0, 360]
-  },
-  gamut: "rgb",
-  interpolate: {
-    h: { use: interpolatorLinear, fixup: fixupHueShorter },
-    s: interpolatorLinear,
-    v: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
-  },
-  difference: {
-    h: differenceHueSaturation
-  },
-  average: {
-    h: averageAngle
+var definition8, definition_default8;
+var init_definition8 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hsv/definition.js"() {
+    init_convertHsvToRgb();
+    init_convertRgbToHsv();
+    init_hue();
+    init_alpha();
+    init_linear();
+    init_difference();
+    init_average();
+    definition8 = {
+      mode: "hsv",
+      toMode: {
+        rgb: convertHsvToRgb
+      },
+      parse: ["--hsv"],
+      serialize: "--hsv",
+      fromMode: {
+        rgb: convertRgbToHsv
+      },
+      channels: ["h", "s", "v", "alpha"],
+      ranges: {
+        h: [0, 360]
+      },
+      gamut: "rgb",
+      interpolate: {
+        h: { use: interpolatorLinear, fixup: fixupHueShorter },
+        s: interpolatorLinear,
+        v: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      },
+      difference: {
+        h: differenceHueSaturation
+      },
+      average: {
+        h: averageAngle
+      }
+    };
+    definition_default8 = definition8;
   }
-};
-var definition_default8 = definition8;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hwb/convertHwbToRgb.js
 function convertHwbToRgb({ h: h7, w: w3, b: b4, alpha }) {
@@ -5896,6 +8659,11 @@ function convertHwbToRgb({ h: h7, w: w3, b: b4, alpha }) {
     alpha
   });
 }
+var init_convertHwbToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hwb/convertHwbToRgb.js"() {
+    init_convertHsvToRgb();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hwb/convertRgbToHwb.js
 function convertRgbToHwb(rgba) {
@@ -5912,6 +8680,11 @@ function convertRgbToHwb(rgba) {
   if (hsv2.alpha !== void 0) res.alpha = hsv2.alpha;
   return res;
 }
+var init_convertRgbToHwb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hwb/convertRgbToHwb.js"() {
+    init_convertRgbToHsv();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hwb/parseHwb.js
 function ParseHwb(color, parsed) {
@@ -5949,48 +8722,67 @@ function ParseHwb(color, parsed) {
   }
   return res;
 }
-var parseHwb_default = ParseHwb;
+var parseHwb_default;
+var init_parseHwb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hwb/parseHwb.js"() {
+    init_parse2();
+    parseHwb_default = ParseHwb;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hwb/definition.js
-var definition9 = {
-  mode: "hwb",
-  toMode: {
-    rgb: convertHwbToRgb
-  },
-  fromMode: {
-    rgb: convertRgbToHwb
-  },
-  channels: ["h", "w", "b", "alpha"],
-  ranges: {
-    h: [0, 360]
-  },
-  gamut: "rgb",
-  parse: [parseHwb_default],
-  serialize: (c9) => `hwb(${c9.h !== void 0 ? c9.h : "none"} ${c9.w !== void 0 ? c9.w * 100 + "%" : "none"} ${c9.b !== void 0 ? c9.b * 100 + "%" : "none"}${c9.alpha < 1 ? ` / ${c9.alpha}` : ""})`,
-  interpolate: {
-    h: { use: interpolatorLinear, fixup: fixupHueShorter },
-    w: interpolatorLinear,
-    b: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
-  },
-  difference: {
-    h: differenceHueNaive
-  },
-  average: {
-    h: averageAngle
+var definition9, definition_default9;
+var init_definition9 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hwb/definition.js"() {
+    init_convertHwbToRgb();
+    init_convertRgbToHwb();
+    init_parseHwb();
+    init_hue();
+    init_alpha();
+    init_linear();
+    init_difference();
+    init_average();
+    definition9 = {
+      mode: "hwb",
+      toMode: {
+        rgb: convertHwbToRgb
+      },
+      fromMode: {
+        rgb: convertRgbToHwb
+      },
+      channels: ["h", "w", "b", "alpha"],
+      ranges: {
+        h: [0, 360]
+      },
+      gamut: "rgb",
+      parse: [parseHwb_default],
+      serialize: (c9) => `hwb(${c9.h !== void 0 ? c9.h : "none"} ${c9.w !== void 0 ? c9.w * 100 + "%" : "none"} ${c9.b !== void 0 ? c9.b * 100 + "%" : "none"}${c9.alpha < 1 ? ` / ${c9.alpha}` : ""})`,
+      interpolate: {
+        h: { use: interpolatorLinear, fixup: fixupHueShorter },
+        w: interpolatorLinear,
+        b: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      },
+      difference: {
+        h: differenceHueNaive
+      },
+      average: {
+        h: averageAngle
+      }
+    };
+    definition_default9 = definition9;
   }
-};
-var definition_default9 = definition9;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hdr/constants.js
-var YW = 203;
+var YW;
+var init_constants7 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hdr/constants.js"() {
+    YW = 203;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hdr/transfer.js
-var M1 = 0.1593017578125;
-var M22 = 78.84375;
-var C1 = 0.8359375;
-var C2 = 18.8515625;
-var C3 = 18.6875;
 function transferPqDecode(v4) {
   if (v4 < 0) return 0;
   const c9 = Math.pow(v4, 1 / M22);
@@ -6001,365 +8793,507 @@ function transferPqEncode(v4) {
   const c9 = Math.pow(v4 / 1e4, M1);
   return Math.pow((C1 + C2 * c9) / (1 + C3 * c9), M22);
 }
+var M1, M22, C1, C2, C3;
+var init_transfer = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/hdr/transfer.js"() {
+    M1 = 0.1593017578125;
+    M22 = 78.84375;
+    C1 = 0.8359375;
+    C2 = 18.8515625;
+    C3 = 18.6875;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/itp/convertItpToXyz65.js
-var toRel = (c9) => Math.max(c9 / YW, 0);
-var convertItpToXyz65 = ({ i: i10, t: t8, p: p7, alpha }) => {
-  if (i10 === void 0) i10 = 0;
-  if (t8 === void 0) t8 = 0;
-  if (p7 === void 0) p7 = 0;
-  const l4 = transferPqDecode(
-    i10 + 0.008609037037932761 * t8 + 0.11102962500302593 * p7
-  );
-  const m4 = transferPqDecode(
-    i10 - 0.00860903703793275 * t8 - 0.11102962500302599 * p7
-  );
-  const s9 = transferPqDecode(
-    i10 + 0.5600313357106791 * t8 - 0.32062717498731885 * p7
-  );
-  const res = {
-    mode: "xyz65",
-    x: toRel(
-      2.070152218389422 * l4 - 1.3263473389671556 * m4 + 0.2066510476294051 * s9
-    ),
-    y: toRel(
-      0.3647385209748074 * l4 + 0.680566024947227 * m4 - 0.0453045459220346 * s9
-    ),
-    z: toRel(
-      -0.049747207535812 * l4 - 0.0492609666966138 * m4 + 1.1880659249923042 * s9
-    )
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var toRel, convertItpToXyz65, convertItpToXyz65_default;
+var init_convertItpToXyz65 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/itp/convertItpToXyz65.js"() {
+    init_constants7();
+    init_transfer();
+    toRel = (c9) => Math.max(c9 / YW, 0);
+    convertItpToXyz65 = ({ i: i10, t: t8, p: p7, alpha }) => {
+      if (i10 === void 0) i10 = 0;
+      if (t8 === void 0) t8 = 0;
+      if (p7 === void 0) p7 = 0;
+      const l4 = transferPqDecode(
+        i10 + 0.008609037037932761 * t8 + 0.11102962500302593 * p7
+      );
+      const m4 = transferPqDecode(
+        i10 - 0.00860903703793275 * t8 - 0.11102962500302599 * p7
+      );
+      const s9 = transferPqDecode(
+        i10 + 0.5600313357106791 * t8 - 0.32062717498731885 * p7
+      );
+      const res = {
+        mode: "xyz65",
+        x: toRel(
+          2.070152218389422 * l4 - 1.3263473389671556 * m4 + 0.2066510476294051 * s9
+        ),
+        y: toRel(
+          0.3647385209748074 * l4 + 0.680566024947227 * m4 - 0.0453045459220346 * s9
+        ),
+        z: toRel(
+          -0.049747207535812 * l4 - 0.0492609666966138 * m4 + 1.1880659249923042 * s9
+        )
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertItpToXyz65_default = convertItpToXyz65;
   }
-  return res;
-};
-var convertItpToXyz65_default = convertItpToXyz65;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/itp/convertXyz65ToItp.js
-var toAbs = (c9 = 0) => Math.max(c9 * YW, 0);
-var convertXyz65ToItp = ({ x: x3, y: y4, z: z2, alpha }) => {
-  const absX = toAbs(x3);
-  const absY = toAbs(y4);
-  const absZ = toAbs(z2);
-  const l4 = transferPqEncode(
-    0.3592832590121217 * absX + 0.6976051147779502 * absY - 0.0358915932320289 * absZ
-  );
-  const m4 = transferPqEncode(
-    -0.1920808463704995 * absX + 1.1004767970374323 * absY + 0.0753748658519118 * absZ
-  );
-  const s9 = transferPqEncode(
-    0.0070797844607477 * absX + 0.0748396662186366 * absY + 0.8433265453898765 * absZ
-  );
-  const i10 = 0.5 * l4 + 0.5 * m4;
-  const t8 = 1.61376953125 * l4 - 3.323486328125 * m4 + 1.709716796875 * s9;
-  const p7 = 4.378173828125 * l4 - 4.24560546875 * m4 - 0.132568359375 * s9;
-  const res = { mode: "itp", i: i10, t: t8, p: p7 };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var toAbs, convertXyz65ToItp, convertXyz65ToItp_default;
+var init_convertXyz65ToItp = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/itp/convertXyz65ToItp.js"() {
+    init_constants7();
+    init_transfer();
+    toAbs = (c9 = 0) => Math.max(c9 * YW, 0);
+    convertXyz65ToItp = ({ x: x3, y: y4, z: z2, alpha }) => {
+      const absX = toAbs(x3);
+      const absY = toAbs(y4);
+      const absZ = toAbs(z2);
+      const l4 = transferPqEncode(
+        0.3592832590121217 * absX + 0.6976051147779502 * absY - 0.0358915932320289 * absZ
+      );
+      const m4 = transferPqEncode(
+        -0.1920808463704995 * absX + 1.1004767970374323 * absY + 0.0753748658519118 * absZ
+      );
+      const s9 = transferPqEncode(
+        0.0070797844607477 * absX + 0.0748396662186366 * absY + 0.8433265453898765 * absZ
+      );
+      const i10 = 0.5 * l4 + 0.5 * m4;
+      const t8 = 1.61376953125 * l4 - 3.323486328125 * m4 + 1.709716796875 * s9;
+      const p7 = 4.378173828125 * l4 - 4.24560546875 * m4 - 0.132568359375 * s9;
+      const res = { mode: "itp", i: i10, t: t8, p: p7 };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertXyz65ToItp_default = convertXyz65ToItp;
   }
-  return res;
-};
-var convertXyz65ToItp_default = convertXyz65ToItp;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/itp/definition.js
-var definition10 = {
-  mode: "itp",
-  channels: ["i", "t", "p", "alpha"],
-  parse: ["--ictcp"],
-  serialize: "--ictcp",
-  toMode: {
-    xyz65: convertItpToXyz65_default,
-    rgb: (color) => convertXyz65ToRgb_default(convertItpToXyz65_default(color))
-  },
-  fromMode: {
-    xyz65: convertXyz65ToItp_default,
-    rgb: (color) => convertXyz65ToItp_default(convertRgbToXyz65_default(color))
-  },
-  ranges: {
-    i: [0, 0.581],
-    t: [-0.369, 0.272],
-    p: [-0.164, 0.331]
-  },
-  interpolate: {
-    i: interpolatorLinear,
-    t: interpolatorLinear,
-    p: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+var definition10, definition_default10;
+var init_definition10 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/itp/definition.js"() {
+    init_linear();
+    init_alpha();
+    init_convertItpToXyz65();
+    init_convertXyz65ToItp();
+    init_convertRgbToXyz65();
+    init_convertXyz65ToRgb();
+    definition10 = {
+      mode: "itp",
+      channels: ["i", "t", "p", "alpha"],
+      parse: ["--ictcp"],
+      serialize: "--ictcp",
+      toMode: {
+        xyz65: convertItpToXyz65_default,
+        rgb: (color) => convertXyz65ToRgb_default(convertItpToXyz65_default(color))
+      },
+      fromMode: {
+        xyz65: convertXyz65ToItp_default,
+        rgb: (color) => convertXyz65ToItp_default(convertRgbToXyz65_default(color))
+      },
+      ranges: {
+        i: [0, 0.581],
+        t: [-0.369, 0.272],
+        p: [-0.164, 0.331]
+      },
+      interpolate: {
+        i: interpolatorLinear,
+        t: interpolatorLinear,
+        p: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      }
+    };
+    definition_default10 = definition10;
   }
-};
-var definition_default10 = definition10;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jab/convertXyz65ToJab.js
-var p5 = 134.03437499999998;
-var d0 = 16295499532821565e-27;
-var jabPqEncode = (v4) => {
-  if (v4 < 0) return 0;
-  let vn3 = Math.pow(v4 / 1e4, M1);
-  return Math.pow((C1 + C2 * vn3) / (1 + C3 * vn3), p5);
-};
-var abs = (v4 = 0) => Math.max(v4 * 203, 0);
-var convertXyz65ToJab = ({ x: x3, y: y4, z: z2, alpha }) => {
-  x3 = abs(x3);
-  y4 = abs(y4);
-  z2 = abs(z2);
-  let xp = 1.15 * x3 - 0.15 * z2;
-  let yp = 0.66 * y4 + 0.34 * x3;
-  let l4 = jabPqEncode(0.41478972 * xp + 0.579999 * yp + 0.014648 * z2);
-  let m4 = jabPqEncode(-0.20151 * xp + 1.120649 * yp + 0.0531008 * z2);
-  let s9 = jabPqEncode(-0.0166008 * xp + 0.2648 * yp + 0.6684799 * z2);
-  let i10 = (l4 + m4) / 2;
-  let res = {
-    mode: "jab",
-    j: 0.44 * i10 / (1 - 0.56 * i10) - d0,
-    a: 3.524 * l4 - 4.066708 * m4 + 0.542708 * s9,
-    b: 0.199076 * l4 + 1.096799 * m4 - 1.295875 * s9
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var p5, d0, jabPqEncode, abs, convertXyz65ToJab, convertXyz65ToJab_default;
+var init_convertXyz65ToJab = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jab/convertXyz65ToJab.js"() {
+    init_transfer();
+    p5 = 134.03437499999998;
+    d0 = 16295499532821565e-27;
+    jabPqEncode = (v4) => {
+      if (v4 < 0) return 0;
+      let vn3 = Math.pow(v4 / 1e4, M1);
+      return Math.pow((C1 + C2 * vn3) / (1 + C3 * vn3), p5);
+    };
+    abs = (v4 = 0) => Math.max(v4 * 203, 0);
+    convertXyz65ToJab = ({ x: x3, y: y4, z: z2, alpha }) => {
+      x3 = abs(x3);
+      y4 = abs(y4);
+      z2 = abs(z2);
+      let xp = 1.15 * x3 - 0.15 * z2;
+      let yp = 0.66 * y4 + 0.34 * x3;
+      let l4 = jabPqEncode(0.41478972 * xp + 0.579999 * yp + 0.014648 * z2);
+      let m4 = jabPqEncode(-0.20151 * xp + 1.120649 * yp + 0.0531008 * z2);
+      let s9 = jabPqEncode(-0.0166008 * xp + 0.2648 * yp + 0.6684799 * z2);
+      let i10 = (l4 + m4) / 2;
+      let res = {
+        mode: "jab",
+        j: 0.44 * i10 / (1 - 0.56 * i10) - d0,
+        a: 3.524 * l4 - 4.066708 * m4 + 0.542708 * s9,
+        b: 0.199076 * l4 + 1.096799 * m4 - 1.295875 * s9
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertXyz65ToJab_default = convertXyz65ToJab;
   }
-  return res;
-};
-var convertXyz65ToJab_default = convertXyz65ToJab;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jab/convertJabToXyz65.js
-var p6 = 134.03437499999998;
-var d02 = 16295499532821565e-27;
-var jabPqDecode = (v4) => {
-  if (v4 < 0) return 0;
-  let vp = Math.pow(v4, 1 / p6);
-  return 1e4 * Math.pow((C1 - vp) / (C3 * vp - C2), 1 / M1);
-};
-var rel = (v4) => v4 / 203;
-var convertJabToXyz65 = ({ j: j3, a: a4, b: b4, alpha }) => {
-  if (j3 === void 0) j3 = 0;
-  if (a4 === void 0) a4 = 0;
-  if (b4 === void 0) b4 = 0;
-  let i10 = (j3 + d02) / (0.44 + 0.56 * (j3 + d02));
-  let l4 = jabPqDecode(i10 + 0.13860504 * a4 + 0.058047316 * b4);
-  let m4 = jabPqDecode(i10 - 0.13860504 * a4 - 0.058047316 * b4);
-  let s9 = jabPqDecode(i10 - 0.096019242 * a4 - 0.8118919 * b4);
-  let res = {
-    mode: "xyz65",
-    x: rel(
-      1.661373024652174 * l4 - 0.914523081304348 * m4 + 0.23136208173913045 * s9
-    ),
-    y: rel(
-      -0.3250758611844533 * l4 + 1.571847026732543 * m4 - 0.21825383453227928 * s9
-    ),
-    z: rel(-0.090982811 * l4 - 0.31272829 * m4 + 1.5227666 * s9)
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var p6, d02, jabPqDecode, rel, convertJabToXyz65, convertJabToXyz65_default;
+var init_convertJabToXyz65 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jab/convertJabToXyz65.js"() {
+    init_transfer();
+    p6 = 134.03437499999998;
+    d02 = 16295499532821565e-27;
+    jabPqDecode = (v4) => {
+      if (v4 < 0) return 0;
+      let vp = Math.pow(v4, 1 / p6);
+      return 1e4 * Math.pow((C1 - vp) / (C3 * vp - C2), 1 / M1);
+    };
+    rel = (v4) => v4 / 203;
+    convertJabToXyz65 = ({ j: j3, a: a4, b: b4, alpha }) => {
+      if (j3 === void 0) j3 = 0;
+      if (a4 === void 0) a4 = 0;
+      if (b4 === void 0) b4 = 0;
+      let i10 = (j3 + d02) / (0.44 + 0.56 * (j3 + d02));
+      let l4 = jabPqDecode(i10 + 0.13860504 * a4 + 0.058047316 * b4);
+      let m4 = jabPqDecode(i10 - 0.13860504 * a4 - 0.058047316 * b4);
+      let s9 = jabPqDecode(i10 - 0.096019242 * a4 - 0.8118919 * b4);
+      let res = {
+        mode: "xyz65",
+        x: rel(
+          1.661373024652174 * l4 - 0.914523081304348 * m4 + 0.23136208173913045 * s9
+        ),
+        y: rel(
+          -0.3250758611844533 * l4 + 1.571847026732543 * m4 - 0.21825383453227928 * s9
+        ),
+        z: rel(-0.090982811 * l4 - 0.31272829 * m4 + 1.5227666 * s9)
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertJabToXyz65_default = convertJabToXyz65;
   }
-  return res;
-};
-var convertJabToXyz65_default = convertJabToXyz65;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jab/convertRgbToJab.js
-var convertRgbToJab = (rgb3) => {
-  let res = convertXyz65ToJab_default(convertRgbToXyz65_default(rgb3));
-  if (rgb3.r === rgb3.b && rgb3.b === rgb3.g) {
-    res.a = res.b = 0;
+var convertRgbToJab, convertRgbToJab_default;
+var init_convertRgbToJab = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jab/convertRgbToJab.js"() {
+    init_convertXyz65ToJab();
+    init_convertRgbToXyz65();
+    convertRgbToJab = (rgb3) => {
+      let res = convertXyz65ToJab_default(convertRgbToXyz65_default(rgb3));
+      if (rgb3.r === rgb3.b && rgb3.b === rgb3.g) {
+        res.a = res.b = 0;
+      }
+      return res;
+    };
+    convertRgbToJab_default = convertRgbToJab;
   }
-  return res;
-};
-var convertRgbToJab_default = convertRgbToJab;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jab/convertJabToRgb.js
-var convertJabToRgb = (color) => convertXyz65ToRgb_default(convertJabToXyz65_default(color));
-var convertJabToRgb_default = convertJabToRgb;
+var convertJabToRgb, convertJabToRgb_default;
+var init_convertJabToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jab/convertJabToRgb.js"() {
+    init_convertXyz65ToRgb();
+    init_convertJabToXyz65();
+    convertJabToRgb = (color) => convertXyz65ToRgb_default(convertJabToXyz65_default(color));
+    convertJabToRgb_default = convertJabToRgb;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jab/definition.js
-var definition11 = {
-  mode: "jab",
-  channels: ["j", "a", "b", "alpha"],
-  parse: ["--jzazbz"],
-  serialize: "--jzazbz",
-  fromMode: {
-    rgb: convertRgbToJab_default,
-    xyz65: convertXyz65ToJab_default
-  },
-  toMode: {
-    rgb: convertJabToRgb_default,
-    xyz65: convertJabToXyz65_default
-  },
-  ranges: {
-    j: [0, 0.222],
-    a: [-0.109, 0.129],
-    b: [-0.185, 0.134]
-  },
-  interpolate: {
-    j: interpolatorLinear,
-    a: interpolatorLinear,
-    b: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+var definition11, definition_default11;
+var init_definition11 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jab/definition.js"() {
+    init_convertXyz65ToJab();
+    init_convertJabToXyz65();
+    init_convertRgbToJab();
+    init_convertJabToRgb();
+    init_linear();
+    init_alpha();
+    definition11 = {
+      mode: "jab",
+      channels: ["j", "a", "b", "alpha"],
+      parse: ["--jzazbz"],
+      serialize: "--jzazbz",
+      fromMode: {
+        rgb: convertRgbToJab_default,
+        xyz65: convertXyz65ToJab_default
+      },
+      toMode: {
+        rgb: convertJabToRgb_default,
+        xyz65: convertJabToXyz65_default
+      },
+      ranges: {
+        j: [0, 0.222],
+        a: [-0.109, 0.129],
+        b: [-0.185, 0.134]
+      },
+      interpolate: {
+        j: interpolatorLinear,
+        a: interpolatorLinear,
+        b: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      }
+    };
+    definition_default11 = definition11;
   }
-};
-var definition_default11 = definition11;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jch/convertJabToJch.js
-var convertJabToJch = ({ j: j3, a: a4, b: b4, alpha }) => {
-  if (a4 === void 0) a4 = 0;
-  if (b4 === void 0) b4 = 0;
-  let c9 = Math.sqrt(a4 * a4 + b4 * b4);
-  let res = {
-    mode: "jch",
-    j: j3,
-    c: c9
-  };
-  if (c9) {
-    res.h = normalizeHue_default(Math.atan2(b4, a4) * 180 / Math.PI);
+var convertJabToJch, convertJabToJch_default;
+var init_convertJabToJch = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jch/convertJabToJch.js"() {
+    init_normalizeHue();
+    convertJabToJch = ({ j: j3, a: a4, b: b4, alpha }) => {
+      if (a4 === void 0) a4 = 0;
+      if (b4 === void 0) b4 = 0;
+      let c9 = Math.sqrt(a4 * a4 + b4 * b4);
+      let res = {
+        mode: "jch",
+        j: j3,
+        c: c9
+      };
+      if (c9) {
+        res.h = normalizeHue_default(Math.atan2(b4, a4) * 180 / Math.PI);
+      }
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertJabToJch_default = convertJabToJch;
   }
-  if (alpha !== void 0) {
-    res.alpha = alpha;
-  }
-  return res;
-};
-var convertJabToJch_default = convertJabToJch;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jch/convertJchToJab.js
-var convertJchToJab = ({ j: j3, c: c9, h: h7, alpha }) => {
-  if (h7 === void 0) h7 = 0;
-  let res = {
-    mode: "jab",
-    j: j3,
-    a: c9 ? c9 * Math.cos(h7 / 180 * Math.PI) : 0,
-    b: c9 ? c9 * Math.sin(h7 / 180 * Math.PI) : 0
-  };
-  if (alpha !== void 0) res.alpha = alpha;
-  return res;
-};
-var convertJchToJab_default = convertJchToJab;
+var convertJchToJab, convertJchToJab_default;
+var init_convertJchToJab = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jch/convertJchToJab.js"() {
+    convertJchToJab = ({ j: j3, c: c9, h: h7, alpha }) => {
+      if (h7 === void 0) h7 = 0;
+      let res = {
+        mode: "jab",
+        j: j3,
+        a: c9 ? c9 * Math.cos(h7 / 180 * Math.PI) : 0,
+        b: c9 ? c9 * Math.sin(h7 / 180 * Math.PI) : 0
+      };
+      if (alpha !== void 0) res.alpha = alpha;
+      return res;
+    };
+    convertJchToJab_default = convertJchToJab;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jch/definition.js
-var definition12 = {
-  mode: "jch",
-  parse: ["--jzczhz"],
-  serialize: "--jzczhz",
-  toMode: {
-    jab: convertJchToJab_default,
-    rgb: (c9) => convertJabToRgb_default(convertJchToJab_default(c9))
-  },
-  fromMode: {
-    rgb: (c9) => convertJabToJch_default(convertRgbToJab_default(c9)),
-    jab: convertJabToJch_default
-  },
-  channels: ["j", "c", "h", "alpha"],
-  ranges: {
-    j: [0, 0.221],
-    c: [0, 0.19],
-    h: [0, 360]
-  },
-  interpolate: {
-    h: { use: interpolatorLinear, fixup: fixupHueShorter },
-    c: interpolatorLinear,
-    j: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
-  },
-  difference: {
-    h: differenceHueChroma
-  },
-  average: {
-    h: averageAngle
+var definition12, definition_default12;
+var init_definition12 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/jch/definition.js"() {
+    init_convertJabToJch();
+    init_convertJchToJab();
+    init_convertJabToRgb();
+    init_convertRgbToJab();
+    init_hue();
+    init_alpha();
+    init_linear();
+    init_difference();
+    init_average();
+    definition12 = {
+      mode: "jch",
+      parse: ["--jzczhz"],
+      serialize: "--jzczhz",
+      toMode: {
+        jab: convertJchToJab_default,
+        rgb: (c9) => convertJabToRgb_default(convertJchToJab_default(c9))
+      },
+      fromMode: {
+        rgb: (c9) => convertJabToJch_default(convertRgbToJab_default(c9)),
+        jab: convertJabToJch_default
+      },
+      channels: ["j", "c", "h", "alpha"],
+      ranges: {
+        j: [0, 0.221],
+        c: [0, 0.19],
+        h: [0, 360]
+      },
+      interpolate: {
+        h: { use: interpolatorLinear, fixup: fixupHueShorter },
+        c: interpolatorLinear,
+        j: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      },
+      difference: {
+        h: differenceHueChroma
+      },
+      average: {
+        h: averageAngle
+      }
+    };
+    definition_default12 = definition12;
   }
-};
-var definition_default12 = definition12;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz50/constants.js
-var k4 = Math.pow(29, 3) / Math.pow(3, 3);
-var e12 = Math.pow(6, 3) / Math.pow(29, 3);
+var k4, e12;
+var init_constants8 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz50/constants.js"() {
+    k4 = Math.pow(29, 3) / Math.pow(3, 3);
+    e12 = Math.pow(6, 3) / Math.pow(29, 3);
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab/convertLabToXyz50.js
-var fn4 = (v4) => Math.pow(v4, 3) > e12 ? Math.pow(v4, 3) : (116 * v4 - 16) / k4;
-var convertLabToXyz50 = ({ l: l4, a: a4, b: b4, alpha }) => {
-  if (l4 === void 0) l4 = 0;
-  if (a4 === void 0) a4 = 0;
-  if (b4 === void 0) b4 = 0;
-  let fy = (l4 + 16) / 116;
-  let fx = a4 / 500 + fy;
-  let fz = fy - b4 / 200;
-  let res = {
-    mode: "xyz50",
-    x: fn4(fx) * D50.X,
-    y: fn4(fy) * D50.Y,
-    z: fn4(fz) * D50.Z
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var fn4, convertLabToXyz50, convertLabToXyz50_default;
+var init_convertLabToXyz50 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab/convertLabToXyz50.js"() {
+    init_constants8();
+    init_constants5();
+    fn4 = (v4) => Math.pow(v4, 3) > e12 ? Math.pow(v4, 3) : (116 * v4 - 16) / k4;
+    convertLabToXyz50 = ({ l: l4, a: a4, b: b4, alpha }) => {
+      if (l4 === void 0) l4 = 0;
+      if (a4 === void 0) a4 = 0;
+      if (b4 === void 0) b4 = 0;
+      let fy = (l4 + 16) / 116;
+      let fx = a4 / 500 + fy;
+      let fz = fy - b4 / 200;
+      let res = {
+        mode: "xyz50",
+        x: fn4(fx) * D50.X,
+        y: fn4(fy) * D50.Y,
+        z: fn4(fz) * D50.Z
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertLabToXyz50_default = convertLabToXyz50;
   }
-  return res;
-};
-var convertLabToXyz50_default = convertLabToXyz50;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz50/convertXyz50ToRgb.js
-var convertXyz50ToRgb = ({ x: x3, y: y4, z: z2, alpha }) => {
-  if (x3 === void 0) x3 = 0;
-  if (y4 === void 0) y4 = 0;
-  if (z2 === void 0) z2 = 0;
-  let res = convertLrgbToRgb_default({
-    r: x3 * 3.1341359569958707 - y4 * 1.6173863321612538 - 0.4906619460083532 * z2,
-    g: x3 * -0.978795502912089 + y4 * 1.916254567259524 + 0.03344273116131949 * z2,
-    b: x3 * 0.07195537988411677 - y4 * 0.2289768264158322 + 1.405386058324125 * z2
-  });
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var convertXyz50ToRgb, convertXyz50ToRgb_default;
+var init_convertXyz50ToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz50/convertXyz50ToRgb.js"() {
+    init_convertLrgbToRgb();
+    convertXyz50ToRgb = ({ x: x3, y: y4, z: z2, alpha }) => {
+      if (x3 === void 0) x3 = 0;
+      if (y4 === void 0) y4 = 0;
+      if (z2 === void 0) z2 = 0;
+      let res = convertLrgbToRgb_default({
+        r: x3 * 3.1341359569958707 - y4 * 1.6173863321612538 - 0.4906619460083532 * z2,
+        g: x3 * -0.978795502912089 + y4 * 1.916254567259524 + 0.03344273116131949 * z2,
+        b: x3 * 0.07195537988411677 - y4 * 0.2289768264158322 + 1.405386058324125 * z2
+      });
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertXyz50ToRgb_default = convertXyz50ToRgb;
   }
-  return res;
-};
-var convertXyz50ToRgb_default = convertXyz50ToRgb;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab/convertLabToRgb.js
-var convertLabToRgb = (lab2) => convertXyz50ToRgb_default(convertLabToXyz50_default(lab2));
-var convertLabToRgb_default = convertLabToRgb;
+var convertLabToRgb, convertLabToRgb_default;
+var init_convertLabToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab/convertLabToRgb.js"() {
+    init_convertLabToXyz50();
+    init_convertXyz50ToRgb();
+    convertLabToRgb = (lab2) => convertXyz50ToRgb_default(convertLabToXyz50_default(lab2));
+    convertLabToRgb_default = convertLabToRgb;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz50/convertRgbToXyz50.js
-var convertRgbToXyz50 = (rgb3) => {
-  let { r: r11, g: g3, b: b4, alpha } = convertRgbToLrgb_default(rgb3);
-  let res = {
-    mode: "xyz50",
-    x: 0.436065742824811 * r11 + 0.3851514688337912 * g3 + 0.14307845442264197 * b4,
-    y: 0.22249319175623702 * r11 + 0.7168870538238823 * g3 + 0.06061979053616537 * b4,
-    z: 0.013923904500943465 * r11 + 0.09708128566574634 * g3 + 0.7140993584005155 * b4
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var convertRgbToXyz50, convertRgbToXyz50_default;
+var init_convertRgbToXyz50 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz50/convertRgbToXyz50.js"() {
+    init_convertRgbToLrgb();
+    convertRgbToXyz50 = (rgb3) => {
+      let { r: r11, g: g3, b: b4, alpha } = convertRgbToLrgb_default(rgb3);
+      let res = {
+        mode: "xyz50",
+        x: 0.436065742824811 * r11 + 0.3851514688337912 * g3 + 0.14307845442264197 * b4,
+        y: 0.22249319175623702 * r11 + 0.7168870538238823 * g3 + 0.06061979053616537 * b4,
+        z: 0.013923904500943465 * r11 + 0.09708128566574634 * g3 + 0.7140993584005155 * b4
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertRgbToXyz50_default = convertRgbToXyz50;
   }
-  return res;
-};
-var convertRgbToXyz50_default = convertRgbToXyz50;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab/convertXyz50ToLab.js
-var f6 = (value) => value > e12 ? Math.cbrt(value) : (k4 * value + 16) / 116;
-var convertXyz50ToLab = ({ x: x3, y: y4, z: z2, alpha }) => {
-  if (x3 === void 0) x3 = 0;
-  if (y4 === void 0) y4 = 0;
-  if (z2 === void 0) z2 = 0;
-  let f0 = f6(x3 / D50.X);
-  let f1 = f6(y4 / D50.Y);
-  let f22 = f6(z2 / D50.Z);
-  let res = {
-    mode: "lab",
-    l: 116 * f1 - 16,
-    a: 500 * (f0 - f1),
-    b: 200 * (f1 - f22)
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var f6, convertXyz50ToLab, convertXyz50ToLab_default;
+var init_convertXyz50ToLab = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab/convertXyz50ToLab.js"() {
+    init_constants8();
+    init_constants5();
+    f6 = (value) => value > e12 ? Math.cbrt(value) : (k4 * value + 16) / 116;
+    convertXyz50ToLab = ({ x: x3, y: y4, z: z2, alpha }) => {
+      if (x3 === void 0) x3 = 0;
+      if (y4 === void 0) y4 = 0;
+      if (z2 === void 0) z2 = 0;
+      let f0 = f6(x3 / D50.X);
+      let f1 = f6(y4 / D50.Y);
+      let f22 = f6(z2 / D50.Z);
+      let res = {
+        mode: "lab",
+        l: 116 * f1 - 16,
+        a: 500 * (f0 - f1),
+        b: 200 * (f1 - f22)
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertXyz50ToLab_default = convertXyz50ToLab;
   }
-  return res;
-};
-var convertXyz50ToLab_default = convertXyz50ToLab;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab/convertRgbToLab.js
-var convertRgbToLab = (rgb3) => {
-  let res = convertXyz50ToLab_default(convertRgbToXyz50_default(rgb3));
-  if (rgb3.r === rgb3.b && rgb3.b === rgb3.g) {
-    res.a = res.b = 0;
+var convertRgbToLab, convertRgbToLab_default;
+var init_convertRgbToLab = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab/convertRgbToLab.js"() {
+    init_convertRgbToXyz50();
+    init_convertXyz50ToLab();
+    convertRgbToLab = (rgb3) => {
+      let res = convertXyz50ToLab_default(convertRgbToXyz50_default(rgb3));
+      if (rgb3.r === rgb3.b && rgb3.b === rgb3.g) {
+        res.a = res.b = 0;
+      }
+      return res;
+    };
+    convertRgbToLab_default = convertRgbToLab;
   }
-  return res;
-};
-var convertRgbToLab_default = convertRgbToLab;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab/parseLab.js
 function parseLab(color, parsed) {
@@ -6391,57 +9325,85 @@ function parseLab(color, parsed) {
   }
   return res;
 }
-var parseLab_default = parseLab;
+var parseLab_default;
+var init_parseLab = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab/parseLab.js"() {
+    init_parse2();
+    parseLab_default = parseLab;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab/definition.js
-var definition13 = {
-  mode: "lab",
-  toMode: {
-    xyz50: convertLabToXyz50_default,
-    rgb: convertLabToRgb_default
-  },
-  fromMode: {
-    xyz50: convertXyz50ToLab_default,
-    rgb: convertRgbToLab_default
-  },
-  channels: ["l", "a", "b", "alpha"],
-  ranges: {
-    l: [0, 100],
-    a: [-125, 125],
-    b: [-125, 125]
-  },
-  parse: [parseLab_default],
-  serialize: (c9) => `lab(${c9.l !== void 0 ? c9.l : "none"} ${c9.a !== void 0 ? c9.a : "none"} ${c9.b !== void 0 ? c9.b : "none"}${c9.alpha < 1 ? ` / ${c9.alpha}` : ""})`,
-  interpolate: {
-    l: interpolatorLinear,
-    a: interpolatorLinear,
-    b: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+var definition13, definition_default13;
+var init_definition13 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab/definition.js"() {
+    init_convertLabToRgb();
+    init_convertLabToXyz50();
+    init_convertRgbToLab();
+    init_convertXyz50ToLab();
+    init_parseLab();
+    init_linear();
+    init_alpha();
+    definition13 = {
+      mode: "lab",
+      toMode: {
+        xyz50: convertLabToXyz50_default,
+        rgb: convertLabToRgb_default
+      },
+      fromMode: {
+        xyz50: convertXyz50ToLab_default,
+        rgb: convertRgbToLab_default
+      },
+      channels: ["l", "a", "b", "alpha"],
+      ranges: {
+        l: [0, 100],
+        a: [-125, 125],
+        b: [-125, 125]
+      },
+      parse: [parseLab_default],
+      serialize: (c9) => `lab(${c9.l !== void 0 ? c9.l : "none"} ${c9.a !== void 0 ? c9.a : "none"} ${c9.b !== void 0 ? c9.b : "none"}${c9.alpha < 1 ? ` / ${c9.alpha}` : ""})`,
+      interpolate: {
+        l: interpolatorLinear,
+        a: interpolatorLinear,
+        b: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      }
+    };
+    definition_default13 = definition13;
   }
-};
-var definition_default13 = definition13;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab65/definition.js
-var definition14 = {
-  ...definition_default13,
-  mode: "lab65",
-  parse: ["--lab-d65"],
-  serialize: "--lab-d65",
-  toMode: {
-    xyz65: convertLab65ToXyz65_default,
-    rgb: convertLab65ToRgb_default
-  },
-  fromMode: {
-    xyz65: convertXyz65ToLab65_default,
-    rgb: convertRgbToLab65_default
-  },
-  ranges: {
-    l: [0, 100],
-    a: [-125, 125],
-    b: [-125, 125]
+var definition14, definition_default14;
+var init_definition14 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lab65/definition.js"() {
+    init_convertLab65ToRgb();
+    init_convertLab65ToXyz65();
+    init_convertRgbToLab65();
+    init_convertXyz65ToLab65();
+    init_definition13();
+    definition14 = {
+      ...definition_default13,
+      mode: "lab65",
+      parse: ["--lab-d65"],
+      serialize: "--lab-d65",
+      toMode: {
+        xyz65: convertLab65ToXyz65_default,
+        rgb: convertLab65ToRgb_default
+      },
+      fromMode: {
+        xyz65: convertXyz65ToLab65_default,
+        rgb: convertRgbToLab65_default
+      },
+      ranges: {
+        l: [0, 100],
+        a: [-125, 125],
+        b: [-125, 125]
+      }
+    };
+    definition_default14 = definition14;
   }
-};
-var definition_default14 = definition14;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lch/parseLch.js
 function parseLch(color, parsed) {
@@ -6479,297 +9441,412 @@ function parseLch(color, parsed) {
   }
   return res;
 }
-var parseLch_default = parseLch;
+var parseLch_default;
+var init_parseLch = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lch/parseLch.js"() {
+    init_parse2();
+    parseLch_default = parseLch;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lch/definition.js
-var definition15 = {
-  mode: "lch",
-  toMode: {
-    lab: convertLchToLab_default,
-    rgb: (c9) => convertLabToRgb_default(convertLchToLab_default(c9))
-  },
-  fromMode: {
-    rgb: (c9) => convertLabToLch_default(convertRgbToLab_default(c9)),
-    lab: convertLabToLch_default
-  },
-  channels: ["l", "c", "h", "alpha"],
-  ranges: {
-    l: [0, 100],
-    c: [0, 150],
-    h: [0, 360]
-  },
-  parse: [parseLch_default],
-  serialize: (c9) => `lch(${c9.l !== void 0 ? c9.l : "none"} ${c9.c !== void 0 ? c9.c : "none"} ${c9.h !== void 0 ? c9.h : "none"}${c9.alpha < 1 ? ` / ${c9.alpha}` : ""})`,
-  interpolate: {
-    h: { use: interpolatorLinear, fixup: fixupHueShorter },
-    c: interpolatorLinear,
-    l: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
-  },
-  difference: {
-    h: differenceHueChroma
-  },
-  average: {
-    h: averageAngle
+var definition15, definition_default15;
+var init_definition15 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lch/definition.js"() {
+    init_convertLabToLch();
+    init_convertLchToLab();
+    init_convertLabToRgb();
+    init_convertRgbToLab();
+    init_parseLch();
+    init_hue();
+    init_alpha();
+    init_linear();
+    init_difference();
+    init_average();
+    definition15 = {
+      mode: "lch",
+      toMode: {
+        lab: convertLchToLab_default,
+        rgb: (c9) => convertLabToRgb_default(convertLchToLab_default(c9))
+      },
+      fromMode: {
+        rgb: (c9) => convertLabToLch_default(convertRgbToLab_default(c9)),
+        lab: convertLabToLch_default
+      },
+      channels: ["l", "c", "h", "alpha"],
+      ranges: {
+        l: [0, 100],
+        c: [0, 150],
+        h: [0, 360]
+      },
+      parse: [parseLch_default],
+      serialize: (c9) => `lch(${c9.l !== void 0 ? c9.l : "none"} ${c9.c !== void 0 ? c9.c : "none"} ${c9.h !== void 0 ? c9.h : "none"}${c9.alpha < 1 ? ` / ${c9.alpha}` : ""})`,
+      interpolate: {
+        h: { use: interpolatorLinear, fixup: fixupHueShorter },
+        c: interpolatorLinear,
+        l: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      },
+      difference: {
+        h: differenceHueChroma
+      },
+      average: {
+        h: averageAngle
+      }
+    };
+    definition_default15 = definition15;
   }
-};
-var definition_default15 = definition15;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lch65/definition.js
-var definition16 = {
-  ...definition_default15,
-  mode: "lch65",
-  parse: ["--lch-d65"],
-  serialize: "--lch-d65",
-  toMode: {
-    lab65: (c9) => convertLchToLab_default(c9, "lab65"),
-    rgb: (c9) => convertLab65ToRgb_default(convertLchToLab_default(c9, "lab65"))
-  },
-  fromMode: {
-    rgb: (c9) => convertLabToLch_default(convertRgbToLab65_default(c9), "lch65"),
-    lab65: (c9) => convertLabToLch_default(c9, "lch65")
-  },
-  ranges: {
-    l: [0, 100],
-    c: [0, 150],
-    h: [0, 360]
+var definition16, definition_default16;
+var init_definition16 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lch65/definition.js"() {
+    init_convertLabToLch();
+    init_convertLchToLab();
+    init_convertLab65ToRgb();
+    init_convertRgbToLab65();
+    init_definition15();
+    definition16 = {
+      ...definition_default15,
+      mode: "lch65",
+      parse: ["--lch-d65"],
+      serialize: "--lch-d65",
+      toMode: {
+        lab65: (c9) => convertLchToLab_default(c9, "lab65"),
+        rgb: (c9) => convertLab65ToRgb_default(convertLchToLab_default(c9, "lab65"))
+      },
+      fromMode: {
+        rgb: (c9) => convertLabToLch_default(convertRgbToLab65_default(c9), "lch65"),
+        lab65: (c9) => convertLabToLch_default(c9, "lch65")
+      },
+      ranges: {
+        l: [0, 100],
+        c: [0, 150],
+        h: [0, 360]
+      }
+    };
+    definition_default16 = definition16;
   }
-};
-var definition_default16 = definition16;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lchuv/convertLuvToLchuv.js
-var convertLuvToLchuv = ({ l: l4, u: u6, v: v4, alpha }) => {
-  if (u6 === void 0) u6 = 0;
-  if (v4 === void 0) v4 = 0;
-  let c9 = Math.sqrt(u6 * u6 + v4 * v4);
-  let res = {
-    mode: "lchuv",
-    l: l4,
-    c: c9
-  };
-  if (c9) {
-    res.h = normalizeHue_default(Math.atan2(v4, u6) * 180 / Math.PI);
+var convertLuvToLchuv, convertLuvToLchuv_default;
+var init_convertLuvToLchuv = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lchuv/convertLuvToLchuv.js"() {
+    init_normalizeHue();
+    convertLuvToLchuv = ({ l: l4, u: u6, v: v4, alpha }) => {
+      if (u6 === void 0) u6 = 0;
+      if (v4 === void 0) v4 = 0;
+      let c9 = Math.sqrt(u6 * u6 + v4 * v4);
+      let res = {
+        mode: "lchuv",
+        l: l4,
+        c: c9
+      };
+      if (c9) {
+        res.h = normalizeHue_default(Math.atan2(v4, u6) * 180 / Math.PI);
+      }
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertLuvToLchuv_default = convertLuvToLchuv;
   }
-  if (alpha !== void 0) {
-    res.alpha = alpha;
-  }
-  return res;
-};
-var convertLuvToLchuv_default = convertLuvToLchuv;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lchuv/convertLchuvToLuv.js
-var convertLchuvToLuv = ({ l: l4, c: c9, h: h7, alpha }) => {
-  if (h7 === void 0) h7 = 0;
-  let res = {
-    mode: "luv",
-    l: l4,
-    u: c9 ? c9 * Math.cos(h7 / 180 * Math.PI) : 0,
-    v: c9 ? c9 * Math.sin(h7 / 180 * Math.PI) : 0
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var convertLchuvToLuv, convertLchuvToLuv_default;
+var init_convertLchuvToLuv = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lchuv/convertLchuvToLuv.js"() {
+    convertLchuvToLuv = ({ l: l4, c: c9, h: h7, alpha }) => {
+      if (h7 === void 0) h7 = 0;
+      let res = {
+        mode: "luv",
+        l: l4,
+        u: c9 ? c9 * Math.cos(h7 / 180 * Math.PI) : 0,
+        v: c9 ? c9 * Math.sin(h7 / 180 * Math.PI) : 0
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertLchuvToLuv_default = convertLchuvToLuv;
   }
-  return res;
-};
-var convertLchuvToLuv_default = convertLchuvToLuv;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/luv/convertXyz50ToLuv.js
-var u_fn = (x3, y4, z2) => 4 * x3 / (x3 + 15 * y4 + 3 * z2);
-var v_fn = (x3, y4, z2) => 9 * y4 / (x3 + 15 * y4 + 3 * z2);
-var un = u_fn(D50.X, D50.Y, D50.Z);
-var vn = v_fn(D50.X, D50.Y, D50.Z);
-var l_fn = (value) => value <= e12 ? k4 * value : 116 * Math.cbrt(value) - 16;
-var convertXyz50ToLuv = ({ x: x3, y: y4, z: z2, alpha }) => {
-  if (x3 === void 0) x3 = 0;
-  if (y4 === void 0) y4 = 0;
-  if (z2 === void 0) z2 = 0;
-  let l4 = l_fn(y4 / D50.Y);
-  let u6 = u_fn(x3, y4, z2);
-  let v4 = v_fn(x3, y4, z2);
-  if (!isFinite(u6) || !isFinite(v4)) {
-    l4 = u6 = v4 = 0;
-  } else {
-    u6 = 13 * l4 * (u6 - un);
-    v4 = 13 * l4 * (v4 - vn);
+var u_fn, v_fn, un, vn, l_fn, convertXyz50ToLuv, convertXyz50ToLuv_default;
+var init_convertXyz50ToLuv = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/luv/convertXyz50ToLuv.js"() {
+    init_constants8();
+    init_constants5();
+    u_fn = (x3, y4, z2) => 4 * x3 / (x3 + 15 * y4 + 3 * z2);
+    v_fn = (x3, y4, z2) => 9 * y4 / (x3 + 15 * y4 + 3 * z2);
+    un = u_fn(D50.X, D50.Y, D50.Z);
+    vn = v_fn(D50.X, D50.Y, D50.Z);
+    l_fn = (value) => value <= e12 ? k4 * value : 116 * Math.cbrt(value) - 16;
+    convertXyz50ToLuv = ({ x: x3, y: y4, z: z2, alpha }) => {
+      if (x3 === void 0) x3 = 0;
+      if (y4 === void 0) y4 = 0;
+      if (z2 === void 0) z2 = 0;
+      let l4 = l_fn(y4 / D50.Y);
+      let u6 = u_fn(x3, y4, z2);
+      let v4 = v_fn(x3, y4, z2);
+      if (!isFinite(u6) || !isFinite(v4)) {
+        l4 = u6 = v4 = 0;
+      } else {
+        u6 = 13 * l4 * (u6 - un);
+        v4 = 13 * l4 * (v4 - vn);
+      }
+      let res = {
+        mode: "luv",
+        l: l4,
+        u: u6,
+        v: v4
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertXyz50ToLuv_default = convertXyz50ToLuv;
   }
-  let res = {
-    mode: "luv",
-    l: l4,
-    u: u6,
-    v: v4
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
-  }
-  return res;
-};
-var convertXyz50ToLuv_default = convertXyz50ToLuv;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/luv/convertLuvToXyz50.js
-var u_fn2 = (x3, y4, z2) => 4 * x3 / (x3 + 15 * y4 + 3 * z2);
-var v_fn2 = (x3, y4, z2) => 9 * y4 / (x3 + 15 * y4 + 3 * z2);
-var un2 = u_fn2(D50.X, D50.Y, D50.Z);
-var vn2 = v_fn2(D50.X, D50.Y, D50.Z);
-var convertLuvToXyz50 = ({ l: l4, u: u6, v: v4, alpha }) => {
-  if (l4 === void 0) l4 = 0;
-  if (l4 === 0) {
-    return { mode: "xyz50", x: 0, y: 0, z: 0 };
+var u_fn2, v_fn2, un2, vn2, convertLuvToXyz50, convertLuvToXyz50_default;
+var init_convertLuvToXyz50 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/luv/convertLuvToXyz50.js"() {
+    init_constants8();
+    init_constants5();
+    u_fn2 = (x3, y4, z2) => 4 * x3 / (x3 + 15 * y4 + 3 * z2);
+    v_fn2 = (x3, y4, z2) => 9 * y4 / (x3 + 15 * y4 + 3 * z2);
+    un2 = u_fn2(D50.X, D50.Y, D50.Z);
+    vn2 = v_fn2(D50.X, D50.Y, D50.Z);
+    convertLuvToXyz50 = ({ l: l4, u: u6, v: v4, alpha }) => {
+      if (l4 === void 0) l4 = 0;
+      if (l4 === 0) {
+        return { mode: "xyz50", x: 0, y: 0, z: 0 };
+      }
+      if (u6 === void 0) u6 = 0;
+      if (v4 === void 0) v4 = 0;
+      let up = u6 / (13 * l4) + un2;
+      let vp = v4 / (13 * l4) + vn2;
+      let y4 = D50.Y * (l4 <= 8 ? l4 / k4 : Math.pow((l4 + 16) / 116, 3));
+      let x3 = y4 * (9 * up) / (4 * vp);
+      let z2 = y4 * (12 - 3 * up - 20 * vp) / (4 * vp);
+      let res = { mode: "xyz50", x: x3, y: y4, z: z2 };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertLuvToXyz50_default = convertLuvToXyz50;
   }
-  if (u6 === void 0) u6 = 0;
-  if (v4 === void 0) v4 = 0;
-  let up = u6 / (13 * l4) + un2;
-  let vp = v4 / (13 * l4) + vn2;
-  let y4 = D50.Y * (l4 <= 8 ? l4 / k4 : Math.pow((l4 + 16) / 116, 3));
-  let x3 = y4 * (9 * up) / (4 * vp);
-  let z2 = y4 * (12 - 3 * up - 20 * vp) / (4 * vp);
-  let res = { mode: "xyz50", x: x3, y: y4, z: z2 };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
-  }
-  return res;
-};
-var convertLuvToXyz50_default = convertLuvToXyz50;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lchuv/definition.js
-var convertRgbToLchuv = (rgb3) => convertLuvToLchuv_default(convertXyz50ToLuv_default(convertRgbToXyz50_default(rgb3)));
-var convertLchuvToRgb = (lchuv2) => convertXyz50ToRgb_default(convertLuvToXyz50_default(convertLchuvToLuv_default(lchuv2)));
-var definition17 = {
-  mode: "lchuv",
-  toMode: {
-    luv: convertLchuvToLuv_default,
-    rgb: convertLchuvToRgb
-  },
-  fromMode: {
-    rgb: convertRgbToLchuv,
-    luv: convertLuvToLchuv_default
-  },
-  channels: ["l", "c", "h", "alpha"],
-  parse: ["--lchuv"],
-  serialize: "--lchuv",
-  ranges: {
-    l: [0, 100],
-    c: [0, 176.956],
-    h: [0, 360]
-  },
-  interpolate: {
-    h: { use: interpolatorLinear, fixup: fixupHueShorter },
-    c: interpolatorLinear,
-    l: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
-  },
-  difference: {
-    h: differenceHueChroma
-  },
-  average: {
-    h: averageAngle
+var convertRgbToLchuv, convertLchuvToRgb, definition17, definition_default17;
+var init_definition17 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lchuv/definition.js"() {
+    init_convertLuvToLchuv();
+    init_convertLchuvToLuv();
+    init_convertXyz50ToLuv();
+    init_convertLuvToXyz50();
+    init_convertXyz50ToRgb();
+    init_convertRgbToXyz50();
+    init_hue();
+    init_alpha();
+    init_linear();
+    init_difference();
+    init_average();
+    convertRgbToLchuv = (rgb3) => convertLuvToLchuv_default(convertXyz50ToLuv_default(convertRgbToXyz50_default(rgb3)));
+    convertLchuvToRgb = (lchuv2) => convertXyz50ToRgb_default(convertLuvToXyz50_default(convertLchuvToLuv_default(lchuv2)));
+    definition17 = {
+      mode: "lchuv",
+      toMode: {
+        luv: convertLchuvToLuv_default,
+        rgb: convertLchuvToRgb
+      },
+      fromMode: {
+        rgb: convertRgbToLchuv,
+        luv: convertLuvToLchuv_default
+      },
+      channels: ["l", "c", "h", "alpha"],
+      parse: ["--lchuv"],
+      serialize: "--lchuv",
+      ranges: {
+        l: [0, 100],
+        c: [0, 176.956],
+        h: [0, 360]
+      },
+      interpolate: {
+        h: { use: interpolatorLinear, fixup: fixupHueShorter },
+        c: interpolatorLinear,
+        l: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      },
+      difference: {
+        h: differenceHueChroma
+      },
+      average: {
+        h: averageAngle
+      }
+    };
+    definition_default17 = definition17;
   }
-};
-var definition_default17 = definition17;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lrgb/definition.js
-var definition18 = {
-  ...definition_default,
-  mode: "lrgb",
-  toMode: {
-    rgb: convertLrgbToRgb_default
-  },
-  fromMode: {
-    rgb: convertRgbToLrgb_default
-  },
-  parse: ["srgb-linear"],
-  serialize: "srgb-linear"
-};
-var definition_default18 = definition18;
+var definition18, definition_default18;
+var init_definition18 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/lrgb/definition.js"() {
+    init_definition();
+    init_convertRgbToLrgb();
+    init_convertLrgbToRgb();
+    definition18 = {
+      ...definition_default,
+      mode: "lrgb",
+      toMode: {
+        rgb: convertLrgbToRgb_default
+      },
+      fromMode: {
+        rgb: convertRgbToLrgb_default
+      },
+      parse: ["srgb-linear"],
+      serialize: "srgb-linear"
+    };
+    definition_default18 = definition18;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/luv/definition.js
-var definition19 = {
-  mode: "luv",
-  toMode: {
-    xyz50: convertLuvToXyz50_default,
-    rgb: (luv2) => convertXyz50ToRgb_default(convertLuvToXyz50_default(luv2))
-  },
-  fromMode: {
-    xyz50: convertXyz50ToLuv_default,
-    rgb: (rgb3) => convertXyz50ToLuv_default(convertRgbToXyz50_default(rgb3))
-  },
-  channels: ["l", "u", "v", "alpha"],
-  parse: ["--luv"],
-  serialize: "--luv",
-  ranges: {
-    l: [0, 100],
-    u: [-84.936, 175.042],
-    v: [-125.882, 87.243]
-  },
-  interpolate: {
-    l: interpolatorLinear,
-    u: interpolatorLinear,
-    v: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+var definition19, definition_default19;
+var init_definition19 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/luv/definition.js"() {
+    init_convertXyz50ToLuv();
+    init_convertLuvToXyz50();
+    init_convertXyz50ToRgb();
+    init_convertRgbToXyz50();
+    init_linear();
+    init_alpha();
+    definition19 = {
+      mode: "luv",
+      toMode: {
+        xyz50: convertLuvToXyz50_default,
+        rgb: (luv2) => convertXyz50ToRgb_default(convertLuvToXyz50_default(luv2))
+      },
+      fromMode: {
+        xyz50: convertXyz50ToLuv_default,
+        rgb: (rgb3) => convertXyz50ToLuv_default(convertRgbToXyz50_default(rgb3))
+      },
+      channels: ["l", "u", "v", "alpha"],
+      parse: ["--luv"],
+      serialize: "--luv",
+      ranges: {
+        l: [0, 100],
+        u: [-84.936, 175.042],
+        v: [-125.882, 87.243]
+      },
+      interpolate: {
+        l: interpolatorLinear,
+        u: interpolatorLinear,
+        v: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      }
+    };
+    definition_default19 = definition19;
   }
-};
-var definition_default19 = definition19;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklab/convertLrgbToOklab.js
-var convertLrgbToOklab = ({ r: r11, g: g3, b: b4, alpha }) => {
-  if (r11 === void 0) r11 = 0;
-  if (g3 === void 0) g3 = 0;
-  if (b4 === void 0) b4 = 0;
-  let L2 = Math.cbrt(
-    0.412221469470763 * r11 + 0.5363325372617348 * g3 + 0.0514459932675022 * b4
-  );
-  let M4 = Math.cbrt(
-    0.2119034958178252 * r11 + 0.6806995506452344 * g3 + 0.1073969535369406 * b4
-  );
-  let S3 = Math.cbrt(
-    0.0883024591900564 * r11 + 0.2817188391361215 * g3 + 0.6299787016738222 * b4
-  );
-  let res = {
-    mode: "oklab",
-    l: 0.210454268309314 * L2 + 0.7936177747023054 * M4 - 0.0040720430116193 * S3,
-    a: 1.9779985324311684 * L2 - 2.42859224204858 * M4 + 0.450593709617411 * S3,
-    b: 0.0259040424655478 * L2 + 0.7827717124575296 * M4 - 0.8086757549230774 * S3
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var convertLrgbToOklab, convertLrgbToOklab_default;
+var init_convertLrgbToOklab = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklab/convertLrgbToOklab.js"() {
+    convertLrgbToOklab = ({ r: r11, g: g3, b: b4, alpha }) => {
+      if (r11 === void 0) r11 = 0;
+      if (g3 === void 0) g3 = 0;
+      if (b4 === void 0) b4 = 0;
+      let L2 = Math.cbrt(
+        0.412221469470763 * r11 + 0.5363325372617348 * g3 + 0.0514459932675022 * b4
+      );
+      let M4 = Math.cbrt(
+        0.2119034958178252 * r11 + 0.6806995506452344 * g3 + 0.1073969535369406 * b4
+      );
+      let S3 = Math.cbrt(
+        0.0883024591900564 * r11 + 0.2817188391361215 * g3 + 0.6299787016738222 * b4
+      );
+      let res = {
+        mode: "oklab",
+        l: 0.210454268309314 * L2 + 0.7936177747023054 * M4 - 0.0040720430116193 * S3,
+        a: 1.9779985324311684 * L2 - 2.42859224204858 * M4 + 0.450593709617411 * S3,
+        b: 0.0259040424655478 * L2 + 0.7827717124575296 * M4 - 0.8086757549230774 * S3
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertLrgbToOklab_default = convertLrgbToOklab;
   }
-  return res;
-};
-var convertLrgbToOklab_default = convertLrgbToOklab;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklab/convertRgbToOklab.js
-var convertRgbToOklab = (rgb3) => {
-  let res = convertLrgbToOklab_default(convertRgbToLrgb_default(rgb3));
-  if (rgb3.r === rgb3.b && rgb3.b === rgb3.g) {
-    res.a = res.b = 0;
+var convertRgbToOklab, convertRgbToOklab_default;
+var init_convertRgbToOklab = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklab/convertRgbToOklab.js"() {
+    init_convertRgbToLrgb();
+    init_convertLrgbToOklab();
+    convertRgbToOklab = (rgb3) => {
+      let res = convertLrgbToOklab_default(convertRgbToLrgb_default(rgb3));
+      if (rgb3.r === rgb3.b && rgb3.b === rgb3.g) {
+        res.a = res.b = 0;
+      }
+      return res;
+    };
+    convertRgbToOklab_default = convertRgbToOklab;
   }
-  return res;
-};
-var convertRgbToOklab_default = convertRgbToOklab;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklab/convertOklabToLrgb.js
-var convertOklabToLrgb = ({ l: l4, a: a4, b: b4, alpha }) => {
-  if (l4 === void 0) l4 = 0;
-  if (a4 === void 0) a4 = 0;
-  if (b4 === void 0) b4 = 0;
-  let L2 = Math.pow(l4 + 0.3963377773761749 * a4 + 0.2158037573099136 * b4, 3);
-  let M4 = Math.pow(l4 - 0.1055613458156586 * a4 - 0.0638541728258133 * b4, 3);
-  let S3 = Math.pow(l4 - 0.0894841775298119 * a4 - 1.2914855480194092 * b4, 3);
-  let res = {
-    mode: "lrgb",
-    r: 4.076741636075957 * L2 - 3.3077115392580616 * M4 + 0.2309699031821044 * S3,
-    g: -1.2684379732850317 * L2 + 2.6097573492876887 * M4 - 0.3413193760026573 * S3,
-    b: -0.0041960761386756 * L2 - 0.7034186179359362 * M4 + 1.7076146940746117 * S3
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var convertOklabToLrgb, convertOklabToLrgb_default;
+var init_convertOklabToLrgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklab/convertOklabToLrgb.js"() {
+    convertOklabToLrgb = ({ l: l4, a: a4, b: b4, alpha }) => {
+      if (l4 === void 0) l4 = 0;
+      if (a4 === void 0) a4 = 0;
+      if (b4 === void 0) b4 = 0;
+      let L2 = Math.pow(l4 + 0.3963377773761749 * a4 + 0.2158037573099136 * b4, 3);
+      let M4 = Math.pow(l4 - 0.1055613458156586 * a4 - 0.0638541728258133 * b4, 3);
+      let S3 = Math.pow(l4 - 0.0894841775298119 * a4 - 1.2914855480194092 * b4, 3);
+      let res = {
+        mode: "lrgb",
+        r: 4.076741636075957 * L2 - 3.3077115392580616 * M4 + 0.2309699031821044 * S3,
+        g: -1.2684379732850317 * L2 + 2.6097573492876887 * M4 - 0.3413193760026573 * S3,
+        b: -0.0041960761386756 * L2 - 0.7034186179359362 * M4 + 1.7076146940746117 * S3
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertOklabToLrgb_default = convertOklabToLrgb;
   }
-  return res;
-};
-var convertOklabToLrgb_default = convertOklabToLrgb;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklab/convertOklabToRgb.js
-var convertOklabToRgb = (c9) => convertLrgbToRgb_default(convertOklabToLrgb_default(c9));
-var convertOklabToRgb_default = convertOklabToRgb;
+var convertOklabToRgb, convertOklabToRgb_default;
+var init_convertOklabToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklab/convertOklabToRgb.js"() {
+    init_convertLrgbToRgb();
+    init_convertOklabToLrgb();
+    convertOklabToRgb = (c9) => convertLrgbToRgb_default(convertOklabToLrgb_default(c9));
+    convertOklabToRgb_default = convertOklabToRgb;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsl/helpers.js
 function toe(x3) {
@@ -6929,6 +10006,11 @@ function get_Cs(L2, a_, b_) {
   let C_0 = Math.sqrt(1 / (1 / (C_a * C_a) + 1 / (C_b * C_b)));
   return [C_0, C_mid, C_max];
 }
+var init_helpers = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsl/helpers.js"() {
+    init_convertOklabToLrgb();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsl/convertOklabToOkhsl.js
 function convertOklabToOkhsl(lab2) {
@@ -6965,6 +10047,12 @@ function convertOklabToOkhsl(lab2) {
   }
   return ret;
 }
+var init_convertOklabToOkhsl = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsl/convertOklabToOkhsl.js"() {
+    init_normalizeHue();
+    init_helpers();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsl/convertOkhslToOklab.js
 function convertOkhslToOklab(hsl3) {
@@ -6999,24 +10087,39 @@ function convertOkhslToOklab(hsl3) {
   ret.b = C4 * b_;
   return ret;
 }
+var init_convertOkhslToOklab = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsl/convertOkhslToOklab.js"() {
+    init_helpers();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsl/modeOkhsl.js
-var modeOkhsl = {
-  ...definition_default7,
-  mode: "okhsl",
-  channels: ["h", "s", "l", "alpha"],
-  parse: ["--okhsl"],
-  serialize: "--okhsl",
-  fromMode: {
-    oklab: convertOklabToOkhsl,
-    rgb: (c9) => convertOklabToOkhsl(convertRgbToOklab_default(c9))
-  },
-  toMode: {
-    oklab: convertOkhslToOklab,
-    rgb: (c9) => convertOklabToRgb_default(convertOkhslToOklab(c9))
+var modeOkhsl, modeOkhsl_default;
+var init_modeOkhsl = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsl/modeOkhsl.js"() {
+    init_convertRgbToOklab();
+    init_convertOklabToRgb();
+    init_convertOklabToOkhsl();
+    init_convertOkhslToOklab();
+    init_definition7();
+    modeOkhsl = {
+      ...definition_default7,
+      mode: "okhsl",
+      channels: ["h", "s", "l", "alpha"],
+      parse: ["--okhsl"],
+      serialize: "--okhsl",
+      fromMode: {
+        oklab: convertOklabToOkhsl,
+        rgb: (c9) => convertOklabToOkhsl(convertRgbToOklab_default(c9))
+      },
+      toMode: {
+        oklab: convertOkhslToOklab,
+        rgb: (c9) => convertOklabToRgb_default(convertOkhslToOklab(c9))
+      }
+    };
+    modeOkhsl_default = modeOkhsl;
   }
-};
-var modeOkhsl_default = modeOkhsl;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsv/convertOklabToOkhsv.js
 function convertOklabToOkhsv(lab2) {
@@ -7054,6 +10157,13 @@ function convertOklabToOkhsv(lab2) {
   }
   return ret;
 }
+var init_convertOklabToOkhsv = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsv/convertOklabToOkhsv.js"() {
+    init_normalizeHue();
+    init_convertOklabToLrgb();
+    init_helpers();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsv/convertOkhsvToOklab.js
 function convertOkhsvToOklab(hsv2) {
@@ -7088,24 +10198,40 @@ function convertOkhsvToOklab(hsv2) {
   ret.b = C4 * b_ * scale_L;
   return ret;
 }
+var init_convertOkhsvToOklab = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsv/convertOkhsvToOklab.js"() {
+    init_convertOklabToLrgb();
+    init_helpers();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsv/modeOkhsv.js
-var modeOkhsv = {
-  ...definition_default8,
-  mode: "okhsv",
-  channels: ["h", "s", "v", "alpha"],
-  parse: ["--okhsv"],
-  serialize: "--okhsv",
-  fromMode: {
-    oklab: convertOklabToOkhsv,
-    rgb: (c9) => convertOklabToOkhsv(convertRgbToOklab_default(c9))
-  },
-  toMode: {
-    oklab: convertOkhsvToOklab,
-    rgb: (c9) => convertOklabToRgb_default(convertOkhsvToOklab(c9))
+var modeOkhsv, modeOkhsv_default;
+var init_modeOkhsv = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/okhsv/modeOkhsv.js"() {
+    init_convertRgbToOklab();
+    init_convertOklabToRgb();
+    init_convertOklabToOkhsv();
+    init_convertOkhsvToOklab();
+    init_definition8();
+    modeOkhsv = {
+      ...definition_default8,
+      mode: "okhsv",
+      channels: ["h", "s", "v", "alpha"],
+      parse: ["--okhsv"],
+      serialize: "--okhsv",
+      fromMode: {
+        oklab: convertOklabToOkhsv,
+        rgb: (c9) => convertOklabToOkhsv(convertRgbToOklab_default(c9))
+      },
+      toMode: {
+        oklab: convertOkhsvToOklab,
+        rgb: (c9) => convertOklabToRgb_default(convertOkhsvToOklab(c9))
+      }
+    };
+    modeOkhsv_default = modeOkhsv;
   }
-};
-var modeOkhsv_default = modeOkhsv;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklab/parseOklab.js
 function parseOklab(color, parsed) {
@@ -7140,29 +10266,46 @@ function parseOklab(color, parsed) {
   }
   return res;
 }
-var parseOklab_default = parseOklab;
+var parseOklab_default;
+var init_parseOklab = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklab/parseOklab.js"() {
+    init_parse2();
+    parseOklab_default = parseOklab;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklab/definition.js
-var definition20 = {
-  ...definition_default13,
-  mode: "oklab",
-  toMode: {
-    lrgb: convertOklabToLrgb_default,
-    rgb: convertOklabToRgb_default
-  },
-  fromMode: {
-    lrgb: convertLrgbToOklab_default,
-    rgb: convertRgbToOklab_default
-  },
-  ranges: {
-    l: [0, 1],
-    a: [-0.4, 0.4],
-    b: [-0.4, 0.4]
-  },
-  parse: [parseOklab_default],
-  serialize: (c9) => `oklab(${c9.l !== void 0 ? c9.l : "none"} ${c9.a !== void 0 ? c9.a : "none"} ${c9.b !== void 0 ? c9.b : "none"}${c9.alpha < 1 ? ` / ${c9.alpha}` : ""})`
-};
-var definition_default20 = definition20;
+var definition20, definition_default20;
+var init_definition20 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklab/definition.js"() {
+    init_convertOklabToLrgb();
+    init_convertLrgbToOklab();
+    init_convertRgbToOklab();
+    init_convertOklabToRgb();
+    init_parseOklab();
+    init_definition13();
+    definition20 = {
+      ...definition_default13,
+      mode: "oklab",
+      toMode: {
+        lrgb: convertOklabToLrgb_default,
+        rgb: convertOklabToRgb_default
+      },
+      fromMode: {
+        lrgb: convertLrgbToOklab_default,
+        rgb: convertRgbToOklab_default
+      },
+      ranges: {
+        l: [0, 1],
+        a: [-0.4, 0.4],
+        b: [-0.4, 0.4]
+      },
+      parse: [parseOklab_default],
+      serialize: (c9) => `oklab(${c9.l !== void 0 ? c9.l : "none"} ${c9.a !== void 0 ? c9.a : "none"} ${c9.b !== void 0 ? c9.b : "none"}${c9.alpha < 1 ? ` / ${c9.alpha}` : ""})`
+    };
+    definition_default20 = definition20;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklch/parseOklch.js
 function parseOklch(color, parsed) {
@@ -7203,473 +10346,643 @@ function parseOklch(color, parsed) {
   }
   return res;
 }
-var parseOklch_default = parseOklch;
+var parseOklch_default;
+var init_parseOklch = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklch/parseOklch.js"() {
+    init_parse2();
+    parseOklch_default = parseOklch;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklch/definition.js
-var definition21 = {
-  ...definition_default15,
-  mode: "oklch",
-  toMode: {
-    oklab: (c9) => convertLchToLab_default(c9, "oklab"),
-    rgb: (c9) => convertOklabToRgb_default(convertLchToLab_default(c9, "oklab"))
-  },
-  fromMode: {
-    rgb: (c9) => convertLabToLch_default(convertRgbToOklab_default(c9), "oklch"),
-    oklab: (c9) => convertLabToLch_default(c9, "oklch")
-  },
-  parse: [parseOklch_default],
-  serialize: (c9) => `oklch(${c9.l !== void 0 ? c9.l : "none"} ${c9.c !== void 0 ? c9.c : "none"} ${c9.h !== void 0 ? c9.h : "none"}${c9.alpha < 1 ? ` / ${c9.alpha}` : ""})`,
-  ranges: {
-    l: [0, 1],
-    c: [0, 0.4],
-    h: [0, 360]
+var definition21, definition_default21;
+var init_definition21 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/oklch/definition.js"() {
+    init_definition15();
+    init_convertLabToLch();
+    init_convertLchToLab();
+    init_convertOklabToRgb();
+    init_convertRgbToOklab();
+    init_parseOklch();
+    definition21 = {
+      ...definition_default15,
+      mode: "oklch",
+      toMode: {
+        oklab: (c9) => convertLchToLab_default(c9, "oklab"),
+        rgb: (c9) => convertOklabToRgb_default(convertLchToLab_default(c9, "oklab"))
+      },
+      fromMode: {
+        rgb: (c9) => convertLabToLch_default(convertRgbToOklab_default(c9), "oklch"),
+        oklab: (c9) => convertLabToLch_default(c9, "oklch")
+      },
+      parse: [parseOklch_default],
+      serialize: (c9) => `oklch(${c9.l !== void 0 ? c9.l : "none"} ${c9.c !== void 0 ? c9.c : "none"} ${c9.h !== void 0 ? c9.h : "none"}${c9.alpha < 1 ? ` / ${c9.alpha}` : ""})`,
+      ranges: {
+        l: [0, 1],
+        c: [0, 0.4],
+        h: [0, 360]
+      }
+    };
+    definition_default21 = definition21;
   }
-};
-var definition_default21 = definition21;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/p3/convertP3ToXyz65.js
-var convertP3ToXyz65 = (rgb3) => {
-  let { r: r11, g: g3, b: b4, alpha } = convertRgbToLrgb_default(rgb3);
-  let res = {
-    mode: "xyz65",
-    x: 0.486570948648216 * r11 + 0.265667693169093 * g3 + 0.1982172852343625 * b4,
-    y: 0.2289745640697487 * r11 + 0.6917385218365062 * g3 + 0.079286914093745 * b4,
-    z: 0 * r11 + 0.0451133818589026 * g3 + 1.043944368900976 * b4
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var convertP3ToXyz65, convertP3ToXyz65_default;
+var init_convertP3ToXyz65 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/p3/convertP3ToXyz65.js"() {
+    init_convertRgbToLrgb();
+    convertP3ToXyz65 = (rgb3) => {
+      let { r: r11, g: g3, b: b4, alpha } = convertRgbToLrgb_default(rgb3);
+      let res = {
+        mode: "xyz65",
+        x: 0.486570948648216 * r11 + 0.265667693169093 * g3 + 0.1982172852343625 * b4,
+        y: 0.2289745640697487 * r11 + 0.6917385218365062 * g3 + 0.079286914093745 * b4,
+        z: 0 * r11 + 0.0451133818589026 * g3 + 1.043944368900976 * b4
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertP3ToXyz65_default = convertP3ToXyz65;
   }
-  return res;
-};
-var convertP3ToXyz65_default = convertP3ToXyz65;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/p3/convertXyz65ToP3.js
-var convertXyz65ToP3 = ({ x: x3, y: y4, z: z2, alpha }) => {
-  if (x3 === void 0) x3 = 0;
-  if (y4 === void 0) y4 = 0;
-  if (z2 === void 0) z2 = 0;
-  let res = convertLrgbToRgb_default(
-    {
-      r: x3 * 2.4934969119414263 - y4 * 0.9313836179191242 - 0.402710784450717 * z2,
-      g: x3 * -0.8294889695615749 + y4 * 1.7626640603183465 + 0.0236246858419436 * z2,
-      b: x3 * 0.0358458302437845 - y4 * 0.0761723892680418 + 0.9568845240076871 * z2
-    },
-    "p3"
-  );
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var convertXyz65ToP3, convertXyz65ToP3_default;
+var init_convertXyz65ToP3 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/p3/convertXyz65ToP3.js"() {
+    init_convertLrgbToRgb();
+    convertXyz65ToP3 = ({ x: x3, y: y4, z: z2, alpha }) => {
+      if (x3 === void 0) x3 = 0;
+      if (y4 === void 0) y4 = 0;
+      if (z2 === void 0) z2 = 0;
+      let res = convertLrgbToRgb_default(
+        {
+          r: x3 * 2.4934969119414263 - y4 * 0.9313836179191242 - 0.402710784450717 * z2,
+          g: x3 * -0.8294889695615749 + y4 * 1.7626640603183465 + 0.0236246858419436 * z2,
+          b: x3 * 0.0358458302437845 - y4 * 0.0761723892680418 + 0.9568845240076871 * z2
+        },
+        "p3"
+      );
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertXyz65ToP3_default = convertXyz65ToP3;
   }
-  return res;
-};
-var convertXyz65ToP3_default = convertXyz65ToP3;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/p3/definition.js
-var definition22 = {
-  ...definition_default,
-  mode: "p3",
-  parse: ["display-p3"],
-  serialize: "display-p3",
-  fromMode: {
-    rgb: (color) => convertXyz65ToP3_default(convertRgbToXyz65_default(color)),
-    xyz65: convertXyz65ToP3_default
-  },
-  toMode: {
-    rgb: (color) => convertXyz65ToRgb_default(convertP3ToXyz65_default(color)),
-    xyz65: convertP3ToXyz65_default
+var definition22, definition_default22;
+var init_definition22 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/p3/definition.js"() {
+    init_definition();
+    init_convertP3ToXyz65();
+    init_convertXyz65ToP3();
+    init_convertRgbToXyz65();
+    init_convertXyz65ToRgb();
+    definition22 = {
+      ...definition_default,
+      mode: "p3",
+      parse: ["display-p3"],
+      serialize: "display-p3",
+      fromMode: {
+        rgb: (color) => convertXyz65ToP3_default(convertRgbToXyz65_default(color)),
+        xyz65: convertXyz65ToP3_default
+      },
+      toMode: {
+        rgb: (color) => convertXyz65ToRgb_default(convertP3ToXyz65_default(color)),
+        xyz65: convertP3ToXyz65_default
+      }
+    };
+    definition_default22 = definition22;
   }
-};
-var definition_default22 = definition22;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/prophoto/convertXyz50ToProphoto.js
-var gamma2 = (v4) => {
-  let abs2 = Math.abs(v4);
-  if (abs2 >= 1 / 512) {
-    return Math.sign(v4) * Math.pow(abs2, 1 / 1.8);
+var gamma2, convertXyz50ToProphoto, convertXyz50ToProphoto_default;
+var init_convertXyz50ToProphoto = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/prophoto/convertXyz50ToProphoto.js"() {
+    gamma2 = (v4) => {
+      let abs2 = Math.abs(v4);
+      if (abs2 >= 1 / 512) {
+        return Math.sign(v4) * Math.pow(abs2, 1 / 1.8);
+      }
+      return 16 * v4;
+    };
+    convertXyz50ToProphoto = ({ x: x3, y: y4, z: z2, alpha }) => {
+      if (x3 === void 0) x3 = 0;
+      if (y4 === void 0) y4 = 0;
+      if (z2 === void 0) z2 = 0;
+      let res = {
+        mode: "prophoto",
+        r: gamma2(
+          x3 * 1.3457868816471585 - y4 * 0.2555720873797946 - 0.0511018649755453 * z2
+        ),
+        g: gamma2(
+          x3 * -0.5446307051249019 + y4 * 1.5082477428451466 + 0.0205274474364214 * z2
+        ),
+        b: gamma2(x3 * 0 + y4 * 0 + 1.2119675456389452 * z2)
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertXyz50ToProphoto_default = convertXyz50ToProphoto;
   }
-  return 16 * v4;
-};
-var convertXyz50ToProphoto = ({ x: x3, y: y4, z: z2, alpha }) => {
-  if (x3 === void 0) x3 = 0;
-  if (y4 === void 0) y4 = 0;
-  if (z2 === void 0) z2 = 0;
-  let res = {
-    mode: "prophoto",
-    r: gamma2(
-      x3 * 1.3457868816471585 - y4 * 0.2555720873797946 - 0.0511018649755453 * z2
-    ),
-    g: gamma2(
-      x3 * -0.5446307051249019 + y4 * 1.5082477428451466 + 0.0205274474364214 * z2
-    ),
-    b: gamma2(x3 * 0 + y4 * 0 + 1.2119675456389452 * z2)
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
-  }
-  return res;
-};
-var convertXyz50ToProphoto_default = convertXyz50ToProphoto;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/prophoto/convertProphotoToXyz50.js
-var linearize2 = (v4 = 0) => {
-  let abs2 = Math.abs(v4);
-  if (abs2 >= 16 / 512) {
-    return Math.sign(v4) * Math.pow(abs2, 1.8);
+var linearize2, convertProphotoToXyz50, convertProphotoToXyz50_default;
+var init_convertProphotoToXyz50 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/prophoto/convertProphotoToXyz50.js"() {
+    linearize2 = (v4 = 0) => {
+      let abs2 = Math.abs(v4);
+      if (abs2 >= 16 / 512) {
+        return Math.sign(v4) * Math.pow(abs2, 1.8);
+      }
+      return v4 / 16;
+    };
+    convertProphotoToXyz50 = (prophoto2) => {
+      let r11 = linearize2(prophoto2.r);
+      let g3 = linearize2(prophoto2.g);
+      let b4 = linearize2(prophoto2.b);
+      let res = {
+        mode: "xyz50",
+        x: 0.7977666449006423 * r11 + 0.1351812974005331 * g3 + 0.0313477341283922 * b4,
+        y: 0.2880748288194013 * r11 + 0.7118352342418731 * g3 + 899369387256e-16 * b4,
+        z: 0 * r11 + 0 * g3 + 0.8251046025104602 * b4
+      };
+      if (prophoto2.alpha !== void 0) {
+        res.alpha = prophoto2.alpha;
+      }
+      return res;
+    };
+    convertProphotoToXyz50_default = convertProphotoToXyz50;
   }
-  return v4 / 16;
-};
-var convertProphotoToXyz50 = (prophoto2) => {
-  let r11 = linearize2(prophoto2.r);
-  let g3 = linearize2(prophoto2.g);
-  let b4 = linearize2(prophoto2.b);
-  let res = {
-    mode: "xyz50",
-    x: 0.7977666449006423 * r11 + 0.1351812974005331 * g3 + 0.0313477341283922 * b4,
-    y: 0.2880748288194013 * r11 + 0.7118352342418731 * g3 + 899369387256e-16 * b4,
-    z: 0 * r11 + 0 * g3 + 0.8251046025104602 * b4
-  };
-  if (prophoto2.alpha !== void 0) {
-    res.alpha = prophoto2.alpha;
-  }
-  return res;
-};
-var convertProphotoToXyz50_default = convertProphotoToXyz50;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/prophoto/definition.js
-var definition23 = {
-  ...definition_default,
-  mode: "prophoto",
-  parse: ["prophoto-rgb"],
-  serialize: "prophoto-rgb",
-  fromMode: {
-    xyz50: convertXyz50ToProphoto_default,
-    rgb: (color) => convertXyz50ToProphoto_default(convertRgbToXyz50_default(color))
-  },
-  toMode: {
-    xyz50: convertProphotoToXyz50_default,
-    rgb: (color) => convertXyz50ToRgb_default(convertProphotoToXyz50_default(color))
+var definition23, definition_default23;
+var init_definition23 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/prophoto/definition.js"() {
+    init_definition();
+    init_convertXyz50ToProphoto();
+    init_convertProphotoToXyz50();
+    init_convertXyz50ToRgb();
+    init_convertRgbToXyz50();
+    definition23 = {
+      ...definition_default,
+      mode: "prophoto",
+      parse: ["prophoto-rgb"],
+      serialize: "prophoto-rgb",
+      fromMode: {
+        xyz50: convertXyz50ToProphoto_default,
+        rgb: (color) => convertXyz50ToProphoto_default(convertRgbToXyz50_default(color))
+      },
+      toMode: {
+        xyz50: convertProphotoToXyz50_default,
+        rgb: (color) => convertXyz50ToRgb_default(convertProphotoToXyz50_default(color))
+      }
+    };
+    definition_default23 = definition23;
   }
-};
-var definition_default23 = definition23;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rec2020/convertXyz65ToRec2020.js
-var \u03B1 = 1.09929682680944;
-var \u03B2 = 0.018053968510807;
-var gamma3 = (v4) => {
-  const abs2 = Math.abs(v4);
-  if (abs2 > \u03B2) {
-    return (Math.sign(v4) || 1) * (\u03B1 * Math.pow(abs2, 0.45) - (\u03B1 - 1));
+var \u03B1, \u03B2, gamma3, convertXyz65ToRec2020, convertXyz65ToRec2020_default;
+var init_convertXyz65ToRec2020 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rec2020/convertXyz65ToRec2020.js"() {
+    \u03B1 = 1.09929682680944;
+    \u03B2 = 0.018053968510807;
+    gamma3 = (v4) => {
+      const abs2 = Math.abs(v4);
+      if (abs2 > \u03B2) {
+        return (Math.sign(v4) || 1) * (\u03B1 * Math.pow(abs2, 0.45) - (\u03B1 - 1));
+      }
+      return 4.5 * v4;
+    };
+    convertXyz65ToRec2020 = ({ x: x3, y: y4, z: z2, alpha }) => {
+      if (x3 === void 0) x3 = 0;
+      if (y4 === void 0) y4 = 0;
+      if (z2 === void 0) z2 = 0;
+      let res = {
+        mode: "rec2020",
+        r: gamma3(
+          x3 * 1.7166511879712683 - y4 * 0.3556707837763925 - 0.2533662813736599 * z2
+        ),
+        g: gamma3(
+          x3 * -0.6666843518324893 + y4 * 1.6164812366349395 + 0.0157685458139111 * z2
+        ),
+        b: gamma3(
+          x3 * 0.0176398574453108 - y4 * 0.0427706132578085 + 0.9421031212354739 * z2
+        )
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertXyz65ToRec2020_default = convertXyz65ToRec2020;
   }
-  return 4.5 * v4;
-};
-var convertXyz65ToRec2020 = ({ x: x3, y: y4, z: z2, alpha }) => {
-  if (x3 === void 0) x3 = 0;
-  if (y4 === void 0) y4 = 0;
-  if (z2 === void 0) z2 = 0;
-  let res = {
-    mode: "rec2020",
-    r: gamma3(
-      x3 * 1.7166511879712683 - y4 * 0.3556707837763925 - 0.2533662813736599 * z2
-    ),
-    g: gamma3(
-      x3 * -0.6666843518324893 + y4 * 1.6164812366349395 + 0.0157685458139111 * z2
-    ),
-    b: gamma3(
-      x3 * 0.0176398574453108 - y4 * 0.0427706132578085 + 0.9421031212354739 * z2
-    )
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
-  }
-  return res;
-};
-var convertXyz65ToRec2020_default = convertXyz65ToRec2020;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rec2020/convertRec2020ToXyz65.js
-var \u03B12 = 1.09929682680944;
-var \u03B22 = 0.018053968510807;
-var linearize3 = (v4 = 0) => {
-  let abs2 = Math.abs(v4);
-  if (abs2 < \u03B22 * 4.5) {
-    return v4 / 4.5;
+var \u03B12, \u03B22, linearize3, convertRec2020ToXyz65, convertRec2020ToXyz65_default;
+var init_convertRec2020ToXyz65 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rec2020/convertRec2020ToXyz65.js"() {
+    \u03B12 = 1.09929682680944;
+    \u03B22 = 0.018053968510807;
+    linearize3 = (v4 = 0) => {
+      let abs2 = Math.abs(v4);
+      if (abs2 < \u03B22 * 4.5) {
+        return v4 / 4.5;
+      }
+      return (Math.sign(v4) || 1) * Math.pow((abs2 + \u03B12 - 1) / \u03B12, 1 / 0.45);
+    };
+    convertRec2020ToXyz65 = (rec20202) => {
+      let r11 = linearize3(rec20202.r);
+      let g3 = linearize3(rec20202.g);
+      let b4 = linearize3(rec20202.b);
+      let res = {
+        mode: "xyz65",
+        x: 0.6369580483012911 * r11 + 0.1446169035862083 * g3 + 0.1688809751641721 * b4,
+        y: 0.262700212011267 * r11 + 0.6779980715188708 * g3 + 0.059301716469862 * b4,
+        z: 0 * r11 + 0.0280726930490874 * g3 + 1.0609850577107909 * b4
+      };
+      if (rec20202.alpha !== void 0) {
+        res.alpha = rec20202.alpha;
+      }
+      return res;
+    };
+    convertRec2020ToXyz65_default = convertRec2020ToXyz65;
   }
-  return (Math.sign(v4) || 1) * Math.pow((abs2 + \u03B12 - 1) / \u03B12, 1 / 0.45);
-};
-var convertRec2020ToXyz65 = (rec20202) => {
-  let r11 = linearize3(rec20202.r);
-  let g3 = linearize3(rec20202.g);
-  let b4 = linearize3(rec20202.b);
-  let res = {
-    mode: "xyz65",
-    x: 0.6369580483012911 * r11 + 0.1446169035862083 * g3 + 0.1688809751641721 * b4,
-    y: 0.262700212011267 * r11 + 0.6779980715188708 * g3 + 0.059301716469862 * b4,
-    z: 0 * r11 + 0.0280726930490874 * g3 + 1.0609850577107909 * b4
-  };
-  if (rec20202.alpha !== void 0) {
-    res.alpha = rec20202.alpha;
-  }
-  return res;
-};
-var convertRec2020ToXyz65_default = convertRec2020ToXyz65;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rec2020/definition.js
-var definition24 = {
-  ...definition_default,
-  mode: "rec2020",
-  fromMode: {
-    xyz65: convertXyz65ToRec2020_default,
-    rgb: (color) => convertXyz65ToRec2020_default(convertRgbToXyz65_default(color))
-  },
-  toMode: {
-    xyz65: convertRec2020ToXyz65_default,
-    rgb: (color) => convertXyz65ToRgb_default(convertRec2020ToXyz65_default(color))
-  },
-  parse: ["rec2020"],
-  serialize: "rec2020"
-};
-var definition_default24 = definition24;
+var definition24, definition_default24;
+var init_definition24 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/rec2020/definition.js"() {
+    init_definition();
+    init_convertXyz65ToRec2020();
+    init_convertRec2020ToXyz65();
+    init_convertRgbToXyz65();
+    init_convertXyz65ToRgb();
+    definition24 = {
+      ...definition_default,
+      mode: "rec2020",
+      fromMode: {
+        xyz65: convertXyz65ToRec2020_default,
+        rgb: (color) => convertXyz65ToRec2020_default(convertRgbToXyz65_default(color))
+      },
+      toMode: {
+        xyz65: convertRec2020ToXyz65_default,
+        rgb: (color) => convertXyz65ToRgb_default(convertRec2020ToXyz65_default(color))
+      },
+      parse: ["rec2020"],
+      serialize: "rec2020"
+    };
+    definition_default24 = definition24;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyb/constants.js
-var bias = 0.0037930732552754493;
-var bias_cbrt = Math.cbrt(bias);
+var bias, bias_cbrt;
+var init_constants9 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyb/constants.js"() {
+    bias = 0.0037930732552754493;
+    bias_cbrt = Math.cbrt(bias);
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyb/convertRgbToXyb.js
-var transfer = (v4) => Math.cbrt(v4) - bias_cbrt;
-var convertRgbToXyb = (color) => {
-  const { r: r11, g: g3, b: b4, alpha } = convertRgbToLrgb_default(color);
-  const l4 = transfer(0.3 * r11 + 0.622 * g3 + 0.078 * b4 + bias);
-  const m4 = transfer(0.23 * r11 + 0.692 * g3 + 0.078 * b4 + bias);
-  const s9 = transfer(
-    0.2434226892454782 * r11 + 0.2047674442449682 * g3 + 0.5518098665095535 * b4 + bias
-  );
-  const res = {
-    mode: "xyb",
-    x: (l4 - m4) / 2,
-    y: (l4 + m4) / 2,
-    /* Apply default chroma from luma (subtract Y from B) */
-    b: s9 - (l4 + m4) / 2
-  };
-  if (alpha !== void 0) res.alpha = alpha;
-  return res;
-};
-var convertRgbToXyb_default = convertRgbToXyb;
+var transfer, convertRgbToXyb, convertRgbToXyb_default;
+var init_convertRgbToXyb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyb/convertRgbToXyb.js"() {
+    init_convertRgbToLrgb();
+    init_constants9();
+    transfer = (v4) => Math.cbrt(v4) - bias_cbrt;
+    convertRgbToXyb = (color) => {
+      const { r: r11, g: g3, b: b4, alpha } = convertRgbToLrgb_default(color);
+      const l4 = transfer(0.3 * r11 + 0.622 * g3 + 0.078 * b4 + bias);
+      const m4 = transfer(0.23 * r11 + 0.692 * g3 + 0.078 * b4 + bias);
+      const s9 = transfer(
+        0.2434226892454782 * r11 + 0.2047674442449682 * g3 + 0.5518098665095535 * b4 + bias
+      );
+      const res = {
+        mode: "xyb",
+        x: (l4 - m4) / 2,
+        y: (l4 + m4) / 2,
+        /* Apply default chroma from luma (subtract Y from B) */
+        b: s9 - (l4 + m4) / 2
+      };
+      if (alpha !== void 0) res.alpha = alpha;
+      return res;
+    };
+    convertRgbToXyb_default = convertRgbToXyb;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyb/convertXybToRgb.js
-var transfer2 = (v4) => Math.pow(v4 + bias_cbrt, 3);
-var convertXybToRgb = ({ x: x3, y: y4, b: b4, alpha }) => {
-  if (x3 === void 0) x3 = 0;
-  if (y4 === void 0) y4 = 0;
-  if (b4 === void 0) b4 = 0;
-  const l4 = transfer2(x3 + y4) - bias;
-  const m4 = transfer2(y4 - x3) - bias;
-  const s9 = transfer2(b4 + y4) - bias;
-  const res = convertLrgbToRgb_default({
-    r: 11.031566904639861 * l4 - 9.866943908131562 * m4 - 0.16462299650829934 * s9,
-    g: -3.2541473810744237 * l4 + 4.418770377582723 * m4 - 0.16462299650829934 * s9,
-    b: -3.6588512867136815 * l4 + 2.7129230459360922 * m4 + 1.9459282407775895 * s9
-  });
-  if (alpha !== void 0) res.alpha = alpha;
-  return res;
-};
-var convertXybToRgb_default = convertXybToRgb;
+var transfer2, convertXybToRgb, convertXybToRgb_default;
+var init_convertXybToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyb/convertXybToRgb.js"() {
+    init_convertLrgbToRgb();
+    init_constants9();
+    transfer2 = (v4) => Math.pow(v4 + bias_cbrt, 3);
+    convertXybToRgb = ({ x: x3, y: y4, b: b4, alpha }) => {
+      if (x3 === void 0) x3 = 0;
+      if (y4 === void 0) y4 = 0;
+      if (b4 === void 0) b4 = 0;
+      const l4 = transfer2(x3 + y4) - bias;
+      const m4 = transfer2(y4 - x3) - bias;
+      const s9 = transfer2(b4 + y4) - bias;
+      const res = convertLrgbToRgb_default({
+        r: 11.031566904639861 * l4 - 9.866943908131562 * m4 - 0.16462299650829934 * s9,
+        g: -3.2541473810744237 * l4 + 4.418770377582723 * m4 - 0.16462299650829934 * s9,
+        b: -3.6588512867136815 * l4 + 2.7129230459360922 * m4 + 1.9459282407775895 * s9
+      });
+      if (alpha !== void 0) res.alpha = alpha;
+      return res;
+    };
+    convertXybToRgb_default = convertXybToRgb;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyb/definition.js
-var definition25 = {
-  mode: "xyb",
-  channels: ["x", "y", "b", "alpha"],
-  parse: ["--xyb"],
-  serialize: "--xyb",
-  toMode: {
-    rgb: convertXybToRgb_default
-  },
-  fromMode: {
-    rgb: convertRgbToXyb_default
-  },
-  ranges: {
-    x: [-0.0154, 0.0281],
-    y: [0, 0.8453],
-    b: [-0.2778, 0.388]
-  },
-  interpolate: {
-    x: interpolatorLinear,
-    y: interpolatorLinear,
-    b: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+var definition25, definition_default25;
+var init_definition25 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyb/definition.js"() {
+    init_linear();
+    init_alpha();
+    init_convertRgbToXyb();
+    init_convertXybToRgb();
+    definition25 = {
+      mode: "xyb",
+      channels: ["x", "y", "b", "alpha"],
+      parse: ["--xyb"],
+      serialize: "--xyb",
+      toMode: {
+        rgb: convertXybToRgb_default
+      },
+      fromMode: {
+        rgb: convertRgbToXyb_default
+      },
+      ranges: {
+        x: [-0.0154, 0.0281],
+        y: [0, 0.8453],
+        b: [-0.2778, 0.388]
+      },
+      interpolate: {
+        x: interpolatorLinear,
+        y: interpolatorLinear,
+        b: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      }
+    };
+    definition_default25 = definition25;
   }
-};
-var definition_default25 = definition25;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz50/definition.js
-var definition26 = {
-  mode: "xyz50",
-  parse: ["xyz-d50"],
-  serialize: "xyz-d50",
-  toMode: {
-    rgb: convertXyz50ToRgb_default,
-    lab: convertXyz50ToLab_default
-  },
-  fromMode: {
-    rgb: convertRgbToXyz50_default,
-    lab: convertLabToXyz50_default
-  },
-  channels: ["x", "y", "z", "alpha"],
-  ranges: {
-    x: [0, 0.964],
-    y: [0, 0.999],
-    z: [0, 0.825]
-  },
-  interpolate: {
-    x: interpolatorLinear,
-    y: interpolatorLinear,
-    z: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+var definition26, definition_default26;
+var init_definition26 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz50/definition.js"() {
+    init_convertXyz50ToRgb();
+    init_convertXyz50ToLab();
+    init_convertRgbToXyz50();
+    init_convertLabToXyz50();
+    init_linear();
+    init_alpha();
+    definition26 = {
+      mode: "xyz50",
+      parse: ["xyz-d50"],
+      serialize: "xyz-d50",
+      toMode: {
+        rgb: convertXyz50ToRgb_default,
+        lab: convertXyz50ToLab_default
+      },
+      fromMode: {
+        rgb: convertRgbToXyz50_default,
+        lab: convertLabToXyz50_default
+      },
+      channels: ["x", "y", "z", "alpha"],
+      ranges: {
+        x: [0, 0.964],
+        y: [0, 0.999],
+        z: [0, 0.825]
+      },
+      interpolate: {
+        x: interpolatorLinear,
+        y: interpolatorLinear,
+        z: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      }
+    };
+    definition_default26 = definition26;
   }
-};
-var definition_default26 = definition26;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz65/convertXyz65ToXyz50.js
-var convertXyz65ToXyz50 = (xyz652) => {
-  let { x: x3, y: y4, z: z2, alpha } = xyz652;
-  if (x3 === void 0) x3 = 0;
-  if (y4 === void 0) y4 = 0;
-  if (z2 === void 0) z2 = 0;
-  let res = {
-    mode: "xyz50",
-    x: 1.0479298208405488 * x3 + 0.0229467933410191 * y4 - 0.0501922295431356 * z2,
-    y: 0.0296278156881593 * x3 + 0.990434484573249 * y4 - 0.0170738250293851 * z2,
-    z: -0.0092430581525912 * x3 + 0.0150551448965779 * y4 + 0.7518742899580008 * z2
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var convertXyz65ToXyz50, convertXyz65ToXyz50_default;
+var init_convertXyz65ToXyz50 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz65/convertXyz65ToXyz50.js"() {
+    convertXyz65ToXyz50 = (xyz652) => {
+      let { x: x3, y: y4, z: z2, alpha } = xyz652;
+      if (x3 === void 0) x3 = 0;
+      if (y4 === void 0) y4 = 0;
+      if (z2 === void 0) z2 = 0;
+      let res = {
+        mode: "xyz50",
+        x: 1.0479298208405488 * x3 + 0.0229467933410191 * y4 - 0.0501922295431356 * z2,
+        y: 0.0296278156881593 * x3 + 0.990434484573249 * y4 - 0.0170738250293851 * z2,
+        z: -0.0092430581525912 * x3 + 0.0150551448965779 * y4 + 0.7518742899580008 * z2
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertXyz65ToXyz50_default = convertXyz65ToXyz50;
   }
-  return res;
-};
-var convertXyz65ToXyz50_default = convertXyz65ToXyz50;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz65/convertXyz50ToXyz65.js
-var convertXyz50ToXyz65 = (xyz502) => {
-  let { x: x3, y: y4, z: z2, alpha } = xyz502;
-  if (x3 === void 0) x3 = 0;
-  if (y4 === void 0) y4 = 0;
-  if (z2 === void 0) z2 = 0;
-  let res = {
-    mode: "xyz65",
-    x: 0.9554734527042182 * x3 - 0.0230985368742614 * y4 + 0.0632593086610217 * z2,
-    y: -0.0283697069632081 * x3 + 1.0099954580058226 * y4 + 0.021041398966943 * z2,
-    z: 0.0123140016883199 * x3 - 0.0205076964334779 * y4 + 1.3303659366080753 * z2
-  };
-  if (alpha !== void 0) {
-    res.alpha = alpha;
+var convertXyz50ToXyz65, convertXyz50ToXyz65_default;
+var init_convertXyz50ToXyz65 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz65/convertXyz50ToXyz65.js"() {
+    convertXyz50ToXyz65 = (xyz502) => {
+      let { x: x3, y: y4, z: z2, alpha } = xyz502;
+      if (x3 === void 0) x3 = 0;
+      if (y4 === void 0) y4 = 0;
+      if (z2 === void 0) z2 = 0;
+      let res = {
+        mode: "xyz65",
+        x: 0.9554734527042182 * x3 - 0.0230985368742614 * y4 + 0.0632593086610217 * z2,
+        y: -0.0283697069632081 * x3 + 1.0099954580058226 * y4 + 0.021041398966943 * z2,
+        z: 0.0123140016883199 * x3 - 0.0205076964334779 * y4 + 1.3303659366080753 * z2
+      };
+      if (alpha !== void 0) {
+        res.alpha = alpha;
+      }
+      return res;
+    };
+    convertXyz50ToXyz65_default = convertXyz50ToXyz65;
   }
-  return res;
-};
-var convertXyz50ToXyz65_default = convertXyz50ToXyz65;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz65/definition.js
-var definition27 = {
-  mode: "xyz65",
-  toMode: {
-    rgb: convertXyz65ToRgb_default,
-    xyz50: convertXyz65ToXyz50_default
-  },
-  fromMode: {
-    rgb: convertRgbToXyz65_default,
-    xyz50: convertXyz50ToXyz65_default
-  },
-  ranges: {
-    x: [0, 0.95],
-    y: [0, 1],
-    z: [0, 1.088]
-  },
-  channels: ["x", "y", "z", "alpha"],
-  parse: ["xyz", "xyz-d65"],
-  serialize: "xyz-d65",
-  interpolate: {
-    x: interpolatorLinear,
-    y: interpolatorLinear,
-    z: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+var definition27, definition_default27;
+var init_definition27 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/xyz65/definition.js"() {
+    init_convertXyz65ToRgb();
+    init_convertRgbToXyz65();
+    init_convertXyz65ToXyz50();
+    init_convertXyz50ToXyz65();
+    init_linear();
+    init_alpha();
+    definition27 = {
+      mode: "xyz65",
+      toMode: {
+        rgb: convertXyz65ToRgb_default,
+        xyz50: convertXyz65ToXyz50_default
+      },
+      fromMode: {
+        rgb: convertRgbToXyz65_default,
+        xyz50: convertXyz50ToXyz65_default
+      },
+      ranges: {
+        x: [0, 0.95],
+        y: [0, 1],
+        z: [0, 1.088]
+      },
+      channels: ["x", "y", "z", "alpha"],
+      parse: ["xyz", "xyz-d65"],
+      serialize: "xyz-d65",
+      interpolate: {
+        x: interpolatorLinear,
+        y: interpolatorLinear,
+        z: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      }
+    };
+    definition_default27 = definition27;
   }
-};
-var definition_default27 = definition27;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/yiq/convertRgbToYiq.js
-var convertRgbToYiq = ({ r: r11, g: g3, b: b4, alpha }) => {
-  if (r11 === void 0) r11 = 0;
-  if (g3 === void 0) g3 = 0;
-  if (b4 === void 0) b4 = 0;
-  const res = {
-    mode: "yiq",
-    y: 0.29889531 * r11 + 0.58662247 * g3 + 0.11448223 * b4,
-    i: 0.59597799 * r11 - 0.2741761 * g3 - 0.32180189 * b4,
-    q: 0.21147017 * r11 - 0.52261711 * g3 + 0.31114694 * b4
-  };
-  if (alpha !== void 0) res.alpha = alpha;
-  return res;
-};
-var convertRgbToYiq_default = convertRgbToYiq;
+var convertRgbToYiq, convertRgbToYiq_default;
+var init_convertRgbToYiq = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/yiq/convertRgbToYiq.js"() {
+    convertRgbToYiq = ({ r: r11, g: g3, b: b4, alpha }) => {
+      if (r11 === void 0) r11 = 0;
+      if (g3 === void 0) g3 = 0;
+      if (b4 === void 0) b4 = 0;
+      const res = {
+        mode: "yiq",
+        y: 0.29889531 * r11 + 0.58662247 * g3 + 0.11448223 * b4,
+        i: 0.59597799 * r11 - 0.2741761 * g3 - 0.32180189 * b4,
+        q: 0.21147017 * r11 - 0.52261711 * g3 + 0.31114694 * b4
+      };
+      if (alpha !== void 0) res.alpha = alpha;
+      return res;
+    };
+    convertRgbToYiq_default = convertRgbToYiq;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/yiq/convertYiqToRgb.js
-var convertYiqToRgb = ({ y: y4, i: i10, q, alpha }) => {
-  if (y4 === void 0) y4 = 0;
-  if (i10 === void 0) i10 = 0;
-  if (q === void 0) q = 0;
-  const res = {
-    mode: "rgb",
-    r: y4 + 0.95608445 * i10 + 0.6208885 * q,
-    g: y4 - 0.27137664 * i10 - 0.6486059 * q,
-    b: y4 - 1.10561724 * i10 + 1.70250126 * q
-  };
-  if (alpha !== void 0) res.alpha = alpha;
-  return res;
-};
-var convertYiqToRgb_default = convertYiqToRgb;
+var convertYiqToRgb, convertYiqToRgb_default;
+var init_convertYiqToRgb = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/yiq/convertYiqToRgb.js"() {
+    convertYiqToRgb = ({ y: y4, i: i10, q, alpha }) => {
+      if (y4 === void 0) y4 = 0;
+      if (i10 === void 0) i10 = 0;
+      if (q === void 0) q = 0;
+      const res = {
+        mode: "rgb",
+        r: y4 + 0.95608445 * i10 + 0.6208885 * q,
+        g: y4 - 0.27137664 * i10 - 0.6486059 * q,
+        b: y4 - 1.10561724 * i10 + 1.70250126 * q
+      };
+      if (alpha !== void 0) res.alpha = alpha;
+      return res;
+    };
+    convertYiqToRgb_default = convertYiqToRgb;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/yiq/definition.js
-var definition28 = {
-  mode: "yiq",
-  toMode: {
-    rgb: convertYiqToRgb_default
-  },
-  fromMode: {
-    rgb: convertRgbToYiq_default
-  },
-  channels: ["y", "i", "q", "alpha"],
-  parse: ["--yiq"],
-  serialize: "--yiq",
-  ranges: {
-    i: [-0.595, 0.595],
-    q: [-0.522, 0.522]
-  },
-  interpolate: {
-    y: interpolatorLinear,
-    i: interpolatorLinear,
-    q: interpolatorLinear,
-    alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+var definition28, definition_default28;
+var init_definition28 = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/yiq/definition.js"() {
+    init_convertRgbToYiq();
+    init_convertYiqToRgb();
+    init_linear();
+    init_alpha();
+    definition28 = {
+      mode: "yiq",
+      toMode: {
+        rgb: convertYiqToRgb_default
+      },
+      fromMode: {
+        rgb: convertRgbToYiq_default
+      },
+      channels: ["y", "i", "q", "alpha"],
+      parse: ["--yiq"],
+      serialize: "--yiq",
+      ranges: {
+        i: [-0.595, 0.595],
+        q: [-0.522, 0.522]
+      },
+      interpolate: {
+        y: interpolatorLinear,
+        i: interpolatorLinear,
+        q: interpolatorLinear,
+        alpha: { use: interpolatorLinear, fixup: fixupAlpha }
+      }
+    };
+    definition_default28 = definition28;
   }
-};
-var definition_default28 = definition28;
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/round.js
-var r10 = (value, precision) => Math.round(value * (precision = Math.pow(10, precision))) / precision;
-var round = (precision = 4) => (value) => typeof value === "number" ? r10(value, precision) : value;
-var round_default = round;
+var r10, round, round_default;
+var init_round = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/round.js"() {
+    r10 = (value, precision) => Math.round(value * (precision = Math.pow(10, precision))) / precision;
+    round = (precision = 4) => (value) => typeof value === "number" ? r10(value, precision) : value;
+    round_default = round;
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/formatter.js
-var twoDecimals = round_default(2);
-var clamp = (value) => Math.max(0, Math.min(1, value || 0));
-var fixup = (value) => Math.round(clamp(value) * 255);
-var rgb = converter_default("rgb");
-var hsl = converter_default("hsl");
-var serializeHex = (color) => {
-  if (color === void 0) {
-    return void 0;
+var twoDecimals, clamp, fixup, rgb, hsl, serializeHex, formatHex;
+var init_formatter = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/formatter.js"() {
+    init_converter();
+    init_round();
+    twoDecimals = round_default(2);
+    clamp = (value) => Math.max(0, Math.min(1, value || 0));
+    fixup = (value) => Math.round(clamp(value) * 255);
+    rgb = converter_default("rgb");
+    hsl = converter_default("hsl");
+    serializeHex = (color) => {
+      if (color === void 0) {
+        return void 0;
+      }
+      let r11 = fixup(color.r);
+      let g3 = fixup(color.g);
+      let b4 = fixup(color.b);
+      return "#" + (1 << 24 | r11 << 16 | g3 << 8 | b4).toString(16).slice(1);
+    };
+    formatHex = (c9) => serializeHex(rgb(c9));
   }
-  let r11 = fixup(color.r);
-  let g3 = fixup(color.g);
-  let b4 = fixup(color.b);
-  return "#" + (1 << 24 | r11 << 16 | g3 << 8 | b4).toString(16).slice(1);
-};
-var formatHex = (c9) => serializeHex(rgb(c9));
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/wcag.js
 function luminance(color) {
@@ -7681,929 +10994,1838 @@ function contrast(a4, b4) {
   let L2 = luminance(b4);
   return (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
 }
+var init_wcag = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/wcag.js"() {
+    init_converter();
+  }
+});
 
 // ../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/index.js
-var a98 = useMode(definition_default2);
-var cubehelix = useMode(definition_default3);
-var dlab = useMode(definition_default4);
-var dlch = useMode(definition_default5);
-var hsi = useMode(definition_default6);
-var hsl2 = useMode(definition_default7);
-var hsv = useMode(definition_default8);
-var hwb = useMode(definition_default9);
-var itp = useMode(definition_default10);
-var jab = useMode(definition_default11);
-var jch = useMode(definition_default12);
-var lab = useMode(definition_default13);
-var lab65 = useMode(definition_default14);
-var lch = useMode(definition_default15);
-var lch65 = useMode(definition_default16);
-var lchuv = useMode(definition_default17);
-var lrgb = useMode(definition_default18);
-var luv = useMode(definition_default19);
-var okhsl = useMode(modeOkhsl_default);
-var okhsv = useMode(modeOkhsv_default);
-var oklab = useMode(definition_default20);
-var oklch = useMode(definition_default21);
-var p32 = useMode(definition_default22);
-var prophoto = useMode(definition_default23);
-var rec2020 = useMode(definition_default24);
-var rgb2 = useMode(definition_default);
-var xyb = useMode(definition_default25);
-var xyz50 = useMode(definition_default26);
-var xyz65 = useMode(definition_default27);
-var yiq = useMode(definition_default28);
+var a98, cubehelix, dlab, dlch, hsi, hsl2, hsv, hwb, itp, jab, jch, lab, lab65, lch, lch65, lchuv, lrgb, luv, okhsl, okhsv, oklab, oklch, p32, prophoto, rec2020, rgb2, xyb, xyz50, xyz65, yiq;
+var init_src = __esm({
+  "../frontend/node_modules/.pnpm/culori@4.0.2/node_modules/culori/src/index.js"() {
+    init_definition2();
+    init_definition3();
+    init_definition4();
+    init_definition5();
+    init_definition6();
+    init_definition7();
+    init_definition8();
+    init_definition9();
+    init_definition10();
+    init_definition11();
+    init_definition12();
+    init_definition13();
+    init_definition14();
+    init_definition15();
+    init_definition16();
+    init_definition17();
+    init_definition18();
+    init_definition19();
+    init_modeOkhsl();
+    init_modeOkhsv();
+    init_definition20();
+    init_definition21();
+    init_definition22();
+    init_definition23();
+    init_definition24();
+    init_definition();
+    init_definition25();
+    init_definition26();
+    init_definition27();
+    init_definition28();
+    init_modes();
+    init_formatter();
+    init_parse2();
+    init_wcag();
+    a98 = useMode(definition_default2);
+    cubehelix = useMode(definition_default3);
+    dlab = useMode(definition_default4);
+    dlch = useMode(definition_default5);
+    hsi = useMode(definition_default6);
+    hsl2 = useMode(definition_default7);
+    hsv = useMode(definition_default8);
+    hwb = useMode(definition_default9);
+    itp = useMode(definition_default10);
+    jab = useMode(definition_default11);
+    jch = useMode(definition_default12);
+    lab = useMode(definition_default13);
+    lab65 = useMode(definition_default14);
+    lch = useMode(definition_default15);
+    lch65 = useMode(definition_default16);
+    lchuv = useMode(definition_default17);
+    lrgb = useMode(definition_default18);
+    luv = useMode(definition_default19);
+    okhsl = useMode(modeOkhsl_default);
+    okhsv = useMode(modeOkhsv_default);
+    oklab = useMode(definition_default20);
+    oklch = useMode(definition_default21);
+    p32 = useMode(definition_default22);
+    prophoto = useMode(definition_default23);
+    rec2020 = useMode(definition_default24);
+    rgb2 = useMode(definition_default);
+    xyb = useMode(definition_default25);
+    xyz50 = useMode(definition_default26);
+    xyz65 = useMode(definition_default27);
+    yiq = useMode(definition_default28);
+  }
+});
 
 // frontend/src/common/color/hex.ts
-var expandHex = (hex2) => {
-  const color = parse_default(hex2);
-  if (!color) {
-    throw new Error(`Invalid hex color: ${hex2}`);
+var expandHex, hexBlend, cssColorToHex;
+var init_hex = __esm({
+  "frontend/src/common/color/hex.ts"() {
+    init_src();
+    expandHex = (hex2) => {
+      const color = parse_default(hex2);
+      if (!color) {
+        throw new Error(`Invalid hex color: ${hex2}`);
+      }
+      const formattedColor = formatHex(color);
+      if (!formattedColor) {
+        throw new Error(`Could not format hex color: ${hex2}`);
+      }
+      return formattedColor.replace("#", "");
+    };
+    hexBlend = (c1, c22, blend = 50) => {
+      c1 = expandHex(c1);
+      c22 = expandHex(c22);
+      let color = "";
+      for (let i10 = 0; i10 <= 5; i10 += 2) {
+        const h1 = parseInt(c1.substring(i10, i10 + 2), 16);
+        const h22 = parseInt(c22.substring(i10, i10 + 2), 16);
+        const hex2 = Math.floor(h22 + (h1 - h22) * (blend / 100)).toString(16).padStart(2, "0");
+        color += hex2;
+      }
+      return `#${color}`;
+    };
+    cssColorToHex = (color) => {
+      const parsed = parse_default(color.trim());
+      return parsed && (parsed.alpha ?? 1) === 1 ? formatHex(parsed) : void 0;
+    };
   }
-  const formattedColor = formatHex(color);
-  if (!formattedColor) {
-    throw new Error(`Could not format hex color: ${hex2}`);
+});
+
+// frontend/src/common/color/compute-color.ts
+var init_compute_color = __esm({
+  "frontend/src/common/color/compute-color.ts"() {
   }
-  return formattedColor.replace("#", "");
-};
-var hexBlend = (c1, c22, blend = 50) => {
-  c1 = expandHex(c1);
-  c22 = expandHex(c22);
-  let color = "";
-  for (let i10 = 0; i10 <= 5; i10 += 2) {
-    const h1 = parseInt(c1.substring(i10, i10 + 2), 16);
-    const h22 = parseInt(c22.substring(i10, i10 + 2), 16);
-    const hex2 = Math.floor(h22 + (h1 - h22) * (blend / 100)).toString(16).padStart(2, "0");
-    color += hex2;
-  }
-  return `#${color}`;
-};
-var cssColorToHex = (color) => {
-  const parsed = parse_default(color.trim());
-  return parsed && (parsed.alpha ?? 1) === 1 ? formatHex(parsed) : void 0;
-};
+});
 
 // frontend/src/common/color/convert-color.ts
-var rgb_hex = (component) => {
-  const hex2 = Math.round(Math.min(Math.max(component, 0), 255)).toString(16);
-  return hex2.length === 1 ? `0${hex2}` : hex2;
-};
-var hex2rgb = (hex2) => {
-  hex2 = expandHex(hex2);
-  return [
-    parseInt(hex2.substring(0, 2), 16),
-    parseInt(hex2.substring(2, 4), 16),
-    parseInt(hex2.substring(4, 6), 16)
-  ];
-};
-var rgb2hex = (rgb3) => `#${rgb_hex(rgb3[0])}${rgb_hex(rgb3[1])}${rgb_hex(rgb3[2])}`;
-var Xn = 0.95047;
-var Yn = 1;
-var Zn = 1.08883;
-var t0 = 0.137931034;
-var t1 = 0.206896552;
-var t22 = 0.12841855;
-var t32 = 8856452e-9;
-var rgb_xyz = (r11) => {
-  r11 /= 255;
-  if (r11 <= 0.04045) {
-    return r11 / 12.92;
+var import_color_name, rgb_hex, hex2rgb, rgb2hex, Xn, Yn, Zn, t0, t1, t22, t32, rgb_xyz, xyz_lab, xyz_rgb, lab_xyz, rgb2xyz, rgb2lab, lab2rgb, lab2hex;
+var init_convert_color = __esm({
+  "frontend/src/common/color/convert-color.ts"() {
+    import_color_name = __toESM(require_color_name(), 1);
+    init_hex();
+    init_compute_color();
+    rgb_hex = (component) => {
+      const hex2 = Math.round(Math.min(Math.max(component, 0), 255)).toString(16);
+      return hex2.length === 1 ? `0${hex2}` : hex2;
+    };
+    hex2rgb = (hex2) => {
+      hex2 = expandHex(hex2);
+      return [
+        parseInt(hex2.substring(0, 2), 16),
+        parseInt(hex2.substring(2, 4), 16),
+        parseInt(hex2.substring(4, 6), 16)
+      ];
+    };
+    rgb2hex = (rgb3) => `#${rgb_hex(rgb3[0])}${rgb_hex(rgb3[1])}${rgb_hex(rgb3[2])}`;
+    Xn = 0.95047;
+    Yn = 1;
+    Zn = 1.08883;
+    t0 = 0.137931034;
+    t1 = 0.206896552;
+    t22 = 0.12841855;
+    t32 = 8856452e-9;
+    rgb_xyz = (r11) => {
+      r11 /= 255;
+      if (r11 <= 0.04045) {
+        return r11 / 12.92;
+      }
+      return ((r11 + 0.055) / 1.055) ** 2.4;
+    };
+    xyz_lab = (t8) => {
+      if (t8 > t32) {
+        return t8 ** (1 / 3);
+      }
+      return t8 / t22 + t0;
+    };
+    xyz_rgb = (r11) => 255 * (r11 <= 304e-5 ? 12.92 * r11 : 1.055 * r11 ** (1 / 2.4) - 0.055);
+    lab_xyz = (t8) => t8 > t1 ? t8 * t8 * t8 : t22 * (t8 - t0);
+    rgb2xyz = (rgb3) => {
+      let [r11, g3, b4] = rgb3;
+      r11 = rgb_xyz(r11);
+      g3 = rgb_xyz(g3);
+      b4 = rgb_xyz(b4);
+      const x3 = xyz_lab((0.4124564 * r11 + 0.3575761 * g3 + 0.1804375 * b4) / Xn);
+      const y4 = xyz_lab((0.2126729 * r11 + 0.7151522 * g3 + 0.072175 * b4) / Yn);
+      const z2 = xyz_lab((0.0193339 * r11 + 0.119192 * g3 + 0.9503041 * b4) / Zn);
+      return [x3, y4, z2];
+    };
+    rgb2lab = (rgb3) => {
+      const [x3, y4, z2] = rgb2xyz(rgb3);
+      const l4 = 116 * y4 - 16;
+      return [l4 < 0 ? 0 : l4, 500 * (x3 - y4), 200 * (y4 - z2)];
+    };
+    lab2rgb = (lab2) => {
+      const [l4, a4, b4] = lab2;
+      let y4 = (l4 + 16) / 116;
+      let x3 = isNaN(a4) ? y4 : y4 + a4 / 500;
+      let z2 = isNaN(b4) ? y4 : y4 - b4 / 200;
+      y4 = Yn * lab_xyz(y4);
+      x3 = Xn * lab_xyz(x3);
+      z2 = Zn * lab_xyz(z2);
+      const r11 = Math.round(xyz_rgb(3.2404542 * x3 - 1.5371385 * y4 - 0.4985314 * z2));
+      const g3 = Math.round(xyz_rgb(-0.969266 * x3 + 1.8760108 * y4 + 0.041556 * z2));
+      const b_ = Math.round(xyz_rgb(0.0556434 * x3 - 0.2040259 * y4 + 1.0572252 * z2));
+      return [r11, g3, b_];
+    };
+    lab2hex = (lab2) => {
+      const rgb3 = lab2rgb(lab2);
+      return rgb2hex(rgb3);
+    };
   }
-  return ((r11 + 0.055) / 1.055) ** 2.4;
-};
-var xyz_lab = (t8) => {
-  if (t8 > t32) {
-    return t8 ** (1 / 3);
-  }
-  return t8 / t22 + t0;
-};
-var xyz_rgb = (r11) => 255 * (r11 <= 304e-5 ? 12.92 * r11 : 1.055 * r11 ** (1 / 2.4) - 0.055);
-var lab_xyz = (t8) => t8 > t1 ? t8 * t8 * t8 : t22 * (t8 - t0);
-var rgb2xyz = (rgb3) => {
-  let [r11, g3, b4] = rgb3;
-  r11 = rgb_xyz(r11);
-  g3 = rgb_xyz(g3);
-  b4 = rgb_xyz(b4);
-  const x3 = xyz_lab((0.4124564 * r11 + 0.3575761 * g3 + 0.1804375 * b4) / Xn);
-  const y4 = xyz_lab((0.2126729 * r11 + 0.7151522 * g3 + 0.072175 * b4) / Yn);
-  const z2 = xyz_lab((0.0193339 * r11 + 0.119192 * g3 + 0.9503041 * b4) / Zn);
-  return [x3, y4, z2];
-};
-var rgb2lab = (rgb3) => {
-  const [x3, y4, z2] = rgb2xyz(rgb3);
-  const l4 = 116 * y4 - 16;
-  return [l4 < 0 ? 0 : l4, 500 * (x3 - y4), 200 * (y4 - z2)];
-};
-var lab2rgb = (lab2) => {
-  const [l4, a4, b4] = lab2;
-  let y4 = (l4 + 16) / 116;
-  let x3 = isNaN(a4) ? y4 : y4 + a4 / 500;
-  let z2 = isNaN(b4) ? y4 : y4 - b4 / 200;
-  y4 = Yn * lab_xyz(y4);
-  x3 = Xn * lab_xyz(x3);
-  z2 = Zn * lab_xyz(z2);
-  const r11 = Math.round(xyz_rgb(3.2404542 * x3 - 1.5371385 * y4 - 0.4985314 * z2));
-  const g3 = Math.round(xyz_rgb(-0.969266 * x3 + 1.8760108 * y4 + 0.041556 * z2));
-  const b_ = Math.round(xyz_rgb(0.0556434 * x3 - 0.2040259 * y4 + 1.0572252 * z2));
-  return [r11, g3, b_];
-};
-var lab2hex = (lab2) => {
-  const rgb3 = lab2rgb(lab2);
-  return rgb2hex(rgb3);
-};
+});
 
 // frontend/src/common/color/lab.ts
-var labDarken = (lab2, amount = 1) => [
-  lab2[0] - 18 * amount,
-  lab2[1],
-  lab2[2]
-];
-var labBrighten = (lab2, amount = 1) => labDarken(lab2, -amount);
+var labDarken, labBrighten;
+var init_lab = __esm({
+  "frontend/src/common/color/lab.ts"() {
+    labDarken = (lab2, amount = 1) => [
+      lab2[0] - 18 * amount,
+      lab2[1],
+      lab2[2]
+    ];
+    labBrighten = (lab2, amount = 1) => labDarken(lab2, -amount);
+  }
+});
 
 // frontend/src/common/color/palette.ts
-var MIN_LUMINANCE = 0.3;
-var MAX_LUMINANCE = 0.6;
-var normalizeLuminance = (color) => {
-  const baseOklch = oklch(color);
-  if (baseOklch === void 0) {
-    throw new Error("Invalid color provided");
-  }
-  const luminance2 = luminance(baseOklch);
-  if (luminance2 >= MIN_LUMINANCE && luminance2 <= MAX_LUMINANCE) {
-    return color;
-  }
-  const targetLuminance = luminance2 < MIN_LUMINANCE ? MIN_LUMINANCE : MAX_LUMINANCE;
-  function findLightness(lowL = 0, highL = 1, iterations = 10) {
-    if (iterations <= 0) {
-      return (lowL + highL) / 2;
-    }
-    const midL = (lowL + highL) / 2;
-    const testColor = { ...baseOklch, l: midL };
-    const testLuminance = luminance(testColor);
-    if (Math.abs(testLuminance - targetLuminance) < 0.01) {
-      return midL;
-    }
-    if (testLuminance < targetLuminance) {
-      return findLightness(midL, highL, iterations - 1);
-    }
-    return findLightness(lowL, midL, iterations - 1);
-  }
-  baseOklch.l = findLightness();
-  return formatHex(baseOklch) || color;
-};
-var generateColorPalette = (baseColor, label, steps = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95]) => {
-  const baseOklch = oklch(baseColor);
-  if (baseOklch === void 0) {
-    throw new Error("Invalid base color provided");
-  }
-  return steps.map((step) => {
-    const name = `ha-color-${label}-${String(step).padStart(2, "0")}`;
-    if (step === 50) {
-      return [name, formatHex(baseOklch)];
-    }
-    if (step < 50) {
-      const darkFactor = step / 50;
-      const darker = {
-        ...baseOklch,
-        l: baseOklch.l * darkFactor,
-        // darkening
-        c: baseOklch.c * (0.9 + 0.1 * darkFactor)
-        // Slightly adjust chroma
-      };
-      return [name, formatHex(darker)];
-    }
-    const lightFactor = (step - 50) / 45;
-    const lighter = {
-      ...baseOklch,
-      l: Math.min(1, baseOklch.l + (1 - baseOklch.l) * lightFactor),
-      // Increase lightness
-      c: baseOklch.c * Math.max(0, 1 - lightFactor * 0.7)
-      // Gradually reduce chroma
+var MIN_LUMINANCE, MAX_LUMINANCE, normalizeLuminance, generateColorPalette;
+var init_palette = __esm({
+  "frontend/src/common/color/palette.ts"() {
+    init_src();
+    MIN_LUMINANCE = 0.3;
+    MAX_LUMINANCE = 0.6;
+    normalizeLuminance = (color) => {
+      const baseOklch = oklch(color);
+      if (baseOklch === void 0) {
+        throw new Error("Invalid color provided");
+      }
+      const luminance2 = luminance(baseOklch);
+      if (luminance2 >= MIN_LUMINANCE && luminance2 <= MAX_LUMINANCE) {
+        return color;
+      }
+      const targetLuminance = luminance2 < MIN_LUMINANCE ? MIN_LUMINANCE : MAX_LUMINANCE;
+      function findLightness(lowL = 0, highL = 1, iterations = 10) {
+        if (iterations <= 0) {
+          return (lowL + highL) / 2;
+        }
+        const midL = (lowL + highL) / 2;
+        const testColor = { ...baseOklch, l: midL };
+        const testLuminance = luminance(testColor);
+        if (Math.abs(testLuminance - targetLuminance) < 0.01) {
+          return midL;
+        }
+        if (testLuminance < targetLuminance) {
+          return findLightness(midL, highL, iterations - 1);
+        }
+        return findLightness(lowL, midL, iterations - 1);
+      }
+      baseOklch.l = findLightness();
+      return formatHex(baseOklch) || color;
     };
-    return [name, formatHex(lighter)];
-  });
-};
+    generateColorPalette = (baseColor, label, steps = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95]) => {
+      const baseOklch = oklch(baseColor);
+      if (baseOklch === void 0) {
+        throw new Error("Invalid base color provided");
+      }
+      return steps.map((step) => {
+        const name = `ha-color-${label}-${String(step).padStart(2, "0")}`;
+        if (step === 50) {
+          return [name, formatHex(baseOklch)];
+        }
+        if (step < 50) {
+          const darkFactor = step / 50;
+          const darker = {
+            ...baseOklch,
+            l: baseOklch.l * darkFactor,
+            // darkening
+            c: baseOklch.c * (0.9 + 0.1 * darkFactor)
+            // Slightly adjust chroma
+          };
+          return [name, formatHex(darker)];
+        }
+        const lightFactor = (step - 50) / 45;
+        const lighter = {
+          ...baseOklch,
+          l: Math.min(1, baseOklch.l + (1 - baseOklch.l) * lightFactor),
+          // Increase lightness
+          c: baseOklch.c * Math.max(0, 1 - lightFactor * 0.7)
+          // Gradually reduce chroma
+        };
+        return [name, formatHex(lighter)];
+      });
+    };
+  }
+});
 
 // frontend/src/common/color/rgb.ts
-var rgbContrast = (color1, color2) => contrast(
-  {
-    mode: "rgb",
-    r: color1[0] / 255,
-    g: color1[1] / 255,
-    b: color1[2] / 255
-  },
-  {
-    mode: "rgb",
-    r: color2[0] / 255,
-    g: color2[1] / 255,
-    b: color2[2] / 255
+var rgbContrast;
+var init_rgb = __esm({
+  "frontend/src/common/color/rgb.ts"() {
+    init_src();
+    init_convert_color();
+    rgbContrast = (color1, color2) => contrast(
+      {
+        mode: "rgb",
+        r: color1[0] / 255,
+        g: color1[1] / 255,
+        b: color1[2] / 255
+      },
+      {
+        mode: "rgb",
+        r: color2[0] / 255,
+        g: color2[1] / 255,
+        b: color2[2] / 255
+      }
+    );
   }
-);
+});
 
 // frontend/src/common/dom/apply_themes_on_element.ts
-var PROCESSED_THEMES = {};
-var applyThemesOnElement = (element, themes, selectedTheme, themeSettings, main) => {
-  const themeToApply = selectedTheme || (main ? themes.theme : void 0);
-  const darkMode = themeSettings?.dark !== void 0 ? themeSettings.dark : themes?.darkMode || false;
-  let cacheKey = themeToApply;
-  let themeRules = {};
-  if (themeToApply && darkMode) {
-    cacheKey = `${cacheKey}__dark`;
-    themeRules = { ...darkSemanticVariables, ...darkColorVariables };
-  }
-  const isDefaultTheme = themeToApply === "default";
-  const customTheme = themeToApply && !isDefaultTheme ? themes.themes[themeToApply] : void 0;
-  const customThemeRules = customTheme ? getThemeVariables(customTheme, darkMode) : void 0;
-  const primaryColor = isDefaultTheme || customThemeRules && !themeDefinesColor(customThemeRules, "primary") ? themeSettings?.primaryColor : void 0;
-  const accentColor = isDefaultTheme || customThemeRules && !themeDefinesColor(customThemeRules, "accent") ? themeSettings?.accentColor : void 0;
-  if (primaryColor) {
-    cacheKey = `${cacheKey}__primary_${primaryColor}`;
-  }
-  if (accentColor) {
-    cacheKey = `${cacheKey}__accent_${accentColor}`;
-  }
-  themeRules = {
-    ...themeRules,
-    ...getUserColorRules(primaryColor, accentColor, isDefaultTheme && darkMode)
-  };
-  if (isDefaultTheme && element.__themes?.cacheKey === cacheKey) {
-    return;
-  }
-  const themePrimaryColor = customThemeRules?.["primary-color"] && !themeDefinesPrimaryPalette(customThemeRules) ? cssColorToHex(customThemeRules["primary-color"]) : void 0;
-  if (themePrimaryColor) {
-    themeRules = {
-      ...themeRules,
-      ...getPrimaryPaletteRules(normalizeLuminance(themePrimaryColor))
+var PROCESSED_THEMES, applyThemesOnElement, getPrimaryPaletteRules, getUserColorRules, processTheme;
+var init_apply_themes_on_element = __esm({
+  "frontend/src/common/dom/apply_themes_on_element.ts"() {
+    init_ws_themes();
+    init_color();
+    init_semantic_globals2();
+    init_theme();
+    init_convert_color();
+    init_hex();
+    init_lab();
+    init_palette();
+    init_rgb();
+    PROCESSED_THEMES = {};
+    applyThemesOnElement = (element, themes, selectedTheme, themeSettings, main) => {
+      const themeToApply = selectedTheme || (main ? themes.theme : void 0);
+      const darkMode = themeSettings?.dark !== void 0 ? themeSettings.dark : themes?.darkMode || false;
+      let cacheKey = themeToApply;
+      let themeRules = {};
+      if (themeToApply && darkMode) {
+        cacheKey = `${cacheKey}__dark`;
+        themeRules = { ...darkSemanticVariables, ...darkColorVariables };
+      }
+      const isDefaultTheme = themeToApply === "default";
+      const customTheme = themeToApply && !isDefaultTheme ? themes.themes[themeToApply] : void 0;
+      const customThemeRules = customTheme ? getThemeVariables(customTheme, darkMode) : void 0;
+      const primaryColor = isDefaultTheme || customThemeRules && !themeDefinesColor(customThemeRules, "primary") ? themeSettings?.primaryColor : void 0;
+      const accentColor = isDefaultTheme || customThemeRules && !themeDefinesColor(customThemeRules, "accent") ? themeSettings?.accentColor : void 0;
+      if (primaryColor) {
+        cacheKey = `${cacheKey}__primary_${primaryColor}`;
+      }
+      if (accentColor) {
+        cacheKey = `${cacheKey}__accent_${accentColor}`;
+      }
+      themeRules = {
+        ...themeRules,
+        ...getUserColorRules(primaryColor, accentColor, isDefaultTheme && darkMode)
+      };
+      if (isDefaultTheme && element.__themes?.cacheKey === cacheKey) {
+        return;
+      }
+      const themePrimaryColor = customThemeRules?.["primary-color"] && !themeDefinesPrimaryPalette(customThemeRules) ? cssColorToHex(customThemeRules["primary-color"]) : void 0;
+      if (themePrimaryColor) {
+        themeRules = {
+          ...themeRules,
+          ...getPrimaryPaletteRules(normalizeLuminance(themePrimaryColor))
+        };
+      }
+      if (customThemeRules) {
+        themeRules = { ...themeRules, ...customThemeRules };
+      }
+      if (!element.__themes?.keys && !Object.keys(themeRules).length) {
+        return;
+      }
+      const newTheme = Object.keys(themeRules).length && cacheKey ? PROCESSED_THEMES[cacheKey] || processTheme(cacheKey, themeRules) : void 0;
+      const styles = { ...element.__themes?.keys, ...newTheme?.styles };
+      element.__themes = { cacheKey, keys: newTheme?.keys };
+      for (const s9 in styles) {
+        if (s9 === null) {
+          element.style.removeProperty(s9);
+        } else {
+          element.style.setProperty(s9, styles[s9]);
+        }
+      }
+    };
+    getPrimaryPaletteRules = (primaryColor) => {
+      const rules = {};
+      const labPrimaryColor = rgb2lab(hex2rgb(primaryColor));
+      generateColorPalette(primaryColor, "primary").forEach(([key, color]) => {
+        rules[key] = color;
+      });
+      rules["light-primary-color"] = rgb2hex(lab2rgb(labBrighten(labPrimaryColor)));
+      rules["dark-primary-color"] = lab2hex(labDarken(labPrimaryColor));
+      rules["darker-primary-color"] = lab2hex(labDarken(labPrimaryColor, 2));
+      return rules;
+    };
+    getUserColorRules = (primaryColor, accentColor, tintHeader) => {
+      const rules = {};
+      if (primaryColor) {
+        if (tintHeader) {
+          rules["app-header-background-color"] = hexBlend(
+            primaryColor,
+            "#121212",
+            8
+          );
+        }
+        Object.assign(rules, getPrimaryPaletteRules(primaryColor));
+        rules["primary-color"] = primaryColor;
+        rules["text-primary-color"] = rgbContrast(hex2rgb(primaryColor), [33, 33, 33]) < 6 ? "#fff" : "#212121";
+        rules["text-light-primary-color"] = rgbContrast(hex2rgb(rules["light-primary-color"]), [33, 33, 33]) < 6 ? "#fff" : "#212121";
+        rules["state-icon-color"] = rules["dark-primary-color"];
+      }
+      if (accentColor) {
+        rules["accent-color"] = accentColor;
+        const rgbAccentColor = hex2rgb(accentColor);
+        rules["text-accent-color"] = rgbContrast(rgbAccentColor, [33, 33, 33]) < 6 ? "#fff" : "#212121";
+      }
+      return rules;
+    };
+    processTheme = (cacheKey, theme) => {
+      if (!theme || !Object.keys(theme).length) {
+        return void 0;
+      }
+      const combinedTheme = {
+        ...derivedStyles,
+        ...theme
+      };
+      const styles = {};
+      const keys = {};
+      for (const key of Object.keys(combinedTheme)) {
+        const prefixedKey = `--${key}`;
+        const value = String(combinedTheme[key]);
+        styles[prefixedKey] = value;
+        keys[prefixedKey] = "";
+        if (!value.startsWith("#")) {
+          continue;
+        }
+        const rgbKey = `rgb-${key}`;
+        if (combinedTheme[rgbKey] !== void 0) {
+          continue;
+        }
+        try {
+          const rgbValue = hex2rgb(value).join(",");
+          const prefixedRgbKey = `--${rgbKey}`;
+          styles[prefixedRgbKey] = rgbValue;
+          keys[prefixedRgbKey] = "";
+        } catch (_err) {
+          continue;
+        }
+      }
+      PROCESSED_THEMES[cacheKey] = { styles, keys };
+      return { styles, keys };
     };
   }
-  if (customThemeRules) {
-    themeRules = { ...themeRules, ...customThemeRules };
-  }
-  if (!element.__themes?.keys && !Object.keys(themeRules).length) {
-    return;
-  }
-  const newTheme = Object.keys(themeRules).length && cacheKey ? PROCESSED_THEMES[cacheKey] || processTheme(cacheKey, themeRules) : void 0;
-  const styles = { ...element.__themes?.keys, ...newTheme?.styles };
-  element.__themes = { cacheKey, keys: newTheme?.keys };
-  for (const s9 in styles) {
-    if (s9 === null) {
-      element.style.removeProperty(s9);
-    } else {
-      element.style.setProperty(s9, styles[s9]);
-    }
-  }
-};
-var getPrimaryPaletteRules = (primaryColor) => {
-  const rules = {};
-  const labPrimaryColor = rgb2lab(hex2rgb(primaryColor));
-  generateColorPalette(primaryColor, "primary").forEach(([key, color]) => {
-    rules[key] = color;
-  });
-  rules["light-primary-color"] = rgb2hex(lab2rgb(labBrighten(labPrimaryColor)));
-  rules["dark-primary-color"] = lab2hex(labDarken(labPrimaryColor));
-  rules["darker-primary-color"] = lab2hex(labDarken(labPrimaryColor, 2));
-  return rules;
-};
-var getUserColorRules = (primaryColor, accentColor, tintHeader) => {
-  const rules = {};
-  if (primaryColor) {
-    if (tintHeader) {
-      rules["app-header-background-color"] = hexBlend(
-        primaryColor,
-        "#121212",
-        8
-      );
-    }
-    Object.assign(rules, getPrimaryPaletteRules(primaryColor));
-    rules["primary-color"] = primaryColor;
-    rules["text-primary-color"] = rgbContrast(hex2rgb(primaryColor), [33, 33, 33]) < 6 ? "#fff" : "#212121";
-    rules["text-light-primary-color"] = rgbContrast(hex2rgb(rules["light-primary-color"]), [33, 33, 33]) < 6 ? "#fff" : "#212121";
-    rules["state-icon-color"] = rules["dark-primary-color"];
-  }
-  if (accentColor) {
-    rules["accent-color"] = accentColor;
-    const rgbAccentColor = hex2rgb(accentColor);
-    rules["text-accent-color"] = rgbContrast(rgbAccentColor, [33, 33, 33]) < 6 ? "#fff" : "#212121";
-  }
-  return rules;
-};
-var processTheme = (cacheKey, theme) => {
-  if (!theme || !Object.keys(theme).length) {
-    return void 0;
-  }
-  const combinedTheme = {
-    ...derivedStyles,
-    ...theme
-  };
-  const styles = {};
-  const keys = {};
-  for (const key of Object.keys(combinedTheme)) {
-    const prefixedKey = `--${key}`;
-    const value = String(combinedTheme[key]);
-    styles[prefixedKey] = value;
-    keys[prefixedKey] = "";
-    if (!value.startsWith("#")) {
-      continue;
-    }
-    const rgbKey = `rgb-${key}`;
-    if (combinedTheme[rgbKey] !== void 0) {
-      continue;
-    }
-    try {
-      const rgbValue = hex2rgb(value).join(",");
-      const prefixedRgbKey = `--${rgbKey}`;
-      styles[prefixedRgbKey] = rgbValue;
-      keys[prefixedRgbKey] = "";
-    } catch (_err) {
-      continue;
-    }
-  }
-  PROCESSED_THEMES[cacheKey] = { styles, keys };
-  return { styles, keys };
-};
+});
 
 // frontend/src/common/dom/stop_propagation.ts
-var stopPropagation = (ev) => ev.stopPropagation();
+var stopPropagation;
+var init_stop_propagation = __esm({
+  "frontend/src/common/dom/stop_propagation.ts"() {
+    stopPropagation = (ev) => ev.stopPropagation();
+  }
+});
 
 // frontend/src/common/entity/supports-feature.ts
-var supportsFeature = (stateObj, feature) => supportsFeatureFromAttributes(stateObj.attributes, feature);
-var supportsFeatureFromAttributes = (attributes, feature) => (
-  // eslint-disable-next-line no-bitwise
-  (attributes.supported_features & feature) !== 0
-);
+var supportsFeature, supportsFeatureFromAttributes;
+var init_supports_feature = __esm({
+  "frontend/src/common/entity/supports-feature.ts"() {
+    supportsFeature = (stateObj, feature) => supportsFeatureFromAttributes(stateObj.attributes, feature);
+    supportsFeatureFromAttributes = (attributes, feature) => (
+      // eslint-disable-next-line no-bitwise
+      (attributes.supported_features & feature) !== 0
+    );
+  }
+});
 
 // frontend/src/common/string/is_ip_address.ts
-var DEC_OCTET = "(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])";
-var IPV4 = `(?:${DEC_OCTET}\\.){3}${DEC_OCTET}`;
-var H16 = "[0-9a-fA-F]{1,4}";
-var LS32 = `(?:${H16}:${H16}|${IPV4})`;
-var IPV6 = `(?:${[
-  `(?:${H16}:){6}${LS32}`,
-  `::(?:${H16}:){5}${LS32}`,
-  `(?:${H16})?::(?:${H16}:){4}${LS32}`,
-  `(?:(?:${H16}:){0,1}${H16})?::(?:${H16}:){3}${LS32}`,
-  `(?:(?:${H16}:){0,2}${H16})?::(?:${H16}:){2}${LS32}`,
-  `(?:(?:${H16}:){0,3}${H16})?::${H16}:${LS32}`,
-  `(?:(?:${H16}:){0,4}${H16})?::${LS32}`,
-  `(?:(?:${H16}:){0,5}${H16})?::${H16}`,
-  `(?:(?:${H16}:){0,6}${H16})?::`
-].join("|")})`;
-var IPV4_PREFIX = "(?:3[0-2]|[12]?[0-9])";
-var IPV6_PREFIX = "(?:12[0-8]|1[01][0-9]|[1-9]?[0-9])";
-var IP_ADDRESS_PATTERN = `${IPV4}|${IPV6}`;
-var IP_ADDRESS_OR_NETWORK_PATTERN = `${IPV4}(?:/${IPV4_PREFIX})?|${IPV6}(?:/${IPV6_PREFIX})?`;
-var anchored = (pattern) => new RegExp(`^(?:${pattern})$`);
-var ipv4Regexp = anchored(IPV4);
-var ipv6Regexp = anchored(IPV6);
+var DEC_OCTET, IPV4, H16, LS32, IPV6, IPV4_PREFIX, IPV6_PREFIX, IP_ADDRESS_PATTERN, IP_ADDRESS_OR_NETWORK_PATTERN, anchored, ipv4Regexp, ipv6Regexp;
+var init_is_ip_address = __esm({
+  "frontend/src/common/string/is_ip_address.ts"() {
+    DEC_OCTET = "(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])";
+    IPV4 = `(?:${DEC_OCTET}\\.){3}${DEC_OCTET}`;
+    H16 = "[0-9a-fA-F]{1,4}";
+    LS32 = `(?:${H16}:${H16}|${IPV4})`;
+    IPV6 = `(?:${[
+      `(?:${H16}:){6}${LS32}`,
+      `::(?:${H16}:){5}${LS32}`,
+      `(?:${H16})?::(?:${H16}:){4}${LS32}`,
+      `(?:(?:${H16}:){0,1}${H16})?::(?:${H16}:){3}${LS32}`,
+      `(?:(?:${H16}:){0,2}${H16})?::(?:${H16}:){2}${LS32}`,
+      `(?:(?:${H16}:){0,3}${H16})?::${H16}:${LS32}`,
+      `(?:(?:${H16}:){0,4}${H16})?::${LS32}`,
+      `(?:(?:${H16}:){0,5}${H16})?::${H16}`,
+      `(?:(?:${H16}:){0,6}${H16})?::`
+    ].join("|")})`;
+    IPV4_PREFIX = "(?:3[0-2]|[12]?[0-9])";
+    IPV6_PREFIX = "(?:12[0-8]|1[01][0-9]|[1-9]?[0-9])";
+    IP_ADDRESS_PATTERN = `${IPV4}|${IPV6}`;
+    IP_ADDRESS_OR_NETWORK_PATTERN = `${IPV4}(?:/${IPV4_PREFIX})?|${IPV6}(?:/${IPV6_PREFIX})?`;
+    anchored = (pattern) => new RegExp(`^(?:${pattern})$`);
+    ipv4Regexp = anchored(IPV4);
+    ipv6Regexp = anchored(IPV6);
+  }
+});
 
 // frontend/src/common/string/compare.ts
-var collator = memoizeOne(
-  (language) => new Intl.Collator(language, { numeric: true })
-);
-var caseInsensitiveCollator = memoizeOne(
-  (language) => new Intl.Collator(language, { sensitivity: "accent", numeric: true })
-);
-var fallbackStringCompare = (a4, b4) => {
-  if (a4 < b4) {
-    return -1;
+var collator, caseInsensitiveCollator, fallbackStringCompare, stringCompare, caseInsensitiveStringCompare;
+var init_compare = __esm({
+  "frontend/src/common/string/compare.ts"() {
+    init_memoize_one_esm();
+    init_is_ip_address();
+    collator = memoizeOne(
+      (language) => new Intl.Collator(language, { numeric: true })
+    );
+    caseInsensitiveCollator = memoizeOne(
+      (language) => new Intl.Collator(language, { sensitivity: "accent", numeric: true })
+    );
+    fallbackStringCompare = (a4, b4) => {
+      if (a4 < b4) {
+        return -1;
+      }
+      if (a4 > b4) {
+        return 1;
+      }
+      return 0;
+    };
+    stringCompare = (a4, b4, language = void 0) => {
+      if (Intl?.Collator) {
+        return collator(language).compare(a4, b4);
+      }
+      return fallbackStringCompare(a4, b4);
+    };
+    caseInsensitiveStringCompare = (a4, b4, language = void 0) => {
+      if (Intl?.Collator) {
+        return caseInsensitiveCollator(language).compare(a4, b4);
+      }
+      return fallbackStringCompare(a4.toLowerCase(), b4.toLowerCase());
+    };
   }
-  if (a4 > b4) {
-    return 1;
+});
+
+// stc-empty:components/ha-card
+var init_ha_card = __esm({
+  "stc-empty:components/ha-card"() {
   }
-  return 0;
-};
-var stringCompare = (a4, b4, language = void 0) => {
-  if (Intl?.Collator) {
-    return collator(language).compare(a4, b4);
+});
+
+// stc-empty:components/ha-checkbox
+var init_ha_checkbox = __esm({
+  "stc-empty:components/ha-checkbox"() {
   }
-  return fallbackStringCompare(a4, b4);
-};
-var caseInsensitiveStringCompare = (a4, b4, language = void 0) => {
-  if (Intl?.Collator) {
-    return caseInsensitiveCollator(language).compare(a4, b4);
+});
+
+// stc-empty:components/ha-dropdown
+var init_ha_dropdown = __esm({
+  "stc-empty:components/ha-dropdown"() {
   }
-  return fallbackStringCompare(a4.toLowerCase(), b4.toLowerCase());
-};
+});
+
+// stc-empty:components/ha-dropdown-item
+var init_ha_dropdown_item = __esm({
+  "stc-empty:components/ha-dropdown-item"() {
+  }
+});
+
+// stc-empty:components/ha-icon-button
+var init_ha_icon_button = __esm({
+  "stc-empty:components/ha-icon-button"() {
+  }
+});
+
+// stc-empty:components/ha-markdown-element
+var init_ha_markdown_element = __esm({
+  "stc-empty:components/ha-markdown-element"() {
+  }
+});
+
+// stc-empty:components/ha-relative-time
+var init_ha_relative_time = __esm({
+  "stc-empty:components/ha-relative-time"() {
+  }
+});
+
+// stc-empty:components/ha-sortable
+var init_ha_sortable = __esm({
+  "stc-empty:components/ha-sortable"() {
+  }
+});
+
+// stc-empty:components/ha-svg-icon
+var init_ha_svg_icon = __esm({
+  "stc-empty:components/ha-svg-icon"() {
+  }
+});
+
+// stc-empty:components/item/ha-list-item-option
+var init_ha_list_item_option = __esm({
+  "stc-empty:components/item/ha-list-item-option"() {
+  }
+});
+
+// stc-empty:components/list/ha-list-selectable
+var init_ha_list_selectable = __esm({
+  "stc-empty:components/list/ha-list-selectable"() {
+  }
+});
+
+// stc-empty:components/input/ha-input
+var init_ha_input = __esm({
+  "stc-empty:components/input/ha-input"() {
+  }
+});
 
 // frontend/src/common/array/literal-includes.ts
-var arrayLiteralIncludes = (array) => (searchElement, fromIndex) => array.includes(searchElement, fromIndex);
+var arrayLiteralIncludes;
+var init_literal_includes = __esm({
+  "frontend/src/common/array/literal-includes.ts"() {
+    arrayLiteralIncludes = (array) => (searchElement, fromIndex) => array.includes(searchElement, fromIndex);
+  }
+});
 
 // frontend/src/data/entity/entity.ts
-var UNAVAILABLE = "unavailable";
-var UNKNOWN = "unknown";
-var OFF = "off";
-var OFF_STATES = [UNAVAILABLE, UNKNOWN, OFF];
-var isOffState = arrayLiteralIncludes(OFF_STATES);
+var UNAVAILABLE, UNKNOWN, OFF, OFF_STATES, isOffState;
+var init_entity = __esm({
+  "frontend/src/data/entity/entity.ts"() {
+    init_literal_includes();
+    UNAVAILABLE = "unavailable";
+    UNKNOWN = "unknown";
+    OFF = "off";
+    OFF_STATES = [UNAVAILABLE, UNKNOWN, OFF];
+    isOffState = arrayLiteralIncludes(OFF_STATES);
+  }
+});
 
 // frontend/src/common/entity/compute_domain.ts
-var computeDomain = (entityId) => entityId.substring(0, entityId.indexOf("."));
+var computeDomain;
+var init_compute_domain = __esm({
+  "frontend/src/common/entity/compute_domain.ts"() {
+    computeDomain = (entityId) => entityId.substring(0, entityId.indexOf("."));
+  }
+});
 
 // frontend/src/data/todo.ts
-var getTodoLists = (states, entities, formatEntityName, language, includeHidden = true) => Object.keys(states).filter(
-  (entityId) => computeDomain(entityId) === "todo" && states[entityId].state !== UNAVAILABLE && (includeHidden || entities[entityId]?.hidden !== true)
-).map((entityId) => ({
-  ...states[entityId],
-  entity_id: entityId,
-  name: formatEntityName(states[entityId])
-})).sort((a4, b4) => stringCompare(a4.name, b4.name, language));
-var subscribeItems = (connection, entity_id, callback) => connection.subscribeMessage(callback, {
-  type: "todo/item/subscribe",
-  entity_id
+var TodoSortMode, getTodoLists, subscribeItems, updateItem, createItem, deleteItems, moveItem, normalizeTodoSummary, findDuplicateTodoItems, getTodoSwipeAction;
+var init_todo = __esm({
+  "frontend/src/data/todo.ts"() {
+    init_compute_domain();
+    init_compare();
+    init_entity();
+    TodoSortMode = /* @__PURE__ */ ((TodoSortMode2) => {
+      TodoSortMode2["NONE"] = "none";
+      TodoSortMode2["ALPHA_ASC"] = "alpha_asc";
+      TodoSortMode2["ALPHA_DESC"] = "alpha_desc";
+      TodoSortMode2["DUEDATE_ASC"] = "duedate_asc";
+      TodoSortMode2["DUEDATE_DESC"] = "duedate_desc";
+      return TodoSortMode2;
+    })(TodoSortMode || {});
+    getTodoLists = (states, entities, formatEntityName, language, includeHidden = true) => Object.keys(states).filter(
+      (entityId) => computeDomain(entityId) === "todo" && states[entityId].state !== UNAVAILABLE && (includeHidden || entities[entityId]?.hidden !== true)
+    ).map((entityId) => ({
+      ...states[entityId],
+      entity_id: entityId,
+      name: formatEntityName(states[entityId])
+    })).sort((a4, b4) => stringCompare(a4.name, b4.name, language));
+    subscribeItems = (connection, entity_id, callback) => connection.subscribeMessage(callback, {
+      type: "todo/item/subscribe",
+      entity_id
+    });
+    updateItem = (callService, entity_id, item) => callService(
+      "todo",
+      "update_item",
+      {
+        item: item.uid,
+        rename: item.summary || void 0,
+        status: item.status,
+        description: item.description,
+        due_datetime: item.due?.includes("T") ? item.due : void 0,
+        due_date: item.due === void 0 || item.due?.includes("T") ? void 0 : item.due
+      },
+      { entity_id }
+    );
+    createItem = (callService, entity_id, item) => callService(
+      "todo",
+      "add_item",
+      {
+        item: item.summary,
+        description: item.description || void 0,
+        due_datetime: item.due?.includes("T") ? item.due : void 0,
+        due_date: item.due === void 0 || item.due?.includes("T") ? void 0 : item.due
+      },
+      { entity_id }
+    );
+    deleteItems = (callService, entity_id, uids) => callService(
+      "todo",
+      "remove_item",
+      {
+        item: uids
+      },
+      { entity_id }
+    );
+    moveItem = (callWS, entity_id, uid, previous_uid) => callWS({
+      type: "todo/item/move",
+      entity_id,
+      uid,
+      previous_uid
+    });
+    normalizeTodoSummary = (summary, language) => summary.trim().replace(/\s+/g, " ").toLocaleLowerCase(language);
+    findDuplicateTodoItems = (items, language) => {
+      const groups = /* @__PURE__ */ new Map();
+      for (const item of items) {
+        const key = normalizeTodoSummary(item.summary, language);
+        if (!key) {
+          continue;
+        }
+        const group = groups.get(key);
+        if (group) {
+          group.push(item);
+        } else {
+          groups.set(key, [item]);
+        }
+      }
+      const duplicates = [];
+      for (const group of groups.values()) {
+        if (group.length < 2) {
+          continue;
+        }
+        const keep = group.find((item) => item.status !== "completed" /* Completed */) ?? group[0];
+        duplicates.push(...group.filter((item) => item !== keep));
+      }
+      return duplicates;
+    };
+    getTodoSwipeAction = (status, direction, canDelete) => {
+      if (status !== "completed" /* Completed */) {
+        return "complete";
+      }
+      if (direction === "end") {
+        return "uncomplete";
+      }
+      return canDelete ? "delete" : void 0;
+    };
+  }
 });
-var updateItem = (callService, entity_id, item) => callService(
-  "todo",
-  "update_item",
-  {
-    item: item.uid,
-    rename: item.summary || void 0,
-    status: item.status,
-    description: item.description,
-    due_datetime: item.due?.includes("T") ? item.due : void 0,
-    due_date: item.due === void 0 || item.due?.includes("T") ? void 0 : item.due
-  },
-  { entity_id }
-);
-var createItem = (callService, entity_id, item) => callService(
-  "todo",
-  "add_item",
-  {
-    item: item.summary,
-    description: item.description || void 0,
-    due_datetime: item.due?.includes("T") ? item.due : void 0,
-    due_date: item.due === void 0 || item.due?.includes("T") ? void 0 : item.due
-  },
-  { entity_id }
-);
-var deleteItems = (callService, entity_id, uids) => callService(
-  "todo",
-  "remove_item",
-  {
-    item: uids
-  },
-  { entity_id }
-);
-var moveItem = (callWS, entity_id, uid, previous_uid) => callWS({
-  type: "todo/item/move",
-  entity_id,
-  uid,
-  previous_uid
-});
-var normalizeTodoSummary = (summary, language) => summary.trim().replace(/\s+/g, " ").toLocaleLowerCase(language);
-var findDuplicateTodoItems = (items, language) => {
-  const groups = /* @__PURE__ */ new Map();
-  for (const item of items) {
-    const key = normalizeTodoSummary(item.summary, language);
-    if (!key) {
-      continue;
-    }
-    const group = groups.get(key);
-    if (group) {
-      group.push(item);
-    } else {
-      groups.set(key, [item]);
-    }
-  }
-  const duplicates = [];
-  for (const group of groups.values()) {
-    if (group.length < 2) {
-      continue;
-    }
-    const keep = group.find((item) => item.status !== "completed" /* Completed */) ?? group[0];
-    duplicates.push(...group.filter((item) => item !== keep));
-  }
-  return duplicates;
-};
-var getTodoSwipeAction = (status, direction, canDelete) => {
-  if (status !== "completed" /* Completed */) {
-    return "complete";
-  }
-  if (direction === "end") {
-    return "uncomplete";
-  }
-  return canDelete ? "delete" : void 0;
-};
 
 // src/shims/show-dialog-box.ts
-var DIALOG_TAG = "dialog-box";
-var loadGenericDialog = () => (
-  // Private, but stable for years; with no items it only shows the dialog
-  loadBuiltInDialog(DIALOG_TAG, (probe) => probe._clearCompletedItems())
-);
-var plainText = (params) => [params.title, typeof params.text === "string" ? params.text : ""].filter(Boolean).join("\n\n");
-var showDialogHelper = async (element, dialogParams, extra) => {
-  try {
-    await loadGenericDialog();
-  } catch (err) {
-    console.warn("swipe-todo-card: falling back to browser dialogs", err);
-    const result = extra?.confirmation ? window.confirm(plainText(dialogParams)) : (window.alert(plainText(dialogParams)), true);
-    (result ? dialogParams.confirm : dialogParams.cancel)?.();
-    return result;
-  }
-  return new Promise((resolve) => {
-    const origCancel = dialogParams.cancel;
-    const origConfirm = dialogParams.confirm;
-    fireEvent(element, "show-dialog", {
-      dialogTag: DIALOG_TAG,
-      dialogImport: loadGenericDialog,
-      addHistory: dialogParams.addHistory,
-      dialogParams: {
-        ...dialogParams,
-        ...extra,
-        cancel: () => {
-          resolve(false);
-          origCancel?.();
-        },
-        confirm: (out) => {
-          resolve(true);
-          origConfirm?.(out);
-        }
+var DIALOG_TAG, loadGenericDialog, plainText, showDialogHelper, showAlertDialog, showConfirmationDialog;
+var init_show_dialog_box = __esm({
+  "src/shims/show-dialog-box.ts"() {
+    init_fire_event();
+    init_ha_runtime();
+    DIALOG_TAG = "dialog-box";
+    loadGenericDialog = () => (
+      // Private, but stable for years; with no items it only shows the dialog
+      loadBuiltInDialog(DIALOG_TAG, (probe) => probe._clearCompletedItems())
+    );
+    plainText = (params) => [params.title, typeof params.text === "string" ? params.text : ""].filter(Boolean).join("\n\n");
+    showDialogHelper = async (element, dialogParams, extra) => {
+      try {
+        await loadGenericDialog();
+      } catch (err) {
+        console.warn("swipe-todo-card: falling back to browser dialogs", err);
+        const result = extra?.confirmation ? window.confirm(plainText(dialogParams)) : (window.alert(plainText(dialogParams)), true);
+        (result ? dialogParams.confirm : dialogParams.cancel)?.();
+        return result;
       }
-    });
-  });
-};
-var showAlertDialog = (element, dialogParams) => showDialogHelper(element, dialogParams);
-var showConfirmationDialog = (element, dialogParams) => showDialogHelper(element, dialogParams, { confirmation: true });
+      return new Promise((resolve) => {
+        const origCancel = dialogParams.cancel;
+        const origConfirm = dialogParams.confirm;
+        fireEvent(element, "show-dialog", {
+          dialogTag: DIALOG_TAG,
+          dialogImport: loadGenericDialog,
+          addHistory: dialogParams.addHistory,
+          dialogParams: {
+            ...dialogParams,
+            ...extra,
+            cancel: () => {
+              resolve(false);
+              origCancel?.();
+            },
+            confirm: (out) => {
+              resolve(true);
+              origConfirm?.(out);
+            }
+          }
+        });
+      });
+    };
+    showAlertDialog = (element, dialogParams) => showDialogHelper(element, dialogParams);
+    showConfirmationDialog = (element, dialogParams) => showDialogHelper(element, dialogParams, { confirmation: true });
+  }
+});
 
 // src/shims/show-dialog-todo-item-editor.ts
-var DIALOG_TAG2 = "dialog-todo-item-editor";
-var loadTodoItemEditDialog = () => loadBuiltInDialog(DIALOG_TAG2, (probe) => {
-  const tap = new Event("click");
-  Object.defineProperty(tap, "currentTarget", { value: { value: "" } });
-  Object.defineProperty(tap, "composedPath", { value: () => [] });
-  probe._openItem(tap);
+var DIALOG_TAG2, loadTodoItemEditDialog, showTodoItemEditDialog;
+var init_show_dialog_todo_item_editor = __esm({
+  "src/shims/show-dialog-todo-item-editor.ts"() {
+    init_fire_event();
+    init_ha_runtime();
+    DIALOG_TAG2 = "dialog-todo-item-editor";
+    loadTodoItemEditDialog = () => loadBuiltInDialog(DIALOG_TAG2, (probe) => {
+      const tap = new Event("click");
+      Object.defineProperty(tap, "currentTarget", { value: { value: "" } });
+      Object.defineProperty(tap, "composedPath", { value: () => [] });
+      probe._openItem(tap);
+    });
+    showTodoItemEditDialog = (element, detailParams) => {
+      fireEvent(element, "show-dialog", {
+        dialogTag: DIALOG_TAG2,
+        dialogImport: loadTodoItemEditDialog,
+        dialogParams: detailParams
+      });
+    };
+  }
 });
-var showTodoItemEditDialog = (element, detailParams) => {
-  fireEvent(element, "show-dialog", {
-    dialogTag: DIALOG_TAG2,
-    dialogImport: loadTodoItemEditDialog,
-    dialogParams: detailParams
-  });
-};
 
 // frontend/src/panels/lovelace/common/find-entities.ts
-var arrayFilter = (array, conditions, maxSize) => {
-  if (!maxSize || maxSize > array.length) {
-    maxSize = array.length;
-  }
-  const filteredArray = [];
-  for (let i10 = 0; i10 < array.length && filteredArray.length < maxSize; i10++) {
-    let meetsConditions = true;
-    for (const condition of conditions) {
-      if (!condition(array[i10])) {
-        meetsConditions = false;
-        break;
+var arrayFilter, findEntities;
+var init_find_entities = __esm({
+  "frontend/src/panels/lovelace/common/find-entities.ts"() {
+    init_compute_domain();
+    arrayFilter = (array, conditions, maxSize) => {
+      if (!maxSize || maxSize > array.length) {
+        maxSize = array.length;
       }
-    }
-    if (meetsConditions) {
-      filteredArray.push(array[i10]);
-    }
-  }
-  return filteredArray;
-};
-var findEntities = (hass, maxEntities, entities, entitiesFallback, includeDomains, entityFilter) => {
-  const conditions = [];
-  if (includeDomains?.length) {
-    conditions.push((eid) => includeDomains.includes(computeDomain(eid)));
-  }
-  if (entityFilter) {
-    conditions.push(
-      (eid) => hass.states[eid] && entityFilter(hass.states[eid])
-    );
-  }
-  const entityIds = arrayFilter(entities, conditions, maxEntities);
-  if (entityIds.length < maxEntities && entitiesFallback.length) {
-    const fallbackEntityIds = findEntities(
-      hass,
-      maxEntities - entityIds.length,
-      entitiesFallback,
-      [],
-      includeDomains,
-      entityFilter
-    );
-    entityIds.push(...fallbackEntityIds);
-  }
-  return entityIds;
-};
-
-// src/shims/hui-warning.ts
-var createEntityNotFoundWarning = (localize, config) => config.state !== STATE_NOT_RUNNING ? localize("ui.card.common.entity_not_found") : localize("ui.panel.lovelace.warning.starting");
-
-// frontend/src/panels/lovelace/cards/hui-todo-list-card.ts
-var ITEM_TAP_ACTION_EDIT = "edit";
-var ITEM_TAP_ACTION_TOGGLE = "toggle";
-var SWIPE_START_THRESHOLD = 10;
-var SWIPE_MIN_TRIGGER_DISTANCE = 72;
-var SWIPE_MAX_TRIGGER_DISTANCE = 200;
-var SWIPE_TRIGGER_RATIO = 0.3;
-var SWIPE_EDGE_ZONE = 24;
-var REORDER_HOLD_DURATION = 1e3;
-var REORDER_OPTIONS = {
-  delay: REORDER_HOLD_DURATION,
-  delayOnTouchOnly: false,
-  touchStartThreshold: SWIPE_START_THRESHOLD,
-  // Native mouse dragging does not reliably cross the list item's shadow root.
-  forceFallback: true,
-  supportPointer: false,
-  filter: "ha-checkbox, ha-icon-button, a, button, input",
-  preventOnFilter: false,
-  onMove: ({ related }) => related.classList.contains("draggable")
-};
-var SWIPE_RELEASE_DURATION = 150;
-var ITEM_MOVE_DURATION = 250;
-var REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
-var CURVED_MOVE_STEPS = 24;
-var curvedMoveFrames = ({ frames, animatingProperties }, startX) => {
-  if (!frames?.some((frame) => frame.zIndex !== void 0)) {
-    return frames;
-  }
-  const { transform: _transform, ...base } = frames[0];
-  const startY = Number(animatingProperties?.top ?? 0);
-  return Array.from({ length: CURVED_MOVE_STEPS + 1 }, (_2, i10) => {
-    const t8 = i10 / CURVED_MOVE_STEPS;
-    return {
-      ...base,
-      opacity: 1,
-      transform: `translate(${startX * (1 - t8 * t8)}px, ${startY * (1 - t8) * (1 - t8)}px)`
+      const filteredArray = [];
+      for (let i10 = 0; i10 < array.length && filteredArray.length < maxSize; i10++) {
+        let meetsConditions = true;
+        for (const condition of conditions) {
+          if (!condition(array[i10])) {
+            meetsConditions = false;
+            break;
+          }
+        }
+        if (meetsConditions) {
+          filteredArray.push(array[i10]);
+        }
+      }
+      return filteredArray;
     };
-  });
-};
-var SWIPE_ACTION_ICONS = {
-  complete: mdiCheck,
-  uncomplete: mdiCheckboxBlankOutline,
-  delete: mdiDelete
-};
-var HuiTodoListCard = class extends i7 {
-  constructor() {
-    super(...arguments);
-    this._reordering = false;
-    // Read on every measurement, unlike the per-render `disabled` option, so the
-    // move animation is already active in the update that ends a swipe
-    this._moveAnimation = new t4(this, {
-      defaultOptions: {
-        keyframeOptions: {
-          duration: ITEM_MOVE_DURATION,
-          easing: "ease-in-out"
-        }
+    findEntities = (hass, maxEntities, entities, entitiesFallback, includeDomains, entityFilter) => {
+      const conditions = [];
+      if (includeDomains?.length) {
+        conditions.push((eid) => includeDomains.includes(computeDomain(eid)));
       }
-    });
-    this._suppressNextTap = false;
-    // Horizontal offset at which the swipe released the moved item
-    this._movedItemOffset = 0;
-    this._movedItemFrames = (animation) => curvedMoveFrames(animation, this._movedItemOffset);
-    this._getCheckedItems = memoizeOne(
-      (items, sort, due_date_period, _memoTime) => items ? this._sortItems(
-        this._filterItems(
-          items,
-          ["completed" /* Completed */],
-          due_date_period
-        ),
-        sort
-      ) : []
-    );
-    this._getUncheckedItems = memoizeOne(
-      (items, sort, due_date_period, _memoTime) => items ? this._sortItems(
-        this._filterItems(
-          items,
-          ["needs_action" /* NeedsAction */],
-          due_date_period
-        ),
-        sort
-      ) : []
-    );
-    this._getItemsWithoutStatus = memoizeOne(
-      (items, sort, due_date_period, _memoTime) => items ? this._sortItems(
-        this._filterItems(items, [null], due_date_period),
-        sort
-      ) : []
-    );
-    this._getDuplicateItems = memoizeOne(
-      (items, language) => items ? findDuplicateTodoItems(items, language) : []
-    );
-  }
-  static async getConfigElement() {
-    await Promise.resolve().then(() => (init_hui_todo_list_editor(), hui_todo_list_editor_exports));
-    return document.createElement("hui-todo-list-card-editor");
-  }
-  static getStubConfig(hass, entities, entitiesFallback) {
-    const includeDomains = ["todo"];
-    const maxEntities = 1;
-    const foundEntities = findEntities(
-      hass,
-      maxEntities,
-      entities,
-      entitiesFallback,
-      includeDomains
-    );
-    return { type: "todo-list", entity: foundEntities[0] || "" };
-  }
-  connectedCallback() {
-    super.connectedCallback();
-    if (this.hasUpdated) {
-      this._subscribeItems();
-    }
-    this._setRefreshTimer();
-  }
-  disconnectedCallback() {
-    super.disconnectedCallback();
-    this._unsubItems?.then((unsub) => unsub());
-    this._unsubItems = void 0;
-    this._clearRefreshTimer();
-    this._reordering = false;
-    this._resetSwipe();
-    this._suppressNextTap = false;
-    clearTimeout(this._swipeReleaseTimeout);
-    this._swipeIndicator = void 0;
-  }
-  getCardSize() {
-    return (this._config ? this._config.title ? 2 : 0 : 0) + 3;
-  }
-  setConfig(config) {
-    this.checkConfig(config);
-    this._config = config;
-    this._entityId = config.entity;
-  }
-  checkConfig(config) {
-    if (!config.entity || config.entity.split(".")[0] !== "todo") {
-      throw new Error("Specify an entity from within the todo domain");
-    }
-  }
-  getEntityId() {
-    return void 0;
-  }
-  _sortItems(items, sort) {
-    if (sort === "alpha_asc" /* ALPHA_ASC */ || sort === "alpha_desc" /* ALPHA_DESC */) {
-      const sortOrder = sort === "alpha_asc" /* ALPHA_ASC */ ? 1 : -1;
-      return items.sort(
-        (a4, b4) => sortOrder * caseInsensitiveStringCompare(
-          a4.summary,
-          b4.summary,
-          this._i18n?.locale.language
-        )
-      );
-    }
-    if (sort === "duedate_asc" /* DUEDATE_ASC */ || sort === "duedate_desc" /* DUEDATE_DESC */) {
-      const sortOrder = sort === "duedate_asc" /* DUEDATE_ASC */ ? 1 : -1;
-      return items.sort((a4, b4) => {
-        const aDue = this._getDueDate(a4) ?? Infinity;
-        const bDue = this._getDueDate(b4) ?? Infinity;
-        if (aDue === bDue) {
-          return 0;
-        }
-        return aDue < bDue ? -sortOrder : sortOrder;
-      });
-    }
-    return items;
-  }
-  _filterItems(items, status, period) {
-    const endDate = period && period.calendar && period.calendar.period ? this._addPeriod(/* @__PURE__ */ new Date(), period.calendar) : void 0;
-    return items.filter((item) => {
-      if (!status.includes(item.status || null)) {
-        return false;
-      }
-      if (!endDate) {
-        return true;
-      }
-      const dueDate = this._getDueDate(item);
-      return dueDate && dueDate <= endDate;
-    });
-  }
-  _addPeriod(date, calendar) {
-    const locale = this._i18n.locale;
-    const config = this._hassConfig;
-    const offset = calendar.offset || 0;
-    switch (calendar.period) {
-      case "day":
-        return addDays(calcDate(date, endOfDay, locale, config), offset);
-      case "week": {
-        const weekStartsOn = firstWeekdayIndex(locale);
-        return addWeeks(
-          calcDate(date, endOfWeek, locale, config, {
-            weekStartsOn
-          }),
-          offset
+      if (entityFilter) {
+        conditions.push(
+          (eid) => hass.states[eid] && entityFilter(hass.states[eid])
         );
       }
-      case "month":
-        return addMonths(calcDate(date, endOfMonth, locale, config), offset);
-      case "year":
-        return addYears(calcDate(date, endOfYear, locale, config), offset);
-      default:
-        return void 0;
+      const entityIds = arrayFilter(entities, conditions, maxEntities);
+      if (entityIds.length < maxEntities && entitiesFallback.length) {
+        const fallbackEntityIds = findEntities(
+          hass,
+          maxEntities - entityIds.length,
+          entitiesFallback,
+          [],
+          includeDomains,
+          entityFilter
+        );
+        entityIds.push(...fallbackEntityIds);
+      }
+      return entityIds;
+    };
+  }
+});
+
+// src/shims/hui-warning.ts
+var createEntityNotFoundWarning;
+var init_hui_warning = __esm({
+  "src/shims/hui-warning.ts"() {
+    init_dist2();
+    createEntityNotFoundWarning = (localize, config) => config.state !== STATE_NOT_RUNNING ? localize("ui.card.common.entity_not_found") : localize("ui.panel.lovelace.warning.starting");
+  }
+});
+
+// ../frontend/node_modules/.pnpm/superstruct@2.0.2/node_modules/superstruct/dist/index.mjs
+function isIterable(x3) {
+  return isObject(x3) && typeof x3[Symbol.iterator] === "function";
+}
+function isObject(x3) {
+  return typeof x3 === "object" && x3 != null;
+}
+function isNonArrayObject(x3) {
+  return isObject(x3) && !Array.isArray(x3);
+}
+function print(value) {
+  if (typeof value === "symbol") {
+    return value.toString();
+  }
+  return typeof value === "string" ? JSON.stringify(value) : `${value}`;
+}
+function shiftIterator(input) {
+  const { done, value } = input.next();
+  return done ? void 0 : value;
+}
+function toFailure(result, context, struct, value) {
+  if (result === true) {
+    return;
+  } else if (result === false) {
+    result = {};
+  } else if (typeof result === "string") {
+    result = { message: result };
+  }
+  const { path, branch } = context;
+  const { type: type2 } = struct;
+  const { refinement, message = `Expected a value of type \`${type2}\`${refinement ? ` with refinement \`${refinement}\`` : ""}, but received: \`${print(value)}\`` } = result;
+  return {
+    value,
+    type: type2,
+    refinement,
+    key: path[path.length - 1],
+    path,
+    branch,
+    ...result,
+    message
+  };
+}
+function* toFailures(result, context, struct, value) {
+  if (!isIterable(result)) {
+    result = [result];
+  }
+  for (const r11 of result) {
+    const failure = toFailure(r11, context, struct, value);
+    if (failure) {
+      yield failure;
     }
   }
-  _setRefreshTimer() {
-    this._clearRefreshTimer();
-    if (!this._i18n || !this._hassConfig) {
-      return;
-    }
-    const nowDate = /* @__PURE__ */ new Date();
-    const now = nowDate.getTime();
-    let refreshAt = calcDate(
-      nowDate,
-      endOfDay,
-      this._i18n.locale,
-      this._hassConfig
-    ).getTime();
-    const browserMidnight = endOfDay(nowDate).getTime();
-    if (browserMidnight < refreshAt) {
-      refreshAt = browserMidnight;
-    }
-    for (const item of this._items ?? []) {
-      const due = this._getDueDate(item)?.getTime();
-      if (due !== void 0 && due > now && due < refreshAt) {
-        refreshAt = due;
+}
+function* run(value, struct, options = {}) {
+  const { path = [], branch = [value], coerce = false, mask: mask2 = false } = options;
+  const ctx = { path, branch, mask: mask2 };
+  if (coerce) {
+    value = struct.coercer(value, ctx);
+  }
+  let status = "valid";
+  for (const failure of struct.validator(value, ctx)) {
+    failure.explanation = options.message;
+    status = "not_valid";
+    yield [failure, void 0];
+  }
+  for (let [k5, v4, s9] of struct.entries(value, ctx)) {
+    const ts = run(v4, s9, {
+      path: k5 === void 0 ? path : [...path, k5],
+      branch: k5 === void 0 ? branch : [...branch, v4],
+      coerce,
+      mask: mask2,
+      message: options.message
+    });
+    for (const t8 of ts) {
+      if (t8[0]) {
+        status = t8[0].refinement != null ? "not_refined" : "not_valid";
+        yield [t8[0], void 0];
+      } else if (coerce) {
+        v4 = t8[1];
+        if (k5 === void 0) {
+          value = v4;
+        } else if (value instanceof Map) {
+          value.set(k5, v4);
+        } else if (value instanceof Set) {
+          value.add(v4);
+        } else if (isObject(value)) {
+          if (v4 !== void 0 || k5 in value)
+            value[k5] = v4;
+        }
       }
     }
-    this._refreshTimer = window.setTimeout(
-      () => {
-        this._refreshTimer = void 0;
-        this.requestUpdate();
-      },
-      refreshAt - now + 1e3
+  }
+  if (status !== "not_valid") {
+    for (const failure of struct.refiner(value, ctx)) {
+      failure.explanation = options.message;
+      status = "not_refined";
+      yield [failure, void 0];
+    }
+  }
+  if (status === "valid") {
+    yield [void 0, value];
+  }
+}
+function assert(value, struct, message) {
+  const result = validate(value, struct, { message });
+  if (result[0]) {
+    throw result[0];
+  }
+}
+function create(value, struct, message) {
+  const result = validate(value, struct, { coerce: true, message });
+  if (result[0]) {
+    throw result[0];
+  } else {
+    return result[1];
+  }
+}
+function mask(value, struct, message) {
+  const result = validate(value, struct, { coerce: true, mask: true, message });
+  if (result[0]) {
+    throw result[0];
+  } else {
+    return result[1];
+  }
+}
+function is(value, struct) {
+  const result = validate(value, struct);
+  return !result[0];
+}
+function validate(value, struct, options = {}) {
+  const tuples = run(value, struct, options);
+  const tuple = shiftIterator(tuples);
+  if (tuple[0]) {
+    const error = new StructError(tuple[0], function* () {
+      for (const t8 of tuples) {
+        if (t8[0]) {
+          yield t8[0];
+        }
+      }
+    });
+    return [error, void 0];
+  } else {
+    const v4 = tuple[1];
+    return [void 0, v4];
+  }
+}
+function assign(...Structs) {
+  const isType = Structs[0].type === "type";
+  const schemas = Structs.map((s9) => s9.schema);
+  const schema = Object.assign({}, ...schemas);
+  return isType ? type(schema) : object(schema);
+}
+function define(name, validator) {
+  return new Struct({ type: name, schema: null, validator });
+}
+function any() {
+  return define("any", () => true);
+}
+function boolean() {
+  return define("boolean", (value) => {
+    return typeof value === "boolean";
+  });
+}
+function never() {
+  return define("never", () => false);
+}
+function object(schema) {
+  const knowns = schema ? Object.keys(schema) : [];
+  const Never = never();
+  return new Struct({
+    type: "object",
+    schema: schema ? schema : null,
+    *entries(value) {
+      if (schema && isObject(value)) {
+        const unknowns = new Set(Object.keys(value));
+        for (const key of knowns) {
+          unknowns.delete(key);
+          yield [key, value[key], schema[key]];
+        }
+        for (const key of unknowns) {
+          yield [key, value[key], Never];
+        }
+      }
+    },
+    validator(value) {
+      return isNonArrayObject(value) || `Expected an object, but received: ${print(value)}`;
+    },
+    coercer(value, ctx) {
+      if (!isNonArrayObject(value)) {
+        return value;
+      }
+      const coerced = { ...value };
+      if (ctx.mask && schema) {
+        for (const key in coerced) {
+          if (schema[key] === void 0) {
+            delete coerced[key];
+          }
+        }
+      }
+      return coerced;
+    }
+  });
+}
+function optional(struct) {
+  return new Struct({
+    ...struct,
+    validator: (value, ctx) => value === void 0 || struct.validator(value, ctx),
+    refiner: (value, ctx) => value === void 0 || struct.refiner(value, ctx)
+  });
+}
+function string() {
+  return define("string", (value) => {
+    return typeof value === "string" || `Expected a string, but received: ${print(value)}`;
+  });
+}
+function type(schema) {
+  const keys = Object.keys(schema);
+  return new Struct({
+    type: "type",
+    schema,
+    *entries(value) {
+      if (isObject(value)) {
+        for (const k5 of keys) {
+          yield [k5, value[k5], schema[k5]];
+        }
+      }
+    },
+    validator(value) {
+      return isNonArrayObject(value) || `Expected an object, but received: ${print(value)}`;
+    },
+    coercer(value) {
+      return isNonArrayObject(value) ? { ...value } : value;
+    }
+  });
+}
+var StructError, Struct;
+var init_dist3 = __esm({
+  "../frontend/node_modules/.pnpm/superstruct@2.0.2/node_modules/superstruct/dist/index.mjs"() {
+    StructError = class extends TypeError {
+      constructor(failure, failures) {
+        let cached;
+        const { message, explanation, ...rest } = failure;
+        const { path } = failure;
+        const msg = path.length === 0 ? message : `At path: ${path.join(".")} -- ${message}`;
+        super(explanation ?? msg);
+        if (explanation != null)
+          this.cause = msg;
+        Object.assign(this, rest);
+        this.name = this.constructor.name;
+        this.failures = () => {
+          return cached ?? (cached = [failure, ...failures()]);
+        };
+      }
+    };
+    Struct = class {
+      constructor(props) {
+        const { type: type2, schema, validator, refiner, coercer = (value) => value, entries = function* () {
+        } } = props;
+        this.type = type2;
+        this.schema = schema;
+        this.entries = entries;
+        this.coercer = coercer;
+        if (validator) {
+          this.validator = (value, context) => {
+            const result = validator(value, context);
+            return toFailures(result, context, this, value);
+          };
+        } else {
+          this.validator = () => [];
+        }
+        if (refiner) {
+          this.refiner = (value, context) => {
+            const result = refiner(value, context);
+            return toFailures(result, context, this, value);
+          };
+        } else {
+          this.refiner = () => [];
+        }
+      }
+      /**
+       * Assert that a value passes the struct's validation, throwing if it doesn't.
+       */
+      assert(value, message) {
+        return assert(value, this, message);
+      }
+      /**
+       * Create a value with the struct's coercion logic, then validate it.
+       */
+      create(value, message) {
+        return create(value, this, message);
+      }
+      /**
+       * Check if a value passes the struct's validation.
+       */
+      is(value) {
+        return is(value, this);
+      }
+      /**
+       * Mask a value, coercing and validating it, but returning only the subset of
+       * properties defined by the struct's schema. Masking applies recursively to
+       * props of `object` structs only.
+       */
+      mask(value, message) {
+        return mask(value, this, message);
+      }
+      /**
+       * Validate a value with the struct's validation logic, returning a tuple
+       * representing the result.
+       *
+       * You may optionally pass `true` for the `coerce` argument to coerce
+       * the value before attempting to validate it. If you do, the result will
+       * contain the coerced result when successful. Also, `mask` will turn on
+       * masking of the unknown `object` props recursively if passed.
+       */
+      validate(value, options = {}) {
+        return validate(value, this, options);
+      }
+    };
+  }
+});
+
+// frontend/src/common/config/is_component_loaded.ts
+var isComponentLoaded;
+var init_is_component_loaded = __esm({
+  "frontend/src/common/config/is_component_loaded.ts"() {
+    isComponentLoaded = (hassConfig, component) => hassConfig && hassConfig.components.includes(component);
+  }
+});
+
+// stc-empty:components/ha-alert
+var init_ha_alert = __esm({
+  "stc-empty:components/ha-alert"() {
+  }
+});
+
+// stc-empty:components/ha-form/ha-form
+var init_ha_form = __esm({
+  "stc-empty:components/ha-form/ha-form"() {
+  }
+});
+
+// frontend/src/panels/lovelace/editor/structs/base-card-struct.ts
+var baseLovelaceCardConfig;
+var init_base_card_struct = __esm({
+  "frontend/src/panels/lovelace/editor/structs/base-card-struct.ts"() {
+    init_dist3();
+    baseLovelaceCardConfig = object({
+      type: string(),
+      view_layout: any(),
+      layout_options: any(),
+      grid_options: any(),
+      visibility: any(),
+      disabled: optional(boolean())
+    });
+  }
+});
+
+// frontend/src/panels/lovelace/editor/config-elements/config-elements-style.ts
+var configElementStyle;
+var init_config_elements_style = __esm({
+  "frontend/src/panels/lovelace/editor/config-elements/config-elements-style.ts"() {
+    init_lit();
+    configElementStyle = i5`
+  .card-config {
+    /* Cancels overlapping Margins for HAForm + Card Config options */
+    overflow: auto;
+  }
+  ha-switch {
+    padding: 16px 6px;
+  }
+  .side-by-side {
+    display: flex;
+    align-items: flex-end;
+  }
+  .side-by-side > * {
+    flex: 1;
+    padding-right: 8px;
+    padding-inline-end: 8px;
+    padding-inline-start: initial;
+  }
+  .side-by-side > *:last-child {
+    flex: 1;
+    padding-right: 0;
+    padding-inline-end: 0;
+    padding-inline-start: initial;
+  }
+  .suffix {
+    margin: 0 8px;
+  }
+  hui-action-editor,
+  ha-select,
+  ha-input,
+  ha-icon-picker {
+    margin-top: 8px;
+    display: block;
+  }
+  ha-expansion-panel {
+    display: block;
+    --expansion-panel-content-padding: 0;
+    border-radius: var(--ha-border-radius-md);
+    --ha-card-border-radius: var(--ha-border-radius-md);
+  }
+  ha-expansion-panel .content {
+    padding: 12px;
+  }
+  ha-expansion-panel > *[slot="header"] {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  ha-expansion-panel ha-svg-icon {
+    color: var(--secondary-text-color);
+  }
+`;
+  }
+});
+
+// frontend/src/panels/lovelace/editor/config-elements/hui-todo-list-editor.ts
+var hui_todo_list_editor_exports = {};
+__export(hui_todo_list_editor_exports, {
+  HuiTodoListEditor: () => HuiTodoListEditor
+});
+var ITEM_TAP_ACTIONS, cardConfigStruct, HuiTodoListEditor;
+var init_hui_todo_list_editor = __esm({
+  "frontend/src/panels/lovelace/editor/config-elements/hui-todo-list-editor.ts"() {
+    init_lit();
+    init_decorators();
+    init_memoize_one_esm();
+    init_dist3();
+    init_mdi();
+    init_hui_todo_list_card();
+    init_is_component_loaded();
+    init_fire_event();
+    init_ha_alert();
+    init_ha_form();
+    init_base_card_struct();
+    init_config_elements_style();
+    init_todo();
+    init_supports_feature();
+    ITEM_TAP_ACTIONS = [ITEM_TAP_ACTION_EDIT, ITEM_TAP_ACTION_TOGGLE];
+    cardConfigStruct = assign(
+      baseLovelaceCardConfig,
+      object({
+        title: optional(string()),
+        theme: optional(string()),
+        entity: optional(string()),
+        hide_completed: optional(boolean()),
+        hide_create: optional(boolean()),
+        hide_section_headers: optional(boolean()),
+        display_order: optional(string()),
+        item_tap_action: optional(string()),
+        swipe_actions: optional(boolean()),
+        due_date_period: optional(object())
+      })
     );
-  }
-  _clearRefreshTimer() {
-    if (this._refreshTimer === void 0) {
-      return;
-    }
-    window.clearTimeout(this._refreshTimer);
-    this._refreshTimer = void 0;
-  }
-  willUpdate(changedProperties) {
-    if (!this.hasUpdated) {
-      if (!this._entityId) {
-        this._entityId = this.getEntityId();
+    HuiTodoListEditor = class extends i7 {
+      constructor() {
+        super(...arguments);
+        this._schema = memoizeOne(
+          (localize, supportsManualSort) => [
+            { name: "title", selector: { text: {} } },
+            {
+              name: "entity",
+              selector: {
+                entity: { domain: "todo" }
+              }
+            },
+            { name: "theme", selector: { theme: {} } },
+            { name: "hide_completed", selector: { boolean: {} } },
+            { name: "hide_create", selector: { boolean: {} } },
+            { name: "hide_section_headers", selector: { boolean: {} } },
+            {
+              name: "display_order",
+              selector: {
+                select: {
+                  options: Object.values(TodoSortMode).map((sort) => ({
+                    value: sort,
+                    label: localize(
+                      `ui.panel.lovelace.editor.card.todo-list.sort_modes.${sort === "none" /* NONE */ && supportsManualSort ? "manual" : sort}`
+                    )
+                  }))
+                }
+              }
+            },
+            {
+              name: "due_date_period",
+              selector: {
+                period: {
+                  options: [
+                    "today",
+                    "tomorrow",
+                    "this_week",
+                    "next_week",
+                    "this_month",
+                    "next_month",
+                    "next_7d",
+                    "next_30d",
+                    "none"
+                  ]
+                }
+              }
+            },
+            {
+              name: "interactions",
+              type: "expandable",
+              flatten: true,
+              iconPath: mdiGestureTap,
+              schema: [
+                {
+                  name: "item_tap_action",
+                  required: true,
+                  selector: {
+                    select: {
+                      mode: "dropdown",
+                      options: Object.values(ITEM_TAP_ACTIONS).map((action) => ({
+                        value: action,
+                        label: localize(
+                          `ui.panel.lovelace.editor.card.todo-list.actions.${action}`
+                        )
+                      }))
+                    }
+                  }
+                },
+                { name: "swipe_actions", selector: { boolean: {} } }
+              ]
+            }
+          ]
+        );
+        this._data = memoizeOne((config) => ({
+          display_order: "none",
+          item_tap_action: "edit",
+          ...config
+        }));
+        this._computeLabelCallback = (schema) => {
+          switch (schema.name) {
+            case "theme":
+              return `${this.hass.localize(
+                "ui.panel.lovelace.editor.card.generic.theme"
+              )} (${this.hass.localize(
+                "ui.panel.lovelace.editor.card.config.optional"
+              )})`;
+            case "hide_completed":
+            case "hide_create":
+            case "hide_section_headers":
+            case "display_order":
+            case "item_tap_action":
+            case "swipe_actions":
+            case "due_date_period":
+              return this.hass.localize(
+                `ui.panel.lovelace.editor.card.todo-list.${schema.name}`
+              );
+            default:
+              return this.hass.localize(
+                `ui.panel.lovelace.editor.card.generic.${schema.name}`
+              );
+          }
+        };
+        this._computeHelperCallback = (schema) => {
+          switch (schema.name) {
+            case "hide_section_headers":
+            case "due_date_period":
+            case "swipe_actions":
+              return this.hass.localize(
+                `ui.panel.lovelace.editor.card.todo-list.${schema.name}_helper`
+              );
+            default:
+              return void 0;
+          }
+        };
       }
-      this._subscribeItems();
-    } else if (changedProperties.has("_entityId") || !this._items) {
-      this._items = void 0;
-      this._subscribeItems();
-    }
-    if (!this._refreshTimer || changedProperties.has("_items")) {
-      this._setRefreshTimer();
-    }
+      setConfig(config) {
+        assert(config, cardConfigStruct);
+        this._config = config;
+      }
+      render() {
+        if (!this.hass || !this._config) {
+          return A;
+        }
+        return b`
+        ${!isComponentLoaded(this.hass.config, "todo") ? b`
+                <ha-alert alert-type="error">
+                  ${this.hass.localize(
+          "ui.panel.lovelace.editor.card.shopping-list.integration_not_loaded"
+        )}
+                </ha-alert>
+              ` : ""}
+        <ha-form
+          .hass=${this.hass}
+          .data=${this._data(this._config)}
+          .schema=${this._schema(this.hass.localize, this._todoListSupportsFeature(8 /* MOVE_TODO_ITEM */))}
+          .computeLabel=${this._computeLabelCallback}
+          .computeHelper=${this._computeHelperCallback}
+          @value-changed=${this._valueChanged}
+        ></ha-form>
+      </div>
+    `;
+      }
+      _valueChanged(ev) {
+        const config = { ...ev.detail.value };
+        if (config.item_tap_action === ITEM_TAP_ACTION_EDIT) {
+          delete config.item_tap_action;
+        }
+        fireEvent(this, "config-changed", { config });
+      }
+      _todoListSupportsFeature(feature) {
+        const entityStateObj = this._config?.entity ? this.hass.states[this._config?.entity] : void 0;
+        return !!entityStateObj && supportsFeature(entityStateObj, feature);
+      }
+      static get styles() {
+        return configElementStyle;
+      }
+    };
+    __decorateClass([
+      n6({ attribute: false })
+    ], HuiTodoListEditor.prototype, "hass", 2);
+    __decorateClass([
+      r9()
+    ], HuiTodoListEditor.prototype, "_config", 2);
   }
-  updated(changedProps) {
-    super.updated(changedProps);
-    this._movedItemId = void 0;
-    if (!this._config || !this._themes) {
-      return;
-    }
-    const oldConfig = changedProps.get("_config");
-    if (changedProps.has("_themes") || changedProps.has("_config") && oldConfig?.theme !== this._config.theme) {
-      applyThemesOnElement(this, this._themes, this._config.theme);
-    }
-  }
-  render() {
-    if (!this._config || !this._i18n || !this._entityId) {
-      return A;
-    }
-    const stateObj = this._stateObj;
-    if (!stateObj) {
-      return b`
+});
+
+// frontend/src/panels/lovelace/cards/hui-todo-list-card.ts
+var ITEM_TAP_ACTION_EDIT, ITEM_TAP_ACTION_TOGGLE, SWIPE_START_THRESHOLD, SWIPE_MIN_TRIGGER_DISTANCE, SWIPE_MAX_TRIGGER_DISTANCE, SWIPE_TRIGGER_RATIO, SWIPE_EDGE_ZONE, REORDER_HOLD_DURATION, REORDER_OPTIONS, SWIPE_RELEASE_DURATION, ITEM_MOVE_DURATION, REDUCED_MOTION, CURVED_MOVE_STEPS, curvedMoveFrames, SWIPE_ACTION_ICONS, HuiTodoListCard;
+var init_hui_todo_list_card = __esm({
+  "frontend/src/panels/lovelace/cards/hui-todo-list-card.ts"() {
+    init_mdi();
+    init_date_fns();
+    init_motion();
+    init_lit();
+    init_decorators();
+    init_class_map2();
+    init_repeat2();
+    init_style_map2();
+    init_memoize_one_esm();
+    init_calc_date();
+    init_first_weekday();
+    init_consume2();
+    init_consume_context_entry();
+    init_transform();
+    init_apply_themes_on_element();
+    init_stop_propagation();
+    init_supports_feature();
+    init_compare();
+    init_ha_card();
+    init_ha_checkbox();
+    init_ha_dropdown();
+    init_ha_dropdown_item();
+    init_ha_icon_button();
+    init_ha_markdown_element();
+    init_ha_relative_time();
+    init_ha_sortable();
+    init_ha_svg_icon();
+    init_ha_list_item_option();
+    init_ha_list_selectable();
+    init_ha_input();
+    init_context2();
+    init_entity();
+    init_todo();
+    init_show_dialog_box();
+    init_show_dialog_todo_item_editor();
+    init_find_entities();
+    init_hui_warning();
+    ITEM_TAP_ACTION_EDIT = "edit";
+    ITEM_TAP_ACTION_TOGGLE = "toggle";
+    SWIPE_START_THRESHOLD = 10;
+    SWIPE_MIN_TRIGGER_DISTANCE = 72;
+    SWIPE_MAX_TRIGGER_DISTANCE = 200;
+    SWIPE_TRIGGER_RATIO = 0.3;
+    SWIPE_EDGE_ZONE = 24;
+    REORDER_HOLD_DURATION = 1e3;
+    REORDER_OPTIONS = {
+      delay: REORDER_HOLD_DURATION,
+      delayOnTouchOnly: false,
+      touchStartThreshold: SWIPE_START_THRESHOLD,
+      // Native mouse dragging does not reliably cross the list item's shadow root.
+      forceFallback: true,
+      supportPointer: false,
+      filter: "ha-checkbox, ha-icon-button, a, button, input",
+      preventOnFilter: false,
+      onMove: ({ related }) => related.classList.contains("draggable")
+    };
+    SWIPE_RELEASE_DURATION = 150;
+    ITEM_MOVE_DURATION = 250;
+    REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
+    CURVED_MOVE_STEPS = 24;
+    curvedMoveFrames = ({ frames, animatingProperties }, startX) => {
+      if (!frames?.some((frame) => frame.zIndex !== void 0)) {
+        return frames;
+      }
+      const { transform: _transform, ...base } = frames[0];
+      const startY = Number(animatingProperties?.top ?? 0);
+      return Array.from({ length: CURVED_MOVE_STEPS + 1 }, (_2, i10) => {
+        const t8 = i10 / CURVED_MOVE_STEPS;
+        return {
+          ...base,
+          opacity: 1,
+          transform: `translate(${startX * (1 - t8 * t8)}px, ${startY * (1 - t8) * (1 - t8)}px)`
+        };
+      });
+    };
+    SWIPE_ACTION_ICONS = {
+      complete: mdiCheck,
+      uncomplete: mdiCheckboxBlankOutline,
+      delete: mdiDelete
+    };
+    HuiTodoListCard = class extends i7 {
+      constructor() {
+        super(...arguments);
+        this._reordering = false;
+        // Read on every measurement, unlike the per-render `disabled` option, so the
+        // move animation is already active in the update that ends a swipe
+        this._moveAnimation = new t4(this, {
+          defaultOptions: {
+            keyframeOptions: {
+              duration: ITEM_MOVE_DURATION,
+              easing: "ease-in-out"
+            }
+          }
+        });
+        this._suppressNextTap = false;
+        // Horizontal offset at which the swipe released the moved item
+        this._movedItemOffset = 0;
+        this._movedItemFrames = (animation) => curvedMoveFrames(animation, this._movedItemOffset);
+        this._getCheckedItems = memoizeOne(
+          (items, sort, due_date_period, _memoTime) => items ? this._sortItems(
+            this._filterItems(
+              items,
+              ["completed" /* Completed */],
+              due_date_period
+            ),
+            sort
+          ) : []
+        );
+        this._getUncheckedItems = memoizeOne(
+          (items, sort, due_date_period, _memoTime) => items ? this._sortItems(
+            this._filterItems(
+              items,
+              ["needs_action" /* NeedsAction */],
+              due_date_period
+            ),
+            sort
+          ) : []
+        );
+        this._getItemsWithoutStatus = memoizeOne(
+          (items, sort, due_date_period, _memoTime) => items ? this._sortItems(
+            this._filterItems(items, [null], due_date_period),
+            sort
+          ) : []
+        );
+        this._getDuplicateItems = memoizeOne(
+          (items, language) => items ? findDuplicateTodoItems(items, language) : []
+        );
+      }
+      static async getConfigElement() {
+        await Promise.resolve().then(() => (init_hui_todo_list_editor(), hui_todo_list_editor_exports));
+        return document.createElement("hui-todo-list-card-editor");
+      }
+      static getStubConfig(hass, entities, entitiesFallback) {
+        const includeDomains = ["todo"];
+        const maxEntities = 1;
+        const foundEntities = findEntities(
+          hass,
+          maxEntities,
+          entities,
+          entitiesFallback,
+          includeDomains
+        );
+        return { type: "todo-list", entity: foundEntities[0] || "" };
+      }
+      connectedCallback() {
+        super.connectedCallback();
+        if (this.hasUpdated) {
+          this._subscribeItems();
+        }
+        this._setRefreshTimer();
+      }
+      disconnectedCallback() {
+        super.disconnectedCallback();
+        this._unsubItems?.then((unsub) => unsub());
+        this._unsubItems = void 0;
+        this._clearRefreshTimer();
+        this._reordering = false;
+        this._resetSwipe();
+        this._suppressNextTap = false;
+        clearTimeout(this._swipeReleaseTimeout);
+        this._swipeIndicator = void 0;
+      }
+      getCardSize() {
+        return (this._config ? this._config.title ? 2 : 0 : 0) + 3;
+      }
+      setConfig(config) {
+        this.checkConfig(config);
+        this._config = config;
+        this._entityId = config.entity;
+      }
+      checkConfig(config) {
+        if (!config.entity || config.entity.split(".")[0] !== "todo") {
+          throw new Error("Specify an entity from within the todo domain");
+        }
+      }
+      getEntityId() {
+        return void 0;
+      }
+      _sortItems(items, sort) {
+        if (sort === "alpha_asc" /* ALPHA_ASC */ || sort === "alpha_desc" /* ALPHA_DESC */) {
+          const sortOrder = sort === "alpha_asc" /* ALPHA_ASC */ ? 1 : -1;
+          return items.sort(
+            (a4, b4) => sortOrder * caseInsensitiveStringCompare(
+              a4.summary,
+              b4.summary,
+              this._i18n?.locale.language
+            )
+          );
+        }
+        if (sort === "duedate_asc" /* DUEDATE_ASC */ || sort === "duedate_desc" /* DUEDATE_DESC */) {
+          const sortOrder = sort === "duedate_asc" /* DUEDATE_ASC */ ? 1 : -1;
+          return items.sort((a4, b4) => {
+            const aDue = this._getDueDate(a4) ?? Infinity;
+            const bDue = this._getDueDate(b4) ?? Infinity;
+            if (aDue === bDue) {
+              return 0;
+            }
+            return aDue < bDue ? -sortOrder : sortOrder;
+          });
+        }
+        return items;
+      }
+      _filterItems(items, status, period) {
+        const endDate = period && period.calendar && period.calendar.period ? this._addPeriod(/* @__PURE__ */ new Date(), period.calendar) : void 0;
+        return items.filter((item) => {
+          if (!status.includes(item.status || null)) {
+            return false;
+          }
+          if (!endDate) {
+            return true;
+          }
+          const dueDate = this._getDueDate(item);
+          return dueDate && dueDate <= endDate;
+        });
+      }
+      _addPeriod(date, calendar) {
+        const locale = this._i18n.locale;
+        const config = this._hassConfig;
+        const offset = calendar.offset || 0;
+        switch (calendar.period) {
+          case "day":
+            return addDays(calcDate(date, endOfDay, locale, config), offset);
+          case "week": {
+            const weekStartsOn = firstWeekdayIndex(locale);
+            return addWeeks(
+              calcDate(date, endOfWeek, locale, config, {
+                weekStartsOn
+              }),
+              offset
+            );
+          }
+          case "month":
+            return addMonths(calcDate(date, endOfMonth, locale, config), offset);
+          case "year":
+            return addYears(calcDate(date, endOfYear, locale, config), offset);
+          default:
+            return void 0;
+        }
+      }
+      _setRefreshTimer() {
+        this._clearRefreshTimer();
+        if (!this._i18n || !this._hassConfig) {
+          return;
+        }
+        const nowDate = /* @__PURE__ */ new Date();
+        const now = nowDate.getTime();
+        let refreshAt = calcDate(
+          nowDate,
+          endOfDay,
+          this._i18n.locale,
+          this._hassConfig
+        ).getTime();
+        const browserMidnight = endOfDay(nowDate).getTime();
+        if (browserMidnight < refreshAt) {
+          refreshAt = browserMidnight;
+        }
+        for (const item of this._items ?? []) {
+          const due = this._getDueDate(item)?.getTime();
+          if (due !== void 0 && due > now && due < refreshAt) {
+            refreshAt = due;
+          }
+        }
+        this._refreshTimer = window.setTimeout(
+          () => {
+            this._refreshTimer = void 0;
+            this.requestUpdate();
+          },
+          refreshAt - now + 1e3
+        );
+      }
+      _clearRefreshTimer() {
+        if (this._refreshTimer === void 0) {
+          return;
+        }
+        window.clearTimeout(this._refreshTimer);
+        this._refreshTimer = void 0;
+      }
+      willUpdate(changedProperties) {
+        if (!this.hasUpdated) {
+          if (!this._entityId) {
+            this._entityId = this.getEntityId();
+          }
+          this._subscribeItems();
+        } else if (changedProperties.has("_entityId") || !this._items) {
+          this._items = void 0;
+          this._subscribeItems();
+        }
+        if (!this._refreshTimer || changedProperties.has("_items")) {
+          this._setRefreshTimer();
+        }
+      }
+      updated(changedProps) {
+        super.updated(changedProps);
+        this._movedItemId = void 0;
+        if (!this._config || !this._themes) {
+          return;
+        }
+        const oldConfig = changedProps.get("_config");
+        if (changedProps.has("_themes") || changedProps.has("_config") && oldConfig?.theme !== this._config.theme) {
+          applyThemesOnElement(this, this._themes, this._config.theme);
+        }
+      }
+      render() {
+        if (!this._config || !this._i18n || !this._entityId) {
+          return A;
+        }
+        const stateObj = this._stateObj;
+        if (!stateObj) {
+          return b`
         <hui-warning>
           ${createEntityNotFoundWarning(this._i18n.localize, this._hassConfig)}
         </hui-warning>
       `;
-    }
-    const unavailable = stateObj.state === UNAVAILABLE || stateObj.state === UNKNOWN;
-    const memoTime = this._config.due_date_period ? calcDate(
-      /* @__PURE__ */ new Date(),
-      endOfDay,
-      this._i18n.locale,
-      this._hassConfig
-    ).getTime() : 0;
-    const checkedItems = this._getCheckedItems(
-      this._items,
-      this._config.display_order,
-      this._config.due_date_period,
-      memoTime
-    );
-    const uncheckedItems = this._getUncheckedItems(
-      this._items,
-      this._config.display_order,
-      this._config.due_date_period,
-      memoTime
-    );
-    const itemsWithoutStatus = this._getItemsWithoutStatus(
-      this._items,
-      this._config.display_order,
-      this._config.due_date_period,
-      memoTime
-    );
-    return b`
+        }
+        const unavailable = stateObj.state === UNAVAILABLE || stateObj.state === UNKNOWN;
+        const memoTime = this._config.due_date_period ? calcDate(
+          /* @__PURE__ */ new Date(),
+          endOfDay,
+          this._i18n.locale,
+          this._hassConfig
+        ).getTime() : 0;
+        const checkedItems = this._getCheckedItems(
+          this._items,
+          this._config.display_order,
+          this._config.due_date_period,
+          memoTime
+        );
+        const uncheckedItems = this._getUncheckedItems(
+          this._items,
+          this._config.display_order,
+          this._config.due_date_period,
+          memoTime
+        );
+        const itemsWithoutStatus = this._getItemsWithoutStatus(
+          this._items,
+          this._config.display_order,
+          this._config.due_date_period,
+          memoTime
+        );
+        return b`
       <ha-card
         .header=${this._config.title}
         class=${e8({
-      "has-header": "title" in this._config
-    })}
+          "has-header": "title" in this._config
+        })}
       >
         ${!this._config.hide_create && this._todoListSupportsFeature(1 /* CREATE_TODO_ITEM */) ? b`
                 <div class="addRow">
                   <ha-input
                     .placeholder=${this._i18n.localize(
-      "ui.panel.lovelace.cards.todo-list.add_item"
-    )}
+          "ui.panel.lovelace.cards.todo-list.add_item"
+        )}
                     enterkeyhint="done"
                     @keydown=${this._addKeyPress}
                     .disabled=${unavailable}
@@ -8613,8 +12835,8 @@ var HuiTodoListCard = class extends i7 {
                       class="addButton"
                       .path=${mdiPlus}
                       .label=${this._i18n.localize(
-      "ui.panel.lovelace.cards.todo-list.add_item"
-    )}
+          "ui.panel.lovelace.cards.todo-list.add_item"
+        )}
                       .disabled=${unavailable}
                       @click=${this._addItem}
                     >
@@ -8638,15 +12860,15 @@ var HuiTodoListCard = class extends i7 {
           >
             ${!this._items ? A : !uncheckedItems.length && !itemsWithoutStatus.length ? b`<p class="empty">
                       ${this._i18n.localize(
-      "ui.panel.lovelace.cards.todo-list.no_unchecked_items"
-    )}
+          "ui.panel.lovelace.cards.todo-list.no_unchecked_items"
+        )}
                     </p>` : A}
             ${uncheckedItems.length ? b`
                     ${!this._config.hide_section_headers ? b`<div class="header">
                             <h2>
                               ${this._i18n.localize(
-      "ui.panel.lovelace.cards.todo-list.unchecked_items"
-    )}
+          "ui.panel.lovelace.cards.todo-list.unchecked_items"
+        )}
                             </h2>
                             ${this._renderMenu(unavailable)}
                           </div>` : A}
@@ -8658,8 +12880,8 @@ var HuiTodoListCard = class extends i7 {
                       <div class="header" role="separator">
                         <h2>
                           ${this._i18n.localize(
-      "ui.panel.lovelace.cards.todo-list.no_status_items"
-    )}
+          "ui.panel.lovelace.cards.todo-list.no_status_items"
+        )}
                         </h2>
                         ${!uncheckedItems.length ? this._renderMenu(unavailable) : A}
                       </div>
@@ -8672,12 +12894,12 @@ var HuiTodoListCard = class extends i7 {
                       ${!this._config.hide_section_headers ? b`<div class="header">
                               <h2>
                                 ${this._i18n.localize(
-      "ui.panel.lovelace.cards.todo-list.checked_items"
-    )}
+          "ui.panel.lovelace.cards.todo-list.checked_items"
+        )}
                               </h2>
                               ${this._todoListSupportsFeature(
-      2 /* DELETE_TODO_ITEM */
-    ) ? b`<ha-dropdown
+          2 /* DELETE_TODO_ITEM */
+        ) ? b`<ha-dropdown
                                       @wa-select=${this._handleCompletedMenuSelect}
                                       placement="bottom-end"
                                     >
@@ -8685,16 +12907,16 @@ var HuiTodoListCard = class extends i7 {
                                         slot="trigger"
                                         .path=${mdiDotsVertical}
                                         .label=${this._i18n.localize(
-      "ui.common.menu"
-    )}
+          "ui.common.menu"
+        )}
                                       ></ha-icon-button>
                                       <ha-dropdown-item
                                         value="clear"
                                         variant="danger"
                                       >
                                         ${this._i18n.localize(
-      "ui.panel.lovelace.cards.todo-list.clear_items"
-    )}
+          "ui.panel.lovelace.cards.todo-list.clear_items"
+        )}
                                         <ha-svg-icon
                                           slot="icon"
                                           .path=${mdiDeleteSweep}
@@ -8711,12 +12933,12 @@ var HuiTodoListCard = class extends i7 {
         ${this._renderSwipeIndicator()}
       </ha-card>
     `;
-  }
-  _renderMenu(unavailable) {
-    if (!this._todoListSupportsFeature(2 /* DELETE_TODO_ITEM */)) {
-      return A;
-    }
-    return b`<ha-dropdown
+      }
+      _renderMenu(unavailable) {
+        if (!this._todoListSupportsFeature(2 /* DELETE_TODO_ITEM */)) {
+          return A;
+        }
+        return b`<ha-dropdown
       @wa-select=${this._handlePrimaryMenuSelect}
       placement="bottom-end"
     >
@@ -8731,32 +12953,32 @@ var HuiTodoListCard = class extends i7 {
         .disabled=${unavailable || !this._getDuplicateItems(this._items, this._i18n.locale.language).length}
       >
         ${this._i18n.localize(
-      "ui.panel.lovelace.cards.todo-list.delete_duplicates"
-    )}
+          "ui.panel.lovelace.cards.todo-list.delete_duplicates"
+        )}
         <ha-svg-icon slot="icon" .path=${mdiContentDuplicate}> </ha-svg-icon>
       </ha-dropdown-item>
     </ha-dropdown>`;
-  }
-  _renderSwipeIndicator() {
-    const indicator = this._swipeIndicator;
-    if (!indicator) {
-      return A;
-    }
-    const label = indicator.action === "delete" ? this._i18n.localize("ui.common.delete") : this._i18n.localize(
-      indicator.action === "complete" ? "ui.panel.lovelace.cards.todo-list.swipe_complete" : "ui.panel.lovelace.cards.todo-list.swipe_reactivate"
-    );
-    return b`<div
+      }
+      _renderSwipeIndicator() {
+        const indicator = this._swipeIndicator;
+        if (!indicator) {
+          return A;
+        }
+        const label = indicator.action === "delete" ? this._i18n.localize("ui.common.delete") : this._i18n.localize(
+          indicator.action === "complete" ? "ui.panel.lovelace.cards.todo-list.swipe_complete" : "ui.panel.lovelace.cards.todo-list.swipe_reactivate"
+        );
+        return b`<div
       class=${e8({
-      "swipe-indicator": true,
-      [indicator.action]: true,
-      [indicator.side]: true,
-      armed: indicator.armed,
-      releasing: Boolean(indicator.releasing)
-    })}
+          "swipe-indicator": true,
+          [indicator.action]: true,
+          [indicator.side]: true,
+          armed: indicator.armed,
+          releasing: Boolean(indicator.releasing)
+        })}
       style=${o9({
-      top: `${indicator.top}px`,
-      height: `${indicator.height}px`
-    })}
+          top: `${indicator.top}px`,
+          height: `${indicator.height}px`
+        })}
       aria-hidden="true"
     >
       <div class="swipe-pill">
@@ -8766,44 +12988,44 @@ var HuiTodoListCard = class extends i7 {
         <span>${label}</span>
       </div>
     </div>`;
-  }
-  _getDueDate(item) {
-    return item.due ? item.due.includes("T") ? new Date(item.due) : endOfDay(/* @__PURE__ */ new Date(`${item.due}T00:00:00`)) : void 0;
-  }
-  _renderItems(items, unavailable = false) {
-    return b`
-      ${c6(
-      items,
-      (item) => item.uid,
-      (item) => {
-        const showDelete = this._todoListSupportsFeature(
-          2 /* DELETE_TODO_ITEM */
-        ) && !this._todoListSupportsFeature(
-          4 /* UPDATE_TODO_ITEM */
-        );
-        const swipeable = this._swipeEnabled(unavailable);
-        const due = this._getDueDate(item);
-        const today = due && !item.due.includes("T") && isSameDay(/* @__PURE__ */ new Date(), due);
+      }
+      _getDueDate(item) {
+        return item.due ? item.due.includes("T") ? new Date(item.due) : endOfDay(/* @__PURE__ */ new Date(`${item.due}T00:00:00`)) : void 0;
+      }
+      _renderItems(items, unavailable = false) {
         return b`
+      ${c6(
+          items,
+          (item) => item.uid,
+          (item) => {
+            const showDelete = this._todoListSupportsFeature(
+              2 /* DELETE_TODO_ITEM */
+            ) && !this._todoListSupportsFeature(
+              4 /* UPDATE_TODO_ITEM */
+            );
+            const swipeable = this._swipeEnabled(unavailable);
+            const due = this._getDueDate(item);
+            const today = due && !item.due.includes("T") && isSameDay(/* @__PURE__ */ new Date(), due);
+            return b`
             <ha-list-item-option
               ${F({
-          id: item.uid,
-          // Glide over from the other section when a swipe changed the
-          // status; the library keeps such an item above the others
-          inId: item.uid === this._movedItemId ? item.uid : void 0,
-          skipInitial: true,
-          in: v3,
-          onFrames: this._movedItemFrames,
-          disabled: REDUCED_MOTION.matches
-        })}
+              id: item.uid,
+              // Glide over from the other section when a swipe changed the
+              // status; the library keeps such an item above the others
+              inId: item.uid === this._movedItemId ? item.uid : void 0,
+              skipInitial: true,
+              in: v3,
+              onFrames: this._movedItemFrames,
+              disabled: REDUCED_MOTION.matches
+            })}
               appearance="line"
               .value=${item.uid}
               class="editRow ${e8({
-          draggable: item.status !== "completed" /* Completed */ && this._canReorder(unavailable),
-          completed: item.status === "completed" /* Completed */,
-          multiline: Boolean(item.description || item.due),
-          swipeable
-        })}"
+              draggable: item.status !== "completed" /* Completed */ && this._canReorder(unavailable),
+              completed: item.status === "completed" /* Completed */,
+              multiline: Boolean(item.description || item.due),
+              swipeable
+            })}"
               .selected=${item.status === "completed" /* Completed */}
               .disabled=${unavailable}
               @keydown=${this._handleKeydown}
@@ -8820,8 +13042,8 @@ var HuiTodoListCard = class extends i7 {
                 .checked=${item.status === "completed" /* Completed */}
                 .indeterminate=${!item.status}
                 .disabled=${unavailable || !this._todoListSupportsFeature(
-          4 /* UPDATE_TODO_ITEM */
-        )}
+              4 /* UPDATE_TODO_ITEM */
+            )}
                 .accessibleLabel=${item.summary}
                 @click=${stopPropagation}
                 @change=${this._completeCheckboxItem}
@@ -8836,8 +13058,8 @@ var HuiTodoListCard = class extends i7 {
                         class="due ${due < /* @__PURE__ */ new Date() ? "overdue" : ""}"
                       >
                         <ha-svg-icon .path=${mdiClock}></ha-svg-icon>${today ? this._i18n.localize(
-          "ui.panel.lovelace.cards.todo-list.today"
-        ) : b`<ha-relative-time
+              "ui.panel.lovelace.cards.todo-list.today"
+            ) : b`<ha-relative-time
                                 capitalize
                                 .datetime=${due}
                               ></ha-relative-time>`}
@@ -8845,8 +13067,8 @@ var HuiTodoListCard = class extends i7 {
               </div>
               ${showDelete ? b`<ha-icon-button
                       .label=${this._i18n.localize(
-          "ui.panel.lovelace.cards.todo-list.delete_item"
-        )}
+              "ui.panel.lovelace.cards.todo-list.delete_item"
+            )}
                       class="deleteItemButton"
                       .path=${mdiDelete}
                       .itemId=${item.uid}
@@ -8856,444 +13078,444 @@ var HuiTodoListCard = class extends i7 {
                     </ha-icon-button>` : A}
             </ha-list-item-option>
           `;
-      }
-    )}
+          }
+        )}
     `;
-  }
-  _todoListSupportsFeature(feature) {
-    const entityStateObj = this._stateObj;
-    return !!entityStateObj && supportsFeature(entityStateObj, feature);
-  }
-  async _subscribeItems() {
-    if (this._unsubItems) {
-      this._unsubItems.then((unsub) => unsub());
-      this._unsubItems = void 0;
-    }
-    if (!this._connection || !this._entityId) {
-      return;
-    }
-    if (!(this._entityId in this._states)) {
-      return;
-    }
-    this._unsubItems = subscribeItems(
-      this._connection,
-      this._entityId,
-      (update) => {
-        this._items = update.items;
       }
-    );
-  }
-  _getItem(itemId) {
-    return this._items?.find((item) => item.uid === itemId);
-  }
-  _completeCheckboxItem(ev) {
-    if (ev.currentTarget.value) {
-      this._completeItem(ev.currentTarget.value);
-    }
-  }
-  _handleKeydown(ev) {
-    const isCheckbox = ev.composedPath().some(
-      (el) => el instanceof HTMLElement && el.localName === "ha-checkbox"
-    );
-    if (ev.key === " ") {
-      if (isCheckbox) {
+      _todoListSupportsFeature(feature) {
+        const entityStateObj = this._stateObj;
+        return !!entityStateObj && supportsFeature(entityStateObj, feature);
+      }
+      async _subscribeItems() {
+        if (this._unsubItems) {
+          this._unsubItems.then((unsub) => unsub());
+          this._unsubItems = void 0;
+        }
+        if (!this._connection || !this._entityId) {
+          return;
+        }
+        if (!(this._entityId in this._states)) {
+          return;
+        }
+        this._unsubItems = subscribeItems(
+          this._connection,
+          this._entityId,
+          (update) => {
+            this._items = update.items;
+          }
+        );
+      }
+      _getItem(itemId) {
+        return this._items?.find((item) => item.uid === itemId);
+      }
+      _completeCheckboxItem(ev) {
+        if (ev.currentTarget.value) {
+          this._completeItem(ev.currentTarget.value);
+        }
+      }
+      _handleKeydown(ev) {
+        const isCheckbox = ev.composedPath().some(
+          (el) => el instanceof HTMLElement && el.localName === "ha-checkbox"
+        );
+        if (ev.key === " ") {
+          if (isCheckbox) {
+            ev.stopPropagation();
+            return;
+          }
+          ev.preventDefault();
+          ev.stopPropagation();
+          this._completeItem(ev.currentTarget.value, true);
+          return;
+        }
+        if (ev.key === "Enter") {
+          if (ev.target !== ev.currentTarget) {
+            return;
+          }
+          ev.preventDefault();
+          ev.stopPropagation();
+          this._itemTap(ev);
+        }
+      }
+      _itemTap(ev) {
         ev.stopPropagation();
-        return;
+        if (this._suppressNextTap) {
+          this._suppressNextTap = false;
+          return;
+        }
+        if (!this._config.item_tap_action || this._config.item_tap_action === ITEM_TAP_ACTION_EDIT) {
+          this._openItem(ev);
+        } else if (this._config.item_tap_action === ITEM_TAP_ACTION_TOGGLE) {
+          this._completeItem(ev.currentTarget.value, ev.type === "keydown");
+        }
       }
-      ev.preventDefault();
-      ev.stopPropagation();
-      this._completeItem(ev.currentTarget.value, true);
-      return;
-    }
-    if (ev.key === "Enter") {
-      if (ev.target !== ev.currentTarget) {
-        return;
-      }
-      ev.preventDefault();
-      ev.stopPropagation();
-      this._itemTap(ev);
-    }
-  }
-  _itemTap(ev) {
-    ev.stopPropagation();
-    if (this._suppressNextTap) {
-      this._suppressNextTap = false;
-      return;
-    }
-    if (!this._config.item_tap_action || this._config.item_tap_action === ITEM_TAP_ACTION_EDIT) {
-      this._openItem(ev);
-    } else if (this._config.item_tap_action === ITEM_TAP_ACTION_TOGGLE) {
-      this._completeItem(ev.currentTarget.value, ev.type === "keydown");
-    }
-  }
-  _openItem(ev) {
-    if (ev.composedPath().find(
-      (el) => el instanceof Element && ["input", "a", "button"].includes(el.localName)
-    )) {
-      return;
-    }
-    const item = this._getItem(ev.currentTarget.value);
-    showTodoItemEditDialog(this, {
-      entity: this._entityId,
-      item
-    });
-  }
-  async _completeItem(itemId, restoreFocus = false) {
-    if (!this._todoListSupportsFeature(4 /* UPDATE_TODO_ITEM */)) {
-      return;
-    }
-    let focusedIndex;
-    const list = this._list;
-    if (restoreFocus && list) {
-      focusedIndex = list.getActiveItemIndex();
-    }
-    const item = this._getItem(itemId);
-    if (!item) {
-      return;
-    }
-    await updateItem(this._api.callService, this._entityId, {
-      uid: item.uid,
-      summary: item.summary,
-      status: item.status === "needs_action" /* NeedsAction */ ? "completed" /* Completed */ : "needs_action" /* NeedsAction */
-    });
-    if (focusedIndex !== void 0 && list) {
-      await this.updateComplete;
-      await list.updateComplete;
-      list.focusItemAtIndex(focusedIndex);
-    }
-  }
-  _handleCompletedMenuSelect(ev) {
-    if (ev.detail?.item?.value === "clear") {
-      this._clearCompletedItems();
-    }
-  }
-  _clearCompletedItems() {
-    const checkedItems = this._getCheckedItems(this._items);
-    const uids = checkedItems.map((item) => item.uid);
-    showConfirmationDialog(this, {
-      title: this._i18n.localize(
-        "ui.panel.lovelace.cards.todo-list.delete_confirm_title"
-      ),
-      text: this._i18n.localize(
-        "ui.panel.lovelace.cards.todo-list.delete_confirm_text",
-        { number: uids.length }
-      ),
-      dismissText: this._i18n.localize("ui.common.cancel"),
-      confirmText: this._i18n.localize("ui.common.delete"),
-      destructive: true,
-      confirm: () => {
-        deleteItems(this._api.callService, this._entityId, uids);
-      }
-    });
-  }
-  get _newItem() {
-    return this._input;
-  }
-  _addItem(ev) {
-    const newItem = this._newItem;
-    if (newItem.value.length > 0) {
-      if (this._config?.due_date_period) {
-        const item = {
-          summary: newItem.value,
-          status: "needs_action" /* NeedsAction */
-        };
+      _openItem(ev) {
+        if (ev.composedPath().find(
+          (el) => el instanceof Element && ["input", "a", "button"].includes(el.localName)
+        )) {
+          return;
+        }
+        const item = this._getItem(ev.currentTarget.value);
         showTodoItemEditDialog(this, {
           entity: this._entityId,
           item
         });
-      } else {
-        createItem(this._api.callService, this._entityId, {
-          summary: newItem.value
+      }
+      async _completeItem(itemId, restoreFocus = false) {
+        if (!this._todoListSupportsFeature(4 /* UPDATE_TODO_ITEM */)) {
+          return;
+        }
+        let focusedIndex;
+        const list = this._list;
+        if (restoreFocus && list) {
+          focusedIndex = list.getActiveItemIndex();
+        }
+        const item = this._getItem(itemId);
+        if (!item) {
+          return;
+        }
+        await updateItem(this._api.callService, this._entityId, {
+          uid: item.uid,
+          summary: item.summary,
+          status: item.status === "needs_action" /* NeedsAction */ ? "completed" /* Completed */ : "needs_action" /* NeedsAction */
+        });
+        if (focusedIndex !== void 0 && list) {
+          await this.updateComplete;
+          await list.updateComplete;
+          list.focusItemAtIndex(focusedIndex);
+        }
+      }
+      _handleCompletedMenuSelect(ev) {
+        if (ev.detail?.item?.value === "clear") {
+          this._clearCompletedItems();
+        }
+      }
+      _clearCompletedItems() {
+        const checkedItems = this._getCheckedItems(this._items);
+        const uids = checkedItems.map((item) => item.uid);
+        showConfirmationDialog(this, {
+          title: this._i18n.localize(
+            "ui.panel.lovelace.cards.todo-list.delete_confirm_title"
+          ),
+          text: this._i18n.localize(
+            "ui.panel.lovelace.cards.todo-list.delete_confirm_text",
+            { number: uids.length }
+          ),
+          dismissText: this._i18n.localize("ui.common.cancel"),
+          confirmText: this._i18n.localize("ui.common.delete"),
+          destructive: true,
+          confirm: () => {
+            deleteItems(this._api.callService, this._entityId, uids);
+          }
         });
       }
-    }
-    newItem.value = "";
-    if (ev) {
-      newItem.focus();
-    }
-  }
-  _deleteItem(ev) {
-    const item = this._getItem(ev.target.itemId);
-    if (!item) {
-      return;
-    }
-    deleteItems(this._api.callService, this._entityId, [item.uid]);
-  }
-  _addKeyPress(ev) {
-    if (ev.key === "Enter") {
-      this._addItem(null);
-    }
-  }
-  _handlePrimaryMenuSelect(ev) {
-    if (ev.detail?.item?.value === "delete_duplicates") {
-      this._deleteDuplicateItems();
-    }
-  }
-  _deleteDuplicateItems() {
-    const uids = this._getDuplicateItems(
-      this._items,
-      this._i18n.locale.language
-    ).map((item) => item.uid);
-    if (!uids.length) {
-      return;
-    }
-    showConfirmationDialog(this, {
-      title: this._i18n.localize(
-        "ui.panel.lovelace.cards.todo-list.delete_duplicates_confirm_title"
-      ),
-      text: this._i18n.localize(
-        "ui.panel.lovelace.cards.todo-list.delete_duplicates_confirm_text",
-        { number: uids.length }
-      ),
-      dismissText: this._i18n.localize("ui.common.cancel"),
-      confirmText: this._i18n.localize("ui.common.delete"),
-      destructive: true,
-      confirm: () => {
-        deleteItems(this._api.callService, this._entityId, uids);
+      get _newItem() {
+        return this._input;
       }
-    });
-  }
-  _swipeEnabled(unavailable) {
-    return Boolean(this._config?.swipe_actions) && !unavailable && !this._reordering && this._todoListSupportsFeature(4 /* UPDATE_TODO_ITEM */);
-  }
-  _swipeStart(ev) {
-    if (!ev.isPrimary || ev.button !== 0) {
-      return;
-    }
-    if (ev.composedPath().some(
-      (el) => el instanceof HTMLElement && ["ha-checkbox", "ha-icon-button", "a", "button"].includes(
-        el.localName
-      )
-    )) {
-      return;
-    }
-    if (ev.pointerType === "touch" && (ev.clientX < SWIPE_EDGE_ZONE || ev.clientX > window.innerWidth - SWIPE_EDGE_ZONE)) {
-      return;
-    }
-    this._swipe = {
-      item: ev.currentTarget,
-      pointerId: ev.pointerId,
-      startX: ev.clientX,
-      startY: ev.clientY,
-      offset: 0,
-      horizontal: false
-    };
-  }
-  _swipeMove(ev) {
-    if (this._reordering) {
-      return;
-    }
-    const swipe = this._swipe;
-    if (!swipe || swipe.pointerId !== ev.pointerId) {
-      return;
-    }
-    const deltaX = ev.clientX - swipe.startX;
-    const deltaY = ev.clientY - swipe.startY;
-    if (!swipe.horizontal) {
-      if (Math.abs(deltaY) > SWIPE_START_THRESHOLD && Math.abs(deltaY) > Math.abs(deltaX)) {
+      _addItem(ev) {
+        const newItem = this._newItem;
+        if (newItem.value.length > 0) {
+          if (this._config?.due_date_period) {
+            const item = {
+              summary: newItem.value,
+              status: "needs_action" /* NeedsAction */
+            };
+            showTodoItemEditDialog(this, {
+              entity: this._entityId,
+              item
+            });
+          } else {
+            createItem(this._api.callService, this._entityId, {
+              summary: newItem.value
+            });
+          }
+        }
+        newItem.value = "";
+        if (ev) {
+          newItem.focus();
+        }
+      }
+      _deleteItem(ev) {
+        const item = this._getItem(ev.target.itemId);
+        if (!item) {
+          return;
+        }
+        deleteItems(this._api.callService, this._entityId, [item.uid]);
+      }
+      _addKeyPress(ev) {
+        if (ev.key === "Enter") {
+          this._addItem(null);
+        }
+      }
+      _handlePrimaryMenuSelect(ev) {
+        if (ev.detail?.item?.value === "delete_duplicates") {
+          this._deleteDuplicateItems();
+        }
+      }
+      _deleteDuplicateItems() {
+        const uids = this._getDuplicateItems(
+          this._items,
+          this._i18n.locale.language
+        ).map((item) => item.uid);
+        if (!uids.length) {
+          return;
+        }
+        showConfirmationDialog(this, {
+          title: this._i18n.localize(
+            "ui.panel.lovelace.cards.todo-list.delete_duplicates_confirm_title"
+          ),
+          text: this._i18n.localize(
+            "ui.panel.lovelace.cards.todo-list.delete_duplicates_confirm_text",
+            { number: uids.length }
+          ),
+          dismissText: this._i18n.localize("ui.common.cancel"),
+          confirmText: this._i18n.localize("ui.common.delete"),
+          destructive: true,
+          confirm: () => {
+            deleteItems(this._api.callService, this._entityId, uids);
+          }
+        });
+      }
+      _swipeEnabled(unavailable) {
+        return Boolean(this._config?.swipe_actions) && !unavailable && !this._reordering && this._todoListSupportsFeature(4 /* UPDATE_TODO_ITEM */);
+      }
+      _swipeStart(ev) {
+        if (!ev.isPrimary || ev.button !== 0) {
+          return;
+        }
+        if (ev.composedPath().some(
+          (el) => el instanceof HTMLElement && ["ha-checkbox", "ha-icon-button", "a", "button"].includes(
+            el.localName
+          )
+        )) {
+          return;
+        }
+        if (ev.pointerType === "touch" && (ev.clientX < SWIPE_EDGE_ZONE || ev.clientX > window.innerWidth - SWIPE_EDGE_ZONE)) {
+          return;
+        }
+        this._swipe = {
+          item: ev.currentTarget,
+          pointerId: ev.pointerId,
+          startX: ev.clientX,
+          startY: ev.clientY,
+          offset: 0,
+          horizontal: false
+        };
+      }
+      _swipeMove(ev) {
+        if (this._reordering) {
+          return;
+        }
+        const swipe = this._swipe;
+        if (!swipe || swipe.pointerId !== ev.pointerId) {
+          return;
+        }
+        const deltaX = ev.clientX - swipe.startX;
+        const deltaY = ev.clientY - swipe.startY;
+        if (!swipe.horizontal) {
+          if (Math.abs(deltaY) > SWIPE_START_THRESHOLD && Math.abs(deltaY) > Math.abs(deltaX)) {
+            this._swipe = void 0;
+            return;
+          }
+          if (Math.abs(deltaX) < SWIPE_START_THRESHOLD) {
+            return;
+          }
+          swipe.horizontal = true;
+          this._moveAnimation.disabled = true;
+          swipe.item.setPointerCapture(ev.pointerId);
+          swipe.item.classList.add("swiping");
+        }
+        ev.preventDefault();
+        swipe.offset = deltaX;
+        swipe.item.style.transform = `translateX(${deltaX}px)`;
+        this._updateSwipeIndicator(swipe);
+      }
+      _updateSwipeIndicator(swipe) {
+        const action = this._swipeAction(swipe, false);
+        if (!action || swipe.offset === 0) {
+          this._swipeIndicator = void 0;
+          return;
+        }
+        clearTimeout(this._swipeReleaseTimeout);
+        const reveal = Math.abs(swipe.offset);
+        this._card?.style.setProperty("--swipe-reveal", `${reveal}px`);
+        this._card?.style.setProperty(
+          "--swipe-progress",
+          `${Math.min(reveal / this._swipeTriggerDistance(swipe), 1)}`
+        );
+        const side = swipe.offset > 0 ? "left" : "right";
+        const armed = Boolean(this._swipeAction(swipe));
+        const current = this._swipeIndicator;
+        if (current && !current.releasing && current.action === action && current.side === side && current.armed === armed) {
+          return;
+        }
+        const card = this._card;
+        if (!card) {
+          return;
+        }
+        const cardRect = card.getBoundingClientRect();
+        const itemRect = swipe.item.getBoundingClientRect();
+        const offset = cardRect.top + card.clientTop - card.scrollTop;
+        const top2 = Math.ceil(itemRect.top - offset);
+        const bottom = Math.floor(itemRect.bottom - offset);
+        this._swipeIndicator = {
+          top: top2,
+          height: bottom - top2,
+          side,
+          action,
+          armed
+        };
+      }
+      _swipeEnd(ev) {
+        const swipe = this._swipe;
+        if (!swipe || swipe.pointerId !== ev.pointerId) {
+          return;
+        }
+        if (!swipe.horizontal) {
+          this._swipe = void 0;
+          return;
+        }
+        this._suppressNextTap = true;
+        window.setTimeout(() => {
+          this._suppressNextTap = false;
+        }, 0);
+        const action = this._swipeAction(swipe);
+        this._resetSwipe();
+        if (action) {
+          this._movedItemOffset = swipe.offset;
+          this._performSwipeAction(swipe.item.value, action);
+        }
+      }
+      _swipeCancel() {
+        this._resetSwipe();
+      }
+      _resetSwipe() {
+        const swipe = this._swipe;
         this._swipe = void 0;
-        return;
+        this._moveAnimation.disabled = this._reordering;
+        if (!swipe) {
+          return;
+        }
+        swipe.item.classList.remove("swiping");
+        swipe.item.style.transform = "";
+        if (!this._swipeIndicator) {
+          return;
+        }
+        this._card?.style.setProperty("--swipe-reveal", "0px");
+        this._card?.style.setProperty("--swipe-progress", "0");
+        this._swipeIndicator = { ...this._swipeIndicator, releasing: true };
+        clearTimeout(this._swipeReleaseTimeout);
+        this._swipeReleaseTimeout = window.setTimeout(() => {
+          this._swipeIndicator = void 0;
+        }, SWIPE_RELEASE_DURATION);
       }
-      if (Math.abs(deltaX) < SWIPE_START_THRESHOLD) {
-        return;
+      _swipeTriggerDistance(swipe) {
+        return Math.min(
+          SWIPE_MAX_TRIGGER_DISTANCE,
+          Math.max(
+            SWIPE_MIN_TRIGGER_DISTANCE,
+            swipe.item.clientWidth * SWIPE_TRIGGER_RATIO
+          )
+        );
       }
-      swipe.horizontal = true;
-      this._moveAnimation.disabled = true;
-      swipe.item.setPointerCapture(ev.pointerId);
-      swipe.item.classList.add("swiping");
-    }
-    ev.preventDefault();
-    swipe.offset = deltaX;
-    swipe.item.style.transform = `translateX(${deltaX}px)`;
-    this._updateSwipeIndicator(swipe);
-  }
-  _updateSwipeIndicator(swipe) {
-    const action = this._swipeAction(swipe, false);
-    if (!action || swipe.offset === 0) {
-      this._swipeIndicator = void 0;
-      return;
-    }
-    clearTimeout(this._swipeReleaseTimeout);
-    const reveal = Math.abs(swipe.offset);
-    this._card?.style.setProperty("--swipe-reveal", `${reveal}px`);
-    this._card?.style.setProperty(
-      "--swipe-progress",
-      `${Math.min(reveal / this._swipeTriggerDistance(swipe), 1)}`
-    );
-    const side = swipe.offset > 0 ? "left" : "right";
-    const armed = Boolean(this._swipeAction(swipe));
-    const current = this._swipeIndicator;
-    if (current && !current.releasing && current.action === action && current.side === side && current.armed === armed) {
-      return;
-    }
-    const card = this._card;
-    if (!card) {
-      return;
-    }
-    const cardRect = card.getBoundingClientRect();
-    const itemRect = swipe.item.getBoundingClientRect();
-    const offset = cardRect.top + card.clientTop - card.scrollTop;
-    const top2 = Math.ceil(itemRect.top - offset);
-    const bottom = Math.floor(itemRect.bottom - offset);
-    this._swipeIndicator = {
-      top: top2,
-      height: bottom - top2,
-      side,
-      action,
-      armed
+      _swipeAction(swipe, requireThreshold = true) {
+        if (requireThreshold && Math.abs(swipe.offset) < this._swipeTriggerDistance(swipe)) {
+          return void 0;
+        }
+        const item = this._getItem(swipe.item.value);
+        if (!item) {
+          return void 0;
+        }
+        const rtl = getComputedStyle(swipe.item).direction === "rtl";
+        const towardStart = rtl ? swipe.offset > 0 : swipe.offset < 0;
+        return getTodoSwipeAction(
+          item.status,
+          towardStart ? "start" : "end",
+          this._todoListSupportsFeature(2 /* DELETE_TODO_ITEM */)
+        );
+      }
+      _performSwipeAction(itemId, action) {
+        const item = this._getItem(itemId);
+        if (!item) {
+          return;
+        }
+        if (action === "delete") {
+          this._items = this._items.filter((itm) => itm.uid !== item.uid);
+          deleteItems(this._api.callService, this._entityId, [item.uid]);
+          return;
+        }
+        const status = action === "complete" ? "completed" /* Completed */ : "needs_action" /* NeedsAction */;
+        if (item.status === status) {
+          return;
+        }
+        this._movedItemId = item.uid;
+        this._items = this._items.map(
+          (itm) => itm.uid === item.uid ? { ...itm, status } : itm
+        );
+        updateItem(this._api.callService, this._entityId, {
+          uid: item.uid,
+          summary: item.summary,
+          status
+        });
+      }
+      _canReorder(unavailable) {
+        return !unavailable && (!this._config?.display_order || this._config.display_order === "none" /* NONE */) && this._todoListSupportsFeature(8 /* MOVE_TODO_ITEM */);
+      }
+      _reorderStart() {
+        this._resetSwipe();
+        this._reordering = true;
+        this._moveAnimation.disabled = true;
+        this._suppressNextTap = true;
+      }
+      _reorderEnd() {
+        if (!this._reordering) {
+          return;
+        }
+        this._reordering = false;
+        window.setTimeout(() => {
+          this._moveAnimation.disabled = false;
+          this._suppressNextTap = false;
+        }, 0);
+      }
+      async _itemMoved(ev) {
+        ev.stopPropagation();
+        const { oldIndex, newIndex } = ev.detail;
+        this._moveItem(oldIndex, newIndex);
+      }
+      _findFirstItem(items, start, direction) {
+        let item;
+        let index = direction === "up" ? start - 1 : start;
+        while (item?.localName !== "ha-list-item-option") {
+          item = items[index];
+          index = direction === "up" ? index - 1 : index + 1;
+          if (!item) {
+            break;
+          }
+        }
+        return item;
+      }
+      async _moveItem(oldIndex, newIndex) {
+        await this.updateComplete;
+        const list = this._list;
+        const items = list.children;
+        const itemId = items[oldIndex].value;
+        const prevItemId = this._findFirstItem(
+          items,
+          newIndex,
+          newIndex < oldIndex ? "up" : "down"
+        )?.value;
+        const itemIndex = this._items.findIndex((itm) => itm.uid === itemId);
+        const item = this._items.splice(itemIndex, 1)[0];
+        if (!prevItemId) {
+          this._items.unshift(item);
+        } else {
+          const prevIndex = this._items.findIndex((itm) => itm.uid === prevItemId);
+          this._items.splice(prevIndex + 1, 0, item);
+        }
+        this._items = [...this._items];
+        await moveItem(this._api.callWS, this._entityId, itemId, prevItemId);
+      }
     };
-  }
-  _swipeEnd(ev) {
-    const swipe = this._swipe;
-    if (!swipe || swipe.pointerId !== ev.pointerId) {
-      return;
-    }
-    if (!swipe.horizontal) {
-      this._swipe = void 0;
-      return;
-    }
-    this._suppressNextTap = true;
-    window.setTimeout(() => {
-      this._suppressNextTap = false;
-    }, 0);
-    const action = this._swipeAction(swipe);
-    this._resetSwipe();
-    if (action) {
-      this._movedItemOffset = swipe.offset;
-      this._performSwipeAction(swipe.item.value, action);
-    }
-  }
-  _swipeCancel() {
-    this._resetSwipe();
-  }
-  _resetSwipe() {
-    const swipe = this._swipe;
-    this._swipe = void 0;
-    this._moveAnimation.disabled = this._reordering;
-    if (!swipe) {
-      return;
-    }
-    swipe.item.classList.remove("swiping");
-    swipe.item.style.transform = "";
-    if (!this._swipeIndicator) {
-      return;
-    }
-    this._card?.style.setProperty("--swipe-reveal", "0px");
-    this._card?.style.setProperty("--swipe-progress", "0");
-    this._swipeIndicator = { ...this._swipeIndicator, releasing: true };
-    clearTimeout(this._swipeReleaseTimeout);
-    this._swipeReleaseTimeout = window.setTimeout(() => {
-      this._swipeIndicator = void 0;
-    }, SWIPE_RELEASE_DURATION);
-  }
-  _swipeTriggerDistance(swipe) {
-    return Math.min(
-      SWIPE_MAX_TRIGGER_DISTANCE,
-      Math.max(
-        SWIPE_MIN_TRIGGER_DISTANCE,
-        swipe.item.clientWidth * SWIPE_TRIGGER_RATIO
-      )
-    );
-  }
-  _swipeAction(swipe, requireThreshold = true) {
-    if (requireThreshold && Math.abs(swipe.offset) < this._swipeTriggerDistance(swipe)) {
-      return void 0;
-    }
-    const item = this._getItem(swipe.item.value);
-    if (!item) {
-      return void 0;
-    }
-    const rtl = getComputedStyle(swipe.item).direction === "rtl";
-    const towardStart = rtl ? swipe.offset > 0 : swipe.offset < 0;
-    return getTodoSwipeAction(
-      item.status,
-      towardStart ? "start" : "end",
-      this._todoListSupportsFeature(2 /* DELETE_TODO_ITEM */)
-    );
-  }
-  _performSwipeAction(itemId, action) {
-    const item = this._getItem(itemId);
-    if (!item) {
-      return;
-    }
-    if (action === "delete") {
-      this._items = this._items.filter((itm) => itm.uid !== item.uid);
-      deleteItems(this._api.callService, this._entityId, [item.uid]);
-      return;
-    }
-    const status = action === "complete" ? "completed" /* Completed */ : "needs_action" /* NeedsAction */;
-    if (item.status === status) {
-      return;
-    }
-    this._movedItemId = item.uid;
-    this._items = this._items.map(
-      (itm) => itm.uid === item.uid ? { ...itm, status } : itm
-    );
-    updateItem(this._api.callService, this._entityId, {
-      uid: item.uid,
-      summary: item.summary,
-      status
-    });
-  }
-  _canReorder(unavailable) {
-    return !unavailable && (!this._config?.display_order || this._config.display_order === "none" /* NONE */) && this._todoListSupportsFeature(8 /* MOVE_TODO_ITEM */);
-  }
-  _reorderStart() {
-    this._resetSwipe();
-    this._reordering = true;
-    this._moveAnimation.disabled = true;
-    this._suppressNextTap = true;
-  }
-  _reorderEnd() {
-    if (!this._reordering) {
-      return;
-    }
-    this._reordering = false;
-    window.setTimeout(() => {
-      this._moveAnimation.disabled = false;
-      this._suppressNextTap = false;
-    }, 0);
-  }
-  async _itemMoved(ev) {
-    ev.stopPropagation();
-    const { oldIndex, newIndex } = ev.detail;
-    this._moveItem(oldIndex, newIndex);
-  }
-  _findFirstItem(items, start, direction) {
-    let item;
-    let index = direction === "up" ? start - 1 : start;
-    while (item?.localName !== "ha-list-item-option") {
-      item = items[index];
-      index = direction === "up" ? index - 1 : index + 1;
-      if (!item) {
-        break;
-      }
-    }
-    return item;
-  }
-  async _moveItem(oldIndex, newIndex) {
-    await this.updateComplete;
-    const list = this._list;
-    const items = list.children;
-    const itemId = items[oldIndex].value;
-    const prevItemId = this._findFirstItem(
-      items,
-      newIndex,
-      newIndex < oldIndex ? "up" : "down"
-    )?.value;
-    const itemIndex = this._items.findIndex((itm) => itm.uid === itemId);
-    const item = this._items.splice(itemIndex, 1)[0];
-    if (!prevItemId) {
-      this._items.unshift(item);
-    } else {
-      const prevIndex = this._items.findIndex((itm) => itm.uid === prevItemId);
-      this._items.splice(prevIndex + 1, 0, item);
-    }
-    this._items = [...this._items];
-    await moveItem(this._api.callWS, this._entityId, itemId, prevItemId);
-  }
-};
-HuiTodoListCard.styles = i5`
+    HuiTodoListCard.styles = i5`
     ha-card {
       position: relative;
       height: 100%;
@@ -9556,69 +13778,79 @@ HuiTodoListCard.styles = i5`
       color: var(--error-color);
     }
   `;
-__decorateClass([
-  r9()
-], HuiTodoListCard.prototype, "_config", 2);
-__decorateClass([
-  r9()
-], HuiTodoListCard.prototype, "_entityId", 2);
-__decorateClass([
-  r9(),
-  consumeEntityState({ entityIdPath: ["_entityId"] })
-], HuiTodoListCard.prototype, "_stateObj", 2);
-__decorateClass([
-  consume({ context: statesContext, subscribe: true })
-], HuiTodoListCard.prototype, "_states", 2);
-__decorateClass([
-  consume({ context: entitiesContext, subscribe: true })
-], HuiTodoListCard.prototype, "_entities", 2);
-__decorateClass([
-  r9(),
-  consume({ context: internationalizationContext, subscribe: true })
-], HuiTodoListCard.prototype, "_i18n", 2);
-__decorateClass([
-  consume({ context: formattersContext, subscribe: true })
-], HuiTodoListCard.prototype, "_formatters", 2);
-__decorateClass([
-  r9(),
-  consume({ context: configContext, subscribe: true }),
-  transform({
-    transformer: ({ config }) => config
-  })
-], HuiTodoListCard.prototype, "_hassConfig", 2);
-__decorateClass([
-  r9(),
-  consume({ context: uiContext, subscribe: true }),
-  transform({
-    transformer: ({ themes }) => themes
-  })
-], HuiTodoListCard.prototype, "_themes", 2);
-__decorateClass([
-  consume({ context: connectionContext, subscribe: true }),
-  transform({
-    transformer: ({ connection }) => connection
-  })
-], HuiTodoListCard.prototype, "_connection", 2);
-__decorateClass([
-  consume({ context: apiContext, subscribe: true })
-], HuiTodoListCard.prototype, "_api", 2);
-__decorateClass([
-  r9()
-], HuiTodoListCard.prototype, "_items", 2);
-__decorateClass([
-  e7("ha-input", true)
-], HuiTodoListCard.prototype, "_input", 2);
-__decorateClass([
-  e7("ha-list-selectable")
-], HuiTodoListCard.prototype, "_list", 2);
-__decorateClass([
-  e7("ha-card")
-], HuiTodoListCard.prototype, "_card", 2);
-__decorateClass([
-  r9()
-], HuiTodoListCard.prototype, "_swipeIndicator", 2);
+    __decorateClass([
+      r9()
+    ], HuiTodoListCard.prototype, "_config", 2);
+    __decorateClass([
+      r9()
+    ], HuiTodoListCard.prototype, "_entityId", 2);
+    __decorateClass([
+      r9(),
+      consumeEntityState({ entityIdPath: ["_entityId"] })
+    ], HuiTodoListCard.prototype, "_stateObj", 2);
+    __decorateClass([
+      consume({ context: statesContext, subscribe: true })
+    ], HuiTodoListCard.prototype, "_states", 2);
+    __decorateClass([
+      consume({ context: entitiesContext, subscribe: true })
+    ], HuiTodoListCard.prototype, "_entities", 2);
+    __decorateClass([
+      r9(),
+      consume({ context: internationalizationContext, subscribe: true })
+    ], HuiTodoListCard.prototype, "_i18n", 2);
+    __decorateClass([
+      consume({ context: formattersContext, subscribe: true })
+    ], HuiTodoListCard.prototype, "_formatters", 2);
+    __decorateClass([
+      r9(),
+      consume({ context: configContext, subscribe: true }),
+      transform({
+        transformer: ({ config }) => config
+      })
+    ], HuiTodoListCard.prototype, "_hassConfig", 2);
+    __decorateClass([
+      r9(),
+      consume({ context: uiContext, subscribe: true }),
+      transform({
+        transformer: ({ themes }) => themes
+      })
+    ], HuiTodoListCard.prototype, "_themes", 2);
+    __decorateClass([
+      consume({ context: connectionContext, subscribe: true }),
+      transform({
+        transformer: ({ connection }) => connection
+      })
+    ], HuiTodoListCard.prototype, "_connection", 2);
+    __decorateClass([
+      consume({ context: apiContext, subscribe: true })
+    ], HuiTodoListCard.prototype, "_api", 2);
+    __decorateClass([
+      r9()
+    ], HuiTodoListCard.prototype, "_items", 2);
+    __decorateClass([
+      e7("ha-input", true)
+    ], HuiTodoListCard.prototype, "_input", 2);
+    __decorateClass([
+      e7("ha-list-selectable")
+    ], HuiTodoListCard.prototype, "_list", 2);
+    __decorateClass([
+      e7("ha-card")
+    ], HuiTodoListCard.prototype, "_card", 2);
+    __decorateClass([
+      r9()
+    ], HuiTodoListCard.prototype, "_swipeIndicator", 2);
+  }
+});
+
+// src/swipe-todo-card.ts
+init_ha_runtime();
+init_hui_todo_list_card();
+init_hui_todo_list_editor();
 
 // ../frontend/node_modules/@lit-labs/observers/resize-controller.js
+init_async_directive();
+init_directive();
+init_is_server();
 var h6 = class {
   constructor(t8, { target: s9, config: h7, callback: e14, skipInitial: r11 }) {
     this.t = /* @__PURE__ */ new Set(), this.o = false, this.i = false, this.h = t8, null !== s9 && this.t.add(s9 ?? t8), this.l = h7, this.o = r11 ?? this.o, this.callback = e14, o7 || (window.ResizeObserver ? (this.u = new ResizeObserver((t9) => {
@@ -9667,8 +13899,12 @@ var e13 = e2(class extends f2 {
   }
 });
 
-// frontend/src/common/config/is_component_loaded.ts
-var isComponentLoaded = (hassConfig, component) => hassConfig && hassConfig.components.includes(component);
+// frontend/src/panels/todo/ha-panel-todo.ts
+init_mdi();
+init_lit();
+init_decorators();
+init_memoize_one_esm();
+init_is_component_loaded();
 
 // frontend/src/common/decorators/storage.ts
 var StorageClass = class {
@@ -9849,6 +14085,10 @@ function storage(options) {
   };
 }
 
+// frontend/src/panels/todo/ha-panel-todo.ts
+init_fire_event();
+init_supports_feature();
+
 // frontend/src/data/main_window.ts
 var MAIN_WINDOW_NAME = "ha-main-window";
 
@@ -9885,6 +14125,9 @@ var closeAllDialogs = async () => {
   }
   return true;
 };
+
+// frontend/src/common/navigate.ts
+init_fire_event();
 
 // frontend/src/common/url/current-path.ts
 var currentPath = () => false ? mainWindow.location.hash.substring(1) : mainWindow.location.pathname;
@@ -10026,6 +14269,7 @@ var extractSearchParamsObject = () => {
 };
 
 // frontend/src/common/url/query-params.ts
+init_ensure_array();
 var getSearchParam = (searchParams, key) => {
   if (typeof searchParams === "string") {
     return new URLSearchParams(searchParams).get(key);
@@ -10101,7 +14345,19 @@ var todoQueryParamConfig = {
 var decodeTodoQueryParams = (searchParams) => decodeQueryParams(searchParams, todoQueryParamConfig);
 var createTodoQueryString = (values) => createQueryString(values, todoQueryParamConfig);
 
+// frontend/src/panels/todo/ha-panel-todo.ts
+init_ha_dropdown();
+init_ha_dropdown_item();
+init_ha_icon_button();
+init_ha_svg_icon();
+
+// frontend/src/components/swipe-todo-two-pane-top-app-bar-fixed.ts
+init_lit();
+init_decorators();
+init_class_map2();
+
 // frontend/src/resources/styles.ts
+init_lit();
 var buttonLinkStyle = i5`
   button.link {
     background: none;
@@ -10368,6 +14624,9 @@ var baseEntrypointStyles = i5`
 `;
 
 // frontend/src/components/ha-top-app-bar-fixed.ts
+init_lit();
+init_decorators();
+init_class_map2();
 var PASSIVE_EVENT_OPTIONS = { passive: true };
 var haTopAppBarFixedStyles = i5`
   :host {
@@ -10835,6 +15094,9 @@ HaTwoPaneTopAppBarFixed = __decorateClass([
 var deleteConfigEntry = (hass, configEntryId) => hass.callApi("DELETE", `config/config_entries/entry/${configEntryId}`);
 
 // frontend/src/data/entity/entity_registry.ts
+init_memoize_one_esm();
+init_compute_domain();
+init_compare();
 var getExtendedEntityRegistryEntry = (callWS, entityId) => callWS({
   type: "config/entity_registry/get",
   entity_id: entityId
@@ -10879,6 +15141,9 @@ var sanitizeManifest = (manifest) => manifest ? {
 } : manifest;
 var fetchIntegrationManifest = (hass, integration) => hass.callWS({ type: "manifest/get", integration }).then(sanitizeManifest);
 
+// frontend/src/panels/todo/ha-panel-todo.ts
+init_todo();
+
 // src/shims/show-dialog-config-flow.ts
 var showConfigFlowDialog = (_element, dialogParams) => {
   const domain = dialogParams.startFlowHandler;
@@ -10886,6 +15151,9 @@ var showConfigFlowDialog = (_element, dialogParams) => {
     domain ? `/config/integrations/dashboard/add?domain=${encodeURIComponent(domain)}` : "/config/integrations/dashboard/add"
   );
 };
+
+// frontend/src/panels/todo/ha-panel-todo.ts
+init_show_dialog_box();
 
 // src/shims/show-ha-voice-command-dialog.ts
 var showVoiceCommandDialog = () => {
@@ -10897,6 +15165,7 @@ var showVoiceCommandDialog = () => {
 };
 
 // frontend/src/panels/todo/ha-panel-todo.ts
+init_show_dialog_todo_item_editor();
 var PanelTodo = class extends i7 {
   constructor() {
     super(...arguments);
@@ -11284,6 +15553,7 @@ PanelTodo = __decorateClass([
 
 // src/swipe-todo-card.ts
 var CARD_TAG = "swipe-todo-card";
+var EDITOR_TAG = "swipe-todo-card-editor";
 var PANEL_TAG = "swipe-todo-panel";
 var PATCH_STRINGS = {
   "ui.panel.lovelace.cards.todo-list.swipe_complete": {
@@ -11293,14 +15563,43 @@ var PATCH_STRINGS = {
   "ui.panel.lovelace.cards.todo-list.swipe_reactivate": {
     en: "Reactivate",
     de: "Wieder aktiv"
+  },
+  "ui.panel.lovelace.cards.todo-list.delete_duplicates": {
+    en: "Delete duplicate items",
+    de: "Doppelte Eintr\xE4ge l\xF6schen"
+  },
+  "ui.panel.lovelace.cards.todo-list.delete_duplicates_confirm_title": {
+    en: "Delete duplicate items?",
+    de: "Doppelte Eintr\xE4ge l\xF6schen?"
+  },
+  "ui.panel.lovelace.cards.todo-list.delete_duplicates_confirm_text": {
+    en: ({ number }) => `${number} duplicate ${number === 1 ? "item" : "items"} will be permanently deleted from the to-do list. Active items are kept.`,
+    de: ({ number }) => `${number} ${number === 1 ? "doppelter Eintrag wird" : "doppelte Eintr\xE4ge werden"} endg\xFCltig aus der To-do-Liste gel\xF6scht. Aktive Eintr\xE4ge bleiben erhalten.`
+  },
+  "ui.panel.lovelace.editor.card.todo-list.swipe_actions": {
+    en: "Swipe actions",
+    de: "Wischaktionen"
+  },
+  "ui.panel.lovelace.editor.card.todo-list.swipe_actions_helper": {
+    en: "Swipe an active item to complete it. Swipe a completed item toward the start to delete it, or toward the end to reactivate it.",
+    de: "Wische einen aktiven Eintrag, um ihn zu erledigen. Wische einen erledigten Eintrag zum Anfang, um ihn zu l\xF6schen, oder zum Ende, um ihn wieder zu aktivieren."
   }
 };
 var WITH_FALLBACKS = Symbol("swipe-todo-fallbacks");
-var withPatchStrings = (i18n) => {
-  if (i18n[WITH_FALLBACKS]) return i18n;
-  const language = i18n.language?.split("-")[0] ?? "en";
-  const localize = ((key, ...args) => i18n.localize(key, ...args) || PATCH_STRINGS[key]?.[language] || PATCH_STRINGS[key]?.en || "");
-  return { ...i18n, localize, [WITH_FALLBACKS]: true };
+var withFallbacks = (localize, language) => {
+  const lang = language?.split("-")[0] ?? "en";
+  return ((key, ...args) => {
+    const translated = localize(key, ...args);
+    if (translated) return translated;
+    const fallback = PATCH_STRINGS[key]?.[lang] ?? PATCH_STRINGS[key]?.en;
+    if (typeof fallback === "function") return fallback(args[0] ?? {});
+    return fallback ?? "";
+  });
+};
+var withPatchStrings = (target) => target[WITH_FALLBACKS] ? target : {
+  ...target,
+  localize: withFallbacks(target.localize, target.language),
+  [WITH_FALLBACKS]: true
 };
 var SwipeTodoCard = class extends HuiTodoListCard {
   // Swiping is what this card is for; the built-in card keeps it opt-in
@@ -11318,11 +15617,23 @@ var SwipeTodoCard = class extends HuiTodoListCard {
       type: `custom:${CARD_TAG}`
     };
   }
-  // The built-in editor fits; Home Assistant loads it together with its card
+  // The patched editor; Home Assistant's own one is loaded first because it
+  // brings the form components both of them render with
   static async getConfigElement() {
     await builtInTodoCardReady;
     const builtIn = customElements.get("hui-todo-list-card");
-    return builtIn.getConfigElement();
+    await builtIn.getConfigElement();
+    return document.createElement(EDITOR_TAG);
+  }
+};
+var SwipeTodoCardEditor = class extends HuiTodoListEditor {
+  setConfig(config) {
+    super.setConfig({ swipe_actions: true, ...config });
+  }
+  willUpdate(changedProps) {
+    if (changedProps.has("hass") && this.hass)
+      this.hass = withPatchStrings(this.hass);
+    super.willUpdate(changedProps);
   }
 };
 var PanelBase = customElements.get(`${PANEL_TAG}-base`);
@@ -11341,6 +15652,7 @@ var SwipeTodoPanel = class extends PanelBase {
 };
 if (!customElements.get(CARD_TAG)) {
   customElements.define("swipe-todo-card", SwipeTodoCard);
+  customElements.define("swipe-todo-card-editor", SwipeTodoCardEditor);
   customElements.define("swipe-todo-panel", SwipeTodoPanel);
   window.customCards = window.customCards || [];
   window.customCards.push({
@@ -11349,7 +15661,7 @@ if (!customElements.get(CARD_TAG)) {
     description: "The Home Assistant to-do list card with swipe actions and hold-to-reorder."
   });
   console.info(
-    `%c SWIPE-TODO-CARD %c v${"2.0.1"} `,
+    `%c SWIPE-TODO-CARD %c v${"2.0.2"} `,
     "color: white; background: #03a9f4; font-weight: bold",
     "color: #03a9f4; background: white; font-weight: bold"
   );
