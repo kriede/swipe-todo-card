@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.8.9
+
+- The swiped item now follows a real quadratic Bézier curve from the release
+  point to its new place (control point below the start, so it leaves
+  vertically and arrives horizontally), sampled into keyframes.
+- Fix: on large lists the curved move was skipped when re-rendering took longer
+  than the animation duration, which made the item jump left and then move
+  straight down.
+
 ## 1.8.8
 
 - The swiped item now moves on a curve to its new place: it starts vertically

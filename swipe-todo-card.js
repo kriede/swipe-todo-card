@@ -1,7 +1,9 @@
 /*
  * swipe-todo-card – to-do list card with swipe gestures for Home Assistant
- * Version 1.8.8 (2026-12-05)
+ * Version 1.8.9 (2026-12-05)
  *
+ * 1.8.9: The move after a swipe follows a real quadratic Bézier curve and is no longer
+ *        skipped when rendering a large list takes longer than the animation.
  * 1.8.8: The swiped item moves on a curve: it leaves vertically and arrives horizontally.
  * 1.8.7: A swiped item glides diagonally from where it was released to its new place
  *        instead of snapping back first.
@@ -52,8 +54,9 @@
  *   threshold: 0.3              # optional, share of the width that triggers (min. 70 px)
  *   language: de                # optional, overrides the user language (de | en)
  */
-const STC_VERSION = "1.8.8";
+const STC_VERSION = "1.8.9";
 const STC_MOVE_MS = 250;
+const STC_CURVE_STEPS = 24;
 const STC_REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
 // Touch swipes starting this close to the screen edge belong to the menu swipe-in.
 const STC_EDGE_ZONE = 24;
@@ -917,13 +920,12 @@ class SwipeTodoCard extends HTMLElement {
 
   // ... then let them glide from there to their new position; new elements fade in.
   _flipPlay(before) {
+    const moved = this._moved;
+    this._moved = null; // consumed by this render, however long it took
     if (!before.size || STC_REDUCED_MOTION.matches) return;
     const opts = { duration: STC_MOVE_MS, easing: "ease-in-out" };
-    const moved =
-      this._moved && Date.now() - this._moved.at < STC_MOVE_MS
-        ? `row-${this._moved.uid}`
-        : null;
-    const movedX = this._moved?.dx || 0;
+    const movedKey = moved ? `row-${moved.uid}` : null;
+    const movedX = moved?.dx || 0;
     this.shadowRoot.querySelectorAll("[data-flip]").forEach((el) => {
       const old = before.get(el.dataset.flip);
       if (old === undefined) {
@@ -931,37 +933,28 @@ class SwipeTodoCard extends HTMLElement {
         return;
       }
       const dy = old - el.getBoundingClientRect().top;
-      const isMoved = moved && el.dataset.flip === moved;
+      const isMoved = el.dataset.flip === movedKey;
       if (Math.abs(dy) < 1 && !(isMoved && Math.abs(movedX) >= 1)) return;
       if (isMoved) {
         // The item the user acted on travels from where it was released, above
-        // the others and slightly lifted, on a curve: the vertical part eases
-        // out and the horizontal part eases in, so it leaves vertically and
-        // arrives horizontally.
+        // the others and slightly lifted, along a quadratic Bézier curve whose
+        // control point sits below the start: it leaves vertically and arrives
+        // horizontally. Sampled into keyframes, since WAAPI interpolates linearly.
         el.style.zIndex = "1";
-        const shadow = "0 4px 12px rgba(0,0,0,.25)";
-        el.animate(
-          [
-            { transform: `translateY(${dy}px)`, boxShadow: shadow },
-            { boxShadow: shadow, offset: 0.8 },
-            { transform: "none", boxShadow: "none" },
-          ],
-          { duration: STC_MOVE_MS, easing: "cubic-bezier(0, 0, 0.2, 1)" },
-        ).finished.then(
+        const frames = [];
+        for (let i = 0; i <= STC_CURVE_STEPS; i++) {
+          const t = i / STC_CURVE_STEPS;
+          frames.push({
+            transform: `translate(${movedX * (1 - t * t)}px, ${dy * (1 - t) * (1 - t)}px)`,
+            boxShadow: `0 4px 12px rgba(0,0,0,${(0.25 * Math.min(1, (1 - t) / 0.2)).toFixed(3)})`,
+          });
+        }
+        el.animate(frames, opts).finished.then(
           () => {
             el.style.zIndex = "";
           },
           () => {},
         );
-        if (Math.abs(movedX) >= 1)
-          el.animate(
-            [{ transform: `translateX(${movedX}px)` }, { transform: "none" }],
-            {
-              duration: STC_MOVE_MS,
-              easing: "cubic-bezier(0.4, 0, 1, 1)",
-              composite: "add",
-            },
-          );
         return;
       }
       el.animate(
@@ -990,7 +983,7 @@ class SwipeTodoCard extends HTMLElement {
                 }
               : i,
           );
-    this._moved = { uid: it.uid, at: Date.now(), dx };
+    this._moved = { uid: it.uid, dx };
     this._requestRender();
     if (action === "complete")
       return this._call("update_item", { item: it.uid, status: "completed" });
