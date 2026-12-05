@@ -1,55 +1,47 @@
 # Swipe To-do List Card
 
-A custom Lovelace card and standalone panel for Home Assistant to-do lists,
-with swipe actions and long-press reordering.
+The Home Assistant to-do list card and to-do panel with **swipe actions**,
+**hold-to-reorder** and a curved move animation – installable with HACS, so you
+can try the feature without patching your Home Assistant frontend.
+
+The card and the panel are **not a re-implementation**. They are the original
+Home Assistant implementations, built from a patched checkout of the
+[Home Assistant frontend](https://github.com/home-assistant/frontend). The
+patch lives in the fork
+[kriede/frontend, branch `todo-list-swipe-actions`](https://github.com/kriede/frontend/tree/todo-list-swipe-actions)
+and is meant to become an upstream pull request. This repository only adds a
+build that turns that code into a standalone module (see
+[How it is built](#how-it-is-built)).
 
 ## Features
 
-- Add items from the card.
-- Tap an item to edit its name, description and due date, or to delete it.
-- Choose any available to-do list from the card's list selector. List icons
-  follow Home Assistant: the icon set in the entity settings, otherwise the
-  integration's icon (for example the shopping cart of the Shopping List).
-- Open the list's more-info dialog from the list menu; administrators can
-  change the list's name and icon there, and delete local to-do lists.
-- Open the add-item dialog using the floating Home Assistant button.
-- In panel layout, use a list pane on wide screens and a list dropdown on narrow
-  screens, with the list content centered at a maximum width of 500 pixels.
-- Swipe an active item left or right to complete it.
-- Swipe a completed item left to delete it, or right to reactivate it.
-- Keep swipe gestures away from the screen edge so they do not compete with
-  Home Assistant's navigation gestures.
-- Show themed swipe pills with localized labels, ellipsis, and a color change
-  when the swipe reaches its action threshold.
-- Hold an active item for one second, then drag it to reorder. This works with
-  touch and mouse when the to-do entity supports moving items.
-- Delete duplicate items. Comparison ignores case and repeated or surrounding
-  whitespace, and keeps an active item when possible.
-- Remove all completed items after confirmation.
-- Localized labels for English and German.
+Everything the built-in card and panel do, plus:
 
-The card is independent of Home Assistant's built-in to-do card. It does not
-replace or modify the built-in card.
+- Swipe an active item left or right to complete it; swipe a completed item
+  right to reactivate it or left to delete it.
+- A themed pill follows the finger, dimmed until releasing would trigger the
+  action and clearly brighter from then on. Swipes starting at the screen edge
+  are left to Home Assistant's own gestures.
+- The swiped item travels from where it was released along a curve to its new
+  section; the other items glide to their new positions.
+- Hold an active item for one second, then drag it to reorder (lists that
+  support moving items). No separate reorder mode.
+- The list rearranges immediately, before the backend confirms.
 
 ## Install with HACS
 
 1. In HACS, open the menu and choose **Custom repositories**.
-2. Add `https://github.com/kriede/swipe-todo-card` with category **Dashboard**.
+2. Add `https://github.com/kriede/swipe-todo-card` with the category
+   **Dashboard**.
 3. Find **Swipe To-do List Card** in HACS and download it.
-4. Reload the Home Assistant page.
 
-HACS installs the JavaScript file and registers it as a dashboard resource when
-resources are managed through the Home Assistant UI. If your dashboard resources
-are managed in YAML, add the module resource manually as described below.
+HACS installs `swipe-todo-card.js` and registers it as a dashboard resource.
 
-## Manual installation
+### Manual installation
 
-1. Copy `swipe-todo-card.js` to `/config/www/`.
-2. In **Settings → Dashboards → Resources**, add `/local/swipe-todo-card.js`
-   as a JavaScript module.
-3. Reload the Home Assistant page.
-
-For YAML-managed resources, add this under the `lovelace:` configuration:
+Copy `swipe-todo-card.js` from the
+[latest release](https://github.com/kriede/swipe-todo-card/releases) to
+`/config/www/` and add a dashboard resource:
 
 ```yaml
 lovelace:
@@ -58,79 +50,80 @@ lovelace:
       type: module
 ```
 
-## Add the card
+## Use the card
 
 ```yaml
 type: custom:swipe-todo-card
 entity: todo.shopping_list
 ```
 
-Optional configuration:
+The card accepts every option of the built-in `todo-list` card (`title`,
+`hide_completed`, `hide_create`, `hide_section_headers`, `display_order`,
+`item_tap_action`, `due_date_period`, …) and uses the built-in card editor.
+`swipe_actions` defaults to `true`; set it to `false` to get the plain card.
 
-```yaml
-type: custom:swipe-todo-card
-entity: todo.shopping_list
-title: Shopping list
-show_completed: true
-threshold: 0.3
-language: de
-```
+## Use the panel
 
-- `title`: Overrides the selected list's name.
-- `show_completed`: Shows completed items; defaults to `true`.
-- `threshold`: Fraction of the card width required to trigger a swipe; defaults
-  to `0.3` with a 70-pixel minimum.
-- `language`: Forces `en` or `de`. By default, the card follows the Home
-  Assistant user's language, then the browser language.
-- `layout`: Set to `panel` when using the card in a panel view to enable the
-  responsive list pane. The pane appears when the card is wider than 750 pixels.
-
-For a dedicated dashboard view:
-
-```yaml
-views:
-  - title: TODO
-    type: panel
-    cards:
-      - type: custom:swipe-todo-card
-        entity: todo.shopping_list
-        layout: panel
-```
-
-## Add the standalone panel
-
-The same module can also run as a [custom panel](https://www.home-assistant.io/integrations/panel_custom/).
-It has its own header without the dashboard toolbar. Narrow layouts show the
-list dropdown next to the sidebar button; wide layouts show the list pane on
-the left. The header's overflow menu opens the list's more-info dialog and, for
-administrators, deletes local to-do lists. The to-do list actions live in the
-overflow menus of the "Active" and "Completed" section headers, as in the
-native to-do card.
-
-Copy the module to `/config/www/` and add this to `configuration.yaml`:
+The panel is the Home Assistant to-do panel (list pane, list menu, add-item
+button) showing the swipe card. Add it as a
+[custom panel](https://www.home-assistant.io/integrations/panel_custom/) in
+`configuration.yaml`, then check the configuration and restart:
 
 ```yaml
 panel_custom:
   - name: swipe-todo-panel
     url_path: swipe-todo
-    sidebar_title: TODO
+    sidebar_title: To-do lists
     sidebar_icon: mdi:format-list-checkbox
     module_url: /local/swipe-todo-card.js
-    config:
-      entity: todo.shopping_list
 ```
 
-Replace `todo.shopping_list` with the list to open by default. The `config`
-block also accepts `title`, `show_completed`, `threshold`, and `language`.
-Add the entry to the existing `panel_custom` list if you already have one.
-Check the configuration and restart Home Assistant. The panel opens from
-**TODO** in the sidebar or at `/swipe-todo`; the built-in `/todo` is unchanged.
-A dashboard resource is needed only if you also use the Lovelace card.
+With HACS the module lives at
+`/hacsfiles/swipe-todo-card/swipe-todo-card.js`; use that as `module_url`.
+Append `?v=<version>` when updating so browsers do not keep the old file. The
+panel opens from the sidebar or at `/swipe-todo`; the built-in `/todo` panel is
+unchanged.
+
+## How it is built
+
+`scripts/build.ts` bundles `src/swipe-todo-card.ts` with
+[esbuild](https://esbuild.github.io/). The frontend sources come from the
+`frontend` git submodule (the fork at the patched commit):
+
+- `hui-todo-list-card.ts` is bundled as is, minus its `@customElement` line,
+  and registered as `swipe-todo-card` with `swipe_actions` on by default.
+- `ha-panel-todo.ts` is bundled as is, registered as `swipe-todo-panel`, with
+  its card type changed from `todo-list` to `custom:swipe-todo-card`.
+- Home Assistant components and dialogs are **not** bundled – the running
+  Home Assistant already provides them, and defining them twice would break it.
+  Two components that are not on every page are bundled under a
+  `swipe-todo-` prefix. Dialogs are reached through small shims in
+  `src/shims/` that let Home Assistant load its own dialogs.
+
+Every edit to an original file is a textual transform in `scripts/build.ts`
+that fails the build when its pattern no longer matches, so the build shows
+where the fork drifted from upstream. The `git diff` of the fork against
+upstream is the complete patch.
+
+### Building
+
+```sh
+git clone --recurse-submodules https://github.com/kriede/swipe-todo-card
+cd swipe-todo-card
+npm install
+npm run build        # writes swipe-todo-card.js
+```
+
+The frontend's own dependencies (`lit`, `@lit-labs/motion`, …) are needed to
+bundle. The build uses `frontend/node_modules` when you ran `yarn install` in
+the submodule, else a sibling checkout at `../frontend/node_modules`, else the
+directory in `HA_FRONTEND_NODE_MODULES`. `HA_FRONTEND_DIR` points the build to
+another frontend checkout, for example while working on the patch.
 
 ## Notes
 
-- Reordering is available only when the entity advertises the
-  `MOVE_TODO_ITEM` feature. Completed items cannot be reordered.
-- Deleting items is permanent. The card asks for confirmation before removing
-  duplicates or completed items.
-- This is a community custom card, not part of Home Assistant Core.
+- Translations the patch adds (the pill labels) fall back to built-in English
+  and German strings until they ship with Home Assistant.
+- The module is built against the frontend version of the submodule. After
+  a Home Assistant update, rebuild from a rebased fork if something looks off.
+- This is a community project, not part of Home Assistant Core.

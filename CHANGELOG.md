@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.0.0
+
+- Rebuilt from the Home Assistant frontend sources: the card is now the
+  original `hui-todo-list-card` and the panel the original `ha-panel-todo`
+  from the fork `kriede/frontend` (branch `todo-list-swipe-actions`), bundled
+  by `scripts/build.ts`. The fork's diff against upstream is the complete
+  patch and the basis for an upstream pull request.
+- Everything the built-in card and panel offer now works identically here:
+  item editor, due dates, descriptions, card editor, list pane, list menu,
+  create and delete lists, Assist.
+- Swipe pills are dimmed until the action threshold and brighter from then
+  on; the swiped item follows a quadratic Bézier curve from the release point;
+  reorder by holding an item for one second.
+- Removed the hand-written card, panel, dialogs and list selector of 1.x.
+
 ## 1.8.9
 
 - The swiped item now follows a real quadratic Bézier curve from the release
