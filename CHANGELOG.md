@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.6
+
+- Tap or click an item to edit it: name, description and due date (when the
+  list supports them) and a delete button, like the native to-do card. A swipe
+  or a one-second hold still triggers the swipe action or reordering.
+- The add-item dialog also offers description and due date when supported.
+
 ## 1.8.5
 
 - Add a list menu next to the list selector (card) and in the panel header

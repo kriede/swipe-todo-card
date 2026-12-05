@@ -6,6 +6,7 @@ with swipe actions and long-press reordering.
 ## Features
 
 - Add items from the card.
+- Tap an item to edit its name, description and due date, or to delete it.
 - Choose any available to-do list from the card's list selector. List icons
   follow Home Assistant: the icon set in the entity settings, otherwise the
   integration's icon (for example the shopping cart of the Shopping List).

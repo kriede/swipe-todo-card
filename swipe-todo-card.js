@@ -1,7 +1,9 @@
 /*
  * swipe-todo-card – to-do list card with swipe gestures for Home Assistant
- * Version 1.8.5 (2026-12-05)
+ * Version 1.8.6 (2026-12-05)
  *
+ * 1.8.6: Tap an item to edit it (name, description, due date, delete) in the item
+ *        dialog, which also offers description and due date when adding.
  * 1.8.5: List menu (card head / panel header) with "More info" (admins edit name and
  *        icon in the entity settings there) and "Delete list" for local lists (admins).
  * 1.8.4: List icons follow Home Assistant (entity registry icon, integration icon
@@ -47,7 +49,7 @@
  *   threshold: 0.3              # optional, share of the width that triggers (min. 70 px)
  *   language: de                # optional, overrides the user language (de | en)
  */
-const STC_VERSION = "1.8.5";
+const STC_VERSION = "1.8.6";
 const STC_MOVE_MS = 250;
 const STC_REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
 // Touch swipes starting this close to the screen edge belong to the menu swipe-in.
@@ -56,6 +58,11 @@ const STC_RELEASE_MS = 150;
 const STC_REORDER_HOLD_MS = 1000;
 const STC_REORDER_ANIMATION_MS = 150;
 const STC_MOVE_TODO_ITEM = 8;
+const STC_DELETE_TODO_ITEM = 2;
+const STC_UPDATE_TODO_ITEM = 4;
+const STC_SET_DUE_DATE = 16;
+const STC_SET_DUE_DATETIME = 32;
+const STC_SET_DESCRIPTION = 64;
 
 const STC_STRINGS = {
   en: {
@@ -64,6 +71,12 @@ const STC_STRINGS = {
     select_list: "Select to-do list",
     add_item: "Add item",
     task_name: "Task name",
+    edit_item: "Edit item",
+    description: "Description",
+    due_date: "Due date",
+    save_item: "Save item",
+    delete_item: "Delete item",
+    confirm_delete_item: "Do you want to delete this item?",
     cancel: "Cancel",
     error: "Error: {msg}",
     confirm_duplicates: "Delete {count} duplicate {count, item, items}?",
@@ -95,7 +108,13 @@ const STC_STRINGS = {
     todo_lists: "To-do-Listen",
     select_list: "To-do-Liste auswählen",
     add_item: "Eintrag hinzufügen",
-    task_name: "Aufgabe",
+    task_name: "Name der Aufgabe",
+    edit_item: "Eintrag bearbeiten",
+    description: "Beschreibung",
+    due_date: "Fälligkeitsdatum",
+    save_item: "Eintrag speichern",
+    delete_item: "Eintrag löschen",
+    confirm_delete_item: "Möchtest du diesen Eintrag löschen?",
     cancel: "Abbrechen",
     error: "Fehler: {msg}",
     confirm_duplicates:
@@ -381,19 +400,32 @@ class SwipeTodoCard extends HTMLElement {
     this._subscribe();
   }
 
-  _showAddItem() {
+  // Opens the add dialog, or the edit dialog when an item is given.
+  _showItemDialog(item) {
     const entity = this._config.entity;
     this.dispatchEvent(
       new CustomEvent("show-dialog", {
         detail: {
           dialogTag: "swipe-todo-add-dialog",
           dialogImport: () => Promise.resolve(),
-          dialogParams: { card: this, entity },
+          dialogParams: { card: this, entity, item },
         },
         bubbles: true,
         composed: true,
       }),
     );
+  }
+
+  _showAddItem() {
+    this._showItemDialog();
+  }
+
+  _supports(feature) {
+    const supported = Number(
+      this._hass?.states?.[this._config?.entity]?.attributes
+        ?.supported_features,
+    );
+    return (supported & feature) !== 0;
   }
 
   // Home Assistant's more-info dialog; admins reach the entity settings (name, icon) there.
@@ -1206,6 +1238,11 @@ class SwipeTodoCard extends HTMLElement {
       if (!active || (ev && ev.pointerId !== pid)) return;
       if (!horiz) {
         active = false;
+        // A plain tap (no swipe, no hold) opens the item for editing
+        if (ev && this._supports(STC_UPDATE_TODO_ITEM)) {
+          const it = this._itemByUid(uid);
+          if (it) this._showItemDialog(it);
+        }
         return;
       }
       if (Math.abs(dx) >= limitFor()) {
@@ -1259,33 +1296,52 @@ class SwipeTodoAddDialog extends HTMLElement {
     this.attachShadow({ mode: "open" });
   }
 
-  async showDialog({ card, entity }) {
+  async showDialog({ card, entity, item }) {
     this._closed = false;
     this._card = card;
     this._entity = entity;
+    this._item = item || null;
+    const t = (key) => card._t(key);
+    const editing = Boolean(item);
+    const canDescribe = card._supports(STC_SET_DESCRIPTION);
+    const canDue = card._supports(STC_SET_DUE_DATE | STC_SET_DUE_DATETIME);
+    const due = item?.due || "";
+    // Keep an existing time of day; new due dates are plain dates like in Home Assistant
+    const dueType =
+      due.includes("T") && card._supports(STC_SET_DUE_DATETIME)
+        ? "datetime-local"
+        : "date";
+    const dueValue = dueType === "date" ? due.slice(0, 10) : due.slice(0, 16);
     this.shadowRoot.innerHTML = `
       <style>
-        form { padding:var(--ha-space-4, 16px) var(--ha-space-6, 24px); }
+        form { padding:var(--ha-space-4, 16px) var(--ha-space-6, 24px); display:flex; flex-direction:column;
+          gap:var(--ha-space-4, 16px); }
         label { display:block; color:var(--secondary-text-color); margin-bottom:var(--ha-space-2, 8px); }
-        input { box-sizing:border-box; width:100%; min-height:48px; padding:var(--ha-space-3, 12px);
+        input, textarea { box-sizing:border-box; width:100%; min-height:48px; padding:var(--ha-space-3, 12px);
           border:1px solid var(--divider-color); border-radius:var(--ha-border-radius-sm, 8px);
           font:inherit; background:var(--card-background-color); color:var(--primary-text-color); }
-        input:focus-visible { outline:2px solid var(--primary-color); }
-        .error { color:var(--error-color); }
+        textarea { resize:vertical; min-height:72px; }
+        input:focus-visible, textarea:focus-visible { outline:2px solid var(--primary-color); }
+        .error { color:var(--error-color); margin:0; }
+        .delete { margin-inline-end:auto; }
       </style>
-      <ha-dialog open width="medium" header-title="${esc(card._t("add_item"))}"
+      <ha-dialog open width="medium" header-title="${esc(t(editing ? "edit_item" : "add_item"))}"
         header-subtitle="${esc(card._hass.states[entity]?.attributes?.friendly_name || entity)}">
-        <form><label for="summary">${esc(card._t("task_name"))}</label>
-          <input id="summary" name="summary" required autofocus autocomplete="off">
+        <form>
+          <div><label for="summary">${esc(t("task_name"))}</label>
+            <input id="summary" name="summary" required autofocus autocomplete="off" value="${esc(item?.summary || "")}"></div>
+          ${canDescribe ? `<div><label for="description">${esc(t("description"))}</label><textarea id="description" name="description">${esc(item?.description || "")}</textarea></div>` : ""}
+          ${canDue ? `<div><label for="due">${esc(t("due_date"))}</label><input id="due" name="due" type="${dueType}" value="${esc(dueValue)}"></div>` : ""}
           <p class="error" role="alert" hidden></p>
         </form>
         <ha-dialog-footer slot="footer">
-          <ha-button class="cancel" slot="secondaryAction" appearance="plain">${esc(card._t("cancel"))}</ha-button>
-          <ha-button class="submit" slot="primaryAction" disabled>${esc(card._t("add_item"))}</ha-button>
+          ${editing && card._supports(STC_DELETE_TODO_ITEM) ? `<ha-button class="delete" slot="secondaryAction" appearance="plain" variant="danger">${esc(t("delete_item"))}</ha-button>` : ""}
+          <ha-button class="cancel" slot="secondaryAction" appearance="plain">${esc(t("cancel"))}</ha-button>
+          <ha-button class="submit" slot="primaryAction" ${editing ? "" : "disabled"}>${esc(t(editing ? "save_item" : "add_item"))}</ha-button>
         </ha-dialog-footer>
       </ha-dialog>`;
     const root = this.shadowRoot;
-    const input = root.querySelector("input");
+    const input = root.querySelector("#summary");
     const submit = root.querySelector(".submit");
     const form = root.querySelector("form");
     input.addEventListener("input", () => {
@@ -1295,35 +1351,59 @@ class SwipeTodoAddDialog extends HTMLElement {
       ev.preventDefault();
       this._submit();
     });
+    form.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" && ev.target.localName !== "textarea") {
+        ev.preventDefault();
+        this._submit();
+      }
+    });
     submit.addEventListener("click", () => this._submit());
     root
       .querySelector(".cancel")
       .addEventListener("click", () => this.closeDialog());
+    root
+      .querySelector(".delete")
+      ?.addEventListener("click", () => this._delete());
     const dialog = root.querySelector("ha-dialog");
     dialog.addEventListener("closed", () => this.closeDialog());
     await dialog.updateComplete;
     input.focus();
+    if (editing) input.select();
   }
 
-  async _submit() {
-    if (this._saving) return;
-    const input = this.shadowRoot.querySelector("input");
-    const item = input.value.trim();
-    if (!item) {
-      input.reportValidity();
-      return;
+  // Service data for todo.add_item / todo.update_item; for updates only changed fields.
+  _collect() {
+    const root = this.shadowRoot;
+    const item = this._item;
+    const summary = root.querySelector("#summary").value.trim();
+    const data = item ? { item: item.uid } : { item: summary };
+    if (item && summary !== item.summary) data.rename = summary;
+    const description = root.querySelector("#description");
+    if (description) {
+      const value = description.value.trim();
+      if (!item ? value : value !== (item.description || ""))
+        data.description = value || null;
     }
+    const due = root.querySelector("#due");
+    if (due) {
+      const value = due.value;
+      const was = item?.due || "";
+      const key = due.type === "date" ? "due_date" : "due_datetime";
+      if (!item ? value : value !== (due.type === "date" ? was.slice(0, 10) : was.slice(0, 16)))
+        data[key] = value || null;
+    }
+    return data;
+  }
+
+  async _run(button, service, data) {
+    if (this._saving) return;
     this._saving = true;
-    const button = this.shadowRoot.querySelector(".submit");
     button.loading = true;
     button.disabled = true;
     try {
-      await this._card._hass.callService(
-        "todo",
-        "add_item",
-        { item },
-        { entity_id: this._entity },
-      );
+      await this._card._hass.callService("todo", service, data, {
+        entity_id: this._entity,
+      });
       this.closeDialog();
     } catch (e) {
       const error = this.shadowRoot.querySelector(".error");
@@ -1334,8 +1414,33 @@ class SwipeTodoAddDialog extends HTMLElement {
     } finally {
       this._saving = false;
       button.loading = false;
-      button.disabled = !input.value.trim();
+      button.disabled = false;
     }
+  }
+
+  async _submit() {
+    const input = this.shadowRoot.querySelector("#summary");
+    if (!input.value.trim()) {
+      input.reportValidity();
+      return;
+    }
+    const data = this._collect();
+    if (this._item && Object.keys(data).length === 1) {
+      this.closeDialog();
+      return;
+    }
+    await this._run(
+      this.shadowRoot.querySelector(".submit"),
+      this._item ? "update_item" : "add_item",
+      data,
+    );
+  }
+
+  async _delete() {
+    if (!confirm(this._card._t("confirm_delete_item"))) return;
+    await this._run(this.shadowRoot.querySelector(".delete"), "remove_item", {
+      item: this._item.uid,
+    });
   }
 
   closeDialog() {
