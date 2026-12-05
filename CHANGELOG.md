@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1
+
+- Cap the swipe action threshold at 200 CSS pixels on wide lists, preserving
+  the existing 30% threshold and 72-pixel minimum on narrower lists.
+
 ## 2.0.0
 
 - Rebuilt from the Home Assistant frontend sources: the card is now the

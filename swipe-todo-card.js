@@ -8293,6 +8293,7 @@ var ITEM_TAP_ACTION_EDIT = "edit";
 var ITEM_TAP_ACTION_TOGGLE = "toggle";
 var SWIPE_START_THRESHOLD = 10;
 var SWIPE_MIN_TRIGGER_DISTANCE = 72;
+var SWIPE_MAX_TRIGGER_DISTANCE = 200;
 var SWIPE_TRIGGER_RATIO = 0.3;
 var SWIPE_EDGE_ZONE = 24;
 var REORDER_HOLD_DURATION = 1e3;
@@ -9186,9 +9187,12 @@ var HuiTodoListCard = class extends i7 {
     }, SWIPE_RELEASE_DURATION);
   }
   _swipeTriggerDistance(swipe) {
-    return Math.max(
-      SWIPE_MIN_TRIGGER_DISTANCE,
-      swipe.item.clientWidth * SWIPE_TRIGGER_RATIO
+    return Math.min(
+      SWIPE_MAX_TRIGGER_DISTANCE,
+      Math.max(
+        SWIPE_MIN_TRIGGER_DISTANCE,
+        swipe.item.clientWidth * SWIPE_TRIGGER_RATIO
+      )
     );
   }
   _swipeAction(swipe, requireThreshold = true) {
@@ -11345,7 +11349,7 @@ if (!customElements.get(CARD_TAG)) {
     description: "The Home Assistant to-do list card with swipe actions and hold-to-reorder."
   });
   console.info(
-    `%c SWIPE-TODO-CARD %c v${"2.0.0"} `,
+    `%c SWIPE-TODO-CARD %c v${"2.0.1"} `,
     "color: white; background: #03a9f4; font-weight: bold",
     "color: #03a9f4; background: white; font-weight: bold"
   );

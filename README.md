@@ -22,6 +22,9 @@ Everything the built-in card and panel do, plus:
 - A themed pill follows the finger, dimmed until releasing would trigger the
   action and clearly brighter from then on. Swipes starting at the screen edge
   are left to Home Assistant's own gestures.
+- The action threshold is 30% of the item width, with a minimum of 72 CSS
+  pixels and a maximum of 200 CSS pixels (about half an iPhone 18 display
+  width), so wide lists need no longer swipe as far.
 - The swiped item travels from where it was released along a curve to its new
   section; the other items glide to their new positions.
 - Hold an active item for one second, then drag it to reorder (lists that
