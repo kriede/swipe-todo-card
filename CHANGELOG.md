@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.7
+
+- After a swipe action, the item glides diagonally from the position where it
+  was released to its new place in the list, instead of snapping back to the
+  left first and then moving down.
+
 ## 1.8.6
 
 - Tap or click an item to edit it: name, description and due date (when the

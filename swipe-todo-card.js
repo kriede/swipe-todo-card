@@ -1,7 +1,9 @@
 /*
  * swipe-todo-card – to-do list card with swipe gestures for Home Assistant
- * Version 1.8.6 (2026-12-05)
+ * Version 1.8.7 (2026-12-05)
  *
+ * 1.8.7: A swiped item glides diagonally from where it was released to its new place
+ *        instead of snapping back first.
  * 1.8.6: Tap an item to edit it (name, description, due date, delete) in the item
  *        dialog, which also offers description and due date when adding.
  * 1.8.5: List menu (card head / panel header) with "More info" (admins edit name and
@@ -49,7 +51,7 @@
  *   threshold: 0.3              # optional, share of the width that triggers (min. 70 px)
  *   language: de                # optional, overrides the user language (de | en)
  */
-const STC_VERSION = "1.8.6";
+const STC_VERSION = "1.8.7";
 const STC_MOVE_MS = 250;
 const STC_REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
 // Touch swipes starting this close to the screen edge belong to the menu swipe-in.
@@ -920,6 +922,7 @@ class SwipeTodoCard extends HTMLElement {
       this._moved && Date.now() - this._moved.at < STC_MOVE_MS
         ? `row-${this._moved.uid}`
         : null;
+    const movedX = this._moved?.dx || 0;
     this.shadowRoot.querySelectorAll("[data-flip]").forEach((el) => {
       const old = before.get(el.dataset.flip);
       if (old === undefined) {
@@ -927,14 +930,19 @@ class SwipeTodoCard extends HTMLElement {
         return;
       }
       const dy = old - el.getBoundingClientRect().top;
-      if (Math.abs(dy) < 1) return;
-      if (moved && el.dataset.flip === moved) {
-        // The item the user acted on travels above the others, slightly lifted
+      const isMoved = moved && el.dataset.flip === moved;
+      if (Math.abs(dy) < 1 && !(isMoved && Math.abs(movedX) >= 1)) return;
+      if (isMoved) {
+        // The item the user acted on travels from where it was released,
+        // above the others and slightly lifted, diagonally to its new place
         el.style.zIndex = "1";
         const shadow = "0 4px 12px rgba(0,0,0,.25)";
         el.animate(
           [
-            { transform: `translateY(${dy}px)`, boxShadow: shadow },
+            {
+              transform: `translate(${movedX}px, ${dy}px)`,
+              boxShadow: shadow,
+            },
             { boxShadow: shadow, offset: 0.8 },
             { transform: "none", boxShadow: "none" },
           ],
@@ -958,7 +966,8 @@ class SwipeTodoCard extends HTMLElement {
     return this._items.find((i) => i.uid === uid);
   }
 
-  _act(it, action) {
+  // dx: horizontal offset at which the swipe was released, used by the move animation
+  _act(it, action, dx = 0) {
     if (!it) return;
     // Optimistic change, so the list rearranges without waiting for Home Assistant
     this._items =
@@ -972,7 +981,7 @@ class SwipeTodoCard extends HTMLElement {
                 }
               : i,
           );
-    this._moved = { uid: it.uid, at: Date.now() };
+    this._moved = { uid: it.uid, at: Date.now(), dx };
     this._requestRender();
     if (action === "complete")
       return this._call("update_item", { item: it.uid, status: "completed" });
@@ -1254,8 +1263,9 @@ class SwipeTodoCard extends HTMLElement {
               ? "delete"
               : "reopen"
             : "complete";
+        const releasedAt = dx;
         reset();
-        this._act(it, action);
+        this._act(it, action, releasedAt);
       } else {
         reset();
       }
