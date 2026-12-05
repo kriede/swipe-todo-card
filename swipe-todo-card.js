@@ -1,7 +1,8 @@
 /*
  * swipe-todo-card – to-do list card with swipe gestures for Home Assistant
- * Version 1.8.7 (2026-12-05)
+ * Version 1.8.8 (2026-12-05)
  *
+ * 1.8.8: The swiped item moves on a curve: it leaves vertically and arrives horizontally.
  * 1.8.7: A swiped item glides diagonally from where it was released to its new place
  *        instead of snapping back first.
  * 1.8.6: Tap an item to edit it (name, description, due date, delete) in the item
@@ -51,7 +52,7 @@
  *   threshold: 0.3              # optional, share of the width that triggers (min. 70 px)
  *   language: de                # optional, overrides the user language (de | en)
  */
-const STC_VERSION = "1.8.7";
+const STC_VERSION = "1.8.8";
 const STC_MOVE_MS = 250;
 const STC_REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
 // Touch swipes starting this close to the screen edge belong to the menu swipe-in.
@@ -933,26 +934,34 @@ class SwipeTodoCard extends HTMLElement {
       const isMoved = moved && el.dataset.flip === moved;
       if (Math.abs(dy) < 1 && !(isMoved && Math.abs(movedX) >= 1)) return;
       if (isMoved) {
-        // The item the user acted on travels from where it was released,
-        // above the others and slightly lifted, diagonally to its new place
+        // The item the user acted on travels from where it was released, above
+        // the others and slightly lifted, on a curve: the vertical part eases
+        // out and the horizontal part eases in, so it leaves vertically and
+        // arrives horizontally.
         el.style.zIndex = "1";
         const shadow = "0 4px 12px rgba(0,0,0,.25)";
         el.animate(
           [
-            {
-              transform: `translate(${movedX}px, ${dy}px)`,
-              boxShadow: shadow,
-            },
+            { transform: `translateY(${dy}px)`, boxShadow: shadow },
             { boxShadow: shadow, offset: 0.8 },
             { transform: "none", boxShadow: "none" },
           ],
-          opts,
+          { duration: STC_MOVE_MS, easing: "cubic-bezier(0, 0, 0.2, 1)" },
         ).finished.then(
           () => {
             el.style.zIndex = "";
           },
           () => {},
         );
+        if (Math.abs(movedX) >= 1)
+          el.animate(
+            [{ transform: `translateX(${movedX}px)` }, { transform: "none" }],
+            {
+              duration: STC_MOVE_MS,
+              easing: "cubic-bezier(0.4, 0, 1, 1)",
+              composite: "add",
+            },
+          );
         return;
       }
       el.animate(

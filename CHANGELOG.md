@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.8
+
+- The swiped item now moves on a curve to its new place: it starts vertically
+  (the vertical movement eases out) and arrives horizontally (the horizontal
+  movement eases in).
+
 ## 1.8.7
 
 - After a swipe action, the item glides diagonally from the position where it
