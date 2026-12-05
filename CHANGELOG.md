@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.8.1
+
+- Swipe action pills keep a constant height and only fade in via opacity
+  (no more scale-in).
+- Swipe action pills stay slightly dimmed until the action threshold and then
+  become noticeably brighter instead of darker, in light and dark themes alike.
+
+## 1.8.0
+
+- Add a standalone custom panel with its own header, a compact list dropdown,
+  and a wide-screen list pane, without the dashboard toolbar.
+- Replace the native select with Home Assistant's dropdown and button components.
+- Add a floating add-item button and a dialog for creating an item.
+- Add a responsive panel layout with a list pane above 750 pixels and centered
+  list content capped at 500 pixels.
+- Ignore stale subscriptions when switching lists quickly.
+
 ## 1.7.0
 
 - Add a selector for switching between available to-do lists.

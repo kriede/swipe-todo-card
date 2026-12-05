@@ -1,7 +1,10 @@
 /*
  * swipe-todo-card – to-do list card with swipe gestures for Home Assistant
- * Version 1.7.0 (2026-12-04)
+ * Version 1.8.1 (2026-12-05)
  *
+ * 1.8.1: Swipe pills keep a constant height (opacity fade only) and get brighter,
+ *        not darker, once the action threshold is reached.
+ * 1.8.0: Add a standalone panel, responsive list controls, and an add-item button.
  * 1.7.0: Add a selector for switching between to-do lists.
  * 1.6.0: Add one-second hold-to-reorder and menu actions for duplicate and completed items.
  * 1.5.8: Fade in standard button fills and use their hover colors at the action threshold.
@@ -35,7 +38,7 @@
  *   threshold: 0.3              # optional, share of the width that triggers (min. 70 px)
  *   language: de                # optional, overrides the user language (de | en)
  */
-const STC_VERSION = "1.7.0";
+const STC_VERSION = "1.8.1";
 const STC_MOVE_MS = 250;
 const STC_REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
 // Touch swipes starting this close to the screen edge belong to the menu swipe-in.
@@ -48,7 +51,11 @@ const STC_MOVE_TODO_ITEM = 8;
 const STC_STRINGS = {
   en: {
     entity_required: "Please specify a todo.* entity (entity: todo.xyz)",
+    todo_lists: "To-do lists",
     select_list: "Select to-do list",
+    add_item: "Add item",
+    task_name: "Task name",
+    cancel: "Cancel",
     error: "Error: {msg}",
     confirm_duplicates: "Delete {count} duplicate {count, item, items}?",
     duplicates_deleted: "{count} duplicate {count, item, items} deleted",
@@ -72,13 +79,17 @@ const STC_STRINGS = {
   },
   de: {
     entity_required: "Bitte eine todo.* Entität angeben (entity: todo.xyz)",
+    todo_lists: "To-do-Listen",
     select_list: "To-do-Liste auswählen",
+    add_item: "Eintrag hinzufügen",
+    task_name: "Aufgabe",
+    cancel: "Abbrechen",
     error: "Fehler: {msg}",
     confirm_duplicates:
       "{count} {count, doppelten Eintrag, doppelte Einträge} löschen?",
     duplicates_deleted: "{count} {count, Duplikat, Duplikate} gelöscht",
     swipe_complete: "Erledigt",
-    swipe_reopen: "Wieder aktiv",
+    swipe_reopen: "unerledigt",
     swipe_delete: "Löschen",
     mark_complete: "Als erledigt markieren",
     mark_active: "Wieder aktivieren",
@@ -127,6 +138,12 @@ const norm = (s, lang) =>
     .replace(/\s+/g, " ")
     .toLocaleLowerCase(lang);
 
+const isTodoEntity = (entity) =>
+  typeof entity === "string" && entity.startsWith("todo.") && entity.length > 5;
+
+const entityRequired = (config) =>
+  STC_STRINGS[stcLang(config?.language || navigator.language)].entity_required;
+
 class SwipeTodoCard extends HTMLElement {
   constructor() {
     super();
@@ -134,6 +151,7 @@ class SwipeTodoCard extends HTMLElement {
     this._dragging = false;
     this._pendingRender = false;
     this._reorder = null;
+    this._subscriptionVersion = 0;
     this.attachShadow({ mode: "open" });
   }
 
@@ -145,20 +163,10 @@ class SwipeTodoCard extends HTMLElement {
   }
 
   setConfig(config) {
-    if (
-      !config ||
-      !config.entity ||
-      !String(config.entity).startsWith("todo.")
-    ) {
-      throw new Error(
-        stcFormat(
-          STC_STRINGS[stcLang(config?.language || navigator.language)]
-            .entity_required,
-        ),
-      );
-    }
+    if (!isTodoEntity(config?.entity)) throw new Error(entityRequired(config));
     const old = this._config?.entity;
     this._config = { show_completed: true, threshold: 0.3, ...config };
+    this._initialEntity = config.entity;
     if (old && old !== this._config.entity) this._subscribe();
     this._render();
   }
@@ -167,9 +175,14 @@ class SwipeTodoCard extends HTMLElement {
     const first = !this._hass;
     const oldLang = this._lang();
     const oldEntities = JSON.stringify(this._todoEntities());
+    const entity = this._config?.entity;
+    const oldFeatures =
+      this._hass?.states?.[entity]?.attributes?.supported_features;
     this._hass = hass;
     if (first && this.isConnected) this._subscribe();
     if (
+      first ||
+      oldFeatures !== hass?.states?.[entity]?.attributes?.supported_features ||
       this._lang() !== oldLang ||
       oldEntities !== JSON.stringify(this._todoEntities())
     ) {
@@ -216,7 +229,23 @@ class SwipeTodoCard extends HTMLElement {
   }
 
   connectedCallback() {
+    if (!this._config) return;
+    this._loadComponents();
     if (this._hass && !this._unsub) this._subscribe();
+  }
+
+  async _loadComponents() {
+    if (customElements.get("ha-card")) return;
+    try {
+      const helpers = await window.loadCardHelpers();
+      helpers.createCardElement({
+        type: "todo-list",
+        entity: this._config.entity,
+      });
+    } catch (e) {
+      this._error = e?.message || String(e);
+      this._requestRender();
+    }
   }
 
   disconnectedCallback() {
@@ -235,25 +264,32 @@ class SwipeTodoCard extends HTMLElement {
   async _subscribe() {
     this._unsubscribe();
     if (!this._hass || !this._config) return;
+    const version = this._subscriptionVersion;
+    const entity = this._config.entity;
     this._error = null;
     try {
-      this._unsub = await this._hass.connection.subscribeMessage(
+      const unsubscribe = await this._hass.connection.subscribeMessage(
         (msg) => {
+          if (version !== this._subscriptionVersion) return;
           const items = msg.items || [];
           // The confirmation of an optimistic change must not restart the animation
           if (JSON.stringify(items) === JSON.stringify(this._items)) return;
           this._items = items;
           this._requestRender();
         },
-        { type: "todo/item/subscribe", entity_id: this._config.entity },
+        { type: "todo/item/subscribe", entity_id: entity },
       );
+      if (version !== this._subscriptionVersion) unsubscribe();
+      else this._unsub = unsubscribe;
     } catch (e) {
+      if (version !== this._subscriptionVersion) return;
       this._error = e?.message || String(e);
       this._render();
     }
   }
 
   _unsubscribe() {
+    this._subscriptionVersion++;
     if (this._unsub) {
       try {
         this._unsub();
@@ -267,6 +303,40 @@ class SwipeTodoCard extends HTMLElement {
   _requestRender() {
     if (this._dragging) this._pendingRender = true;
     else this._render();
+  }
+
+  _selectList(entity) {
+    if (
+      !entity ||
+      entity === this._config.entity ||
+      !this._todoEntities().some((item) => item.entity === entity)
+    )
+      return;
+    this._cancelReorder();
+    this._config = { ...this._config, entity };
+    this._items = [];
+    this._error = null;
+    this._unsubscribe();
+    const input = this.shadowRoot.querySelector(".add input");
+    if (input) input.value = "";
+    if (this._customPanel) this.shadowRoot.querySelector(".main").scrollTop = 0;
+    this._render();
+    this._subscribe();
+  }
+
+  _showAddItem() {
+    const entity = this._config.entity;
+    this.dispatchEvent(
+      new CustomEvent("show-dialog", {
+        detail: {
+          dialogTag: "swipe-todo-add-dialog",
+          dialogImport: () => Promise.resolve(),
+          dialogParams: { card: this, entity },
+        },
+        bubbles: true,
+        composed: true,
+      }),
+    );
   }
 
   _call(service, data) {
@@ -373,18 +443,54 @@ class SwipeTodoCard extends HTMLElement {
   _render() {
     if (!this._config) return;
     const c = this._config;
+    const customPanel = this._customPanel;
     const open = this._items.filter((i) => i.status !== "completed");
     const done = this._items.filter((i) => i.status === "completed");
     const duplicates = this._duplicateItems();
     const prevInput = this.shadowRoot.querySelector(".add input");
     const keepVal = prevInput ? prevInput.value : "";
     const keepFocus = prevInput && this.shadowRoot.activeElement === prevInput;
+    const focused = this.shadowRoot.activeElement;
+    const focusList = focused?.matches(".lists, .lists ha-button, .list-row");
+    const mainScroll =
+      customPanel && this.shadowRoot.querySelector(".main")?.scrollTop;
+    const paneScroll =
+      customPanel && this.shadowRoot.querySelector(".list-pane")?.scrollTop;
     const title =
-      c.title ??
+      (c.entity === this._initialEntity ? c.title : undefined) ??
       this._hass?.states?.[c.entity]?.attributes?.friendly_name ??
       c.entity;
     const entities = this._todoEntities();
     const before = this._flipSnapshot();
+    const listSelector = `
+      <ha-dropdown class="lists">
+        <ha-button slot="trigger" aria-label="${esc(this._t("select_list"))}">
+          <div>${esc(title)}</div><ha-icon slot="end" icon="mdi:chevron-down"></ha-icon>
+        </ha-button>
+        ${entities
+          .map(
+            (item) =>
+              `<ha-dropdown-item value="${esc(item.entity)}" ${item.entity === c.entity ? "selected" : ""}>
+                <ha-icon slot="icon" icon="${esc(this._hass?.states?.[item.entity]?.attributes?.icon || "mdi:clipboard-list")}"></ha-icon>${esc(item.name)}
+              </ha-dropdown-item>`,
+          )
+          .join("")}
+      </ha-dropdown>`;
+
+    const listActions = `
+      <div class="menu-wrap">
+        <button class="menu-toggle" aria-label="${esc(this._t("actions"))}" aria-expanded="false">
+          <ha-icon icon="mdi:dots-vertical"></ha-icon>
+        </button>
+        <div class="menu" role="menu" hidden>
+          <button class="menu-action dedupe" role="menuitem" ${duplicates.length ? "" : "disabled"}>
+            ${esc(this._t("duplicates"))}${duplicates.length ? ` (${duplicates.length})` : ""}
+          </button>
+          <button class="menu-action remove-completed" role="menuitem" ${done.length ? "" : "disabled"}>
+            ${esc(this._t("remove_completed"))}${done.length ? ` (${done.length})` : ""}
+          </button>
+        </div>
+      </div>`;
 
     const row = (it) => {
       const isDone = it.status === "completed";
@@ -404,12 +510,69 @@ class SwipeTodoCard extends HTMLElement {
     this.shadowRoot.innerHTML = `
       <style>
         :host { display:block; }
+        .layout { min-width:0; container-type:inline-size; }
+        .workspace { display:flex; }
+        .list-pane { display:none; }
+        .main { flex:1; min-width:0; }
+        :host([panel]) .main { padding:var(--ha-space-2, 8px); padding-bottom:96px; }
+        :host([panel]) ha-card { max-width:500px; margin-inline:auto; }
+        :host([panel]) .list-pane { flex:0 0 250px; border-inline-end:1px solid var(--divider-color);
+          box-sizing:border-box; padding:var(--ha-space-2, 8px) 0; }
+        .list-row { display:block; width:100%; padding:0; border:0; background:transparent;
+          color:var(--primary-text-color); font:inherit; text-align:start; cursor:pointer; }
+        .list-row span { display:flex; align-items:center; gap:var(--ha-space-4, 16px); min-height:48px;
+          padding-inline:var(--ha-space-4, 16px); }
+        .list-row:hover { background:var(--secondary-background-color); }
+        .list-row[aria-current="true"] { color:var(--primary-color);
+          background:var(--ha-color-fill-primary-quiet-resting, var(--secondary-background-color)); }
+        .list-row:focus-visible { outline:2px solid var(--primary-color); outline-offset:-2px; }
+        .list-row ha-icon { flex:none; }
+        @container (min-width:751px) {
+          :host([panel]) .list-pane { display:block; }
+          :host([panel]) .lists { display:none; }
+          :host([panel]) .wide-title { display:block; }
+          .panel-header .panel-title { display:block; }
+        }
+        .wide-title { display:none; flex:1; min-width:0; margin:0;
+          font-size:var(--ha-card-header-font-size, 20px); font-weight:400; color:var(--primary-text-color); }
+        .fab { position:fixed; z-index:4;
+          inset-inline-end:calc(16px + var(--safe-area-inset-right, 0px));
+          bottom:calc(16px + var(--safe-area-inset-bottom, 0px));
+          --ha-button-box-shadow:var(--ha-box-shadow-l); }
+        .lists { flex:1; min-width:0; max-width:100%; }
+        .lists ha-button { max-width:100%; --ha-font-size-m:var(--ha-font-size-l, 16px); }
+        .lists ha-button div { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .lists ha-dropdown-item { max-width:80vw; }
         ha-card { padding: 12px 0 8px; overflow:hidden; }
         .head { display:flex; align-items:center; gap:8px; padding: 0 16px 8px; }
-        .list-select { flex:1; min-width:0; height:40px; padding:0 28px 0 0; border:0;
-          background:transparent; color:var(--primary-text-color); font:inherit;
-          font-size:var(--ha-card-header-font-size, 20px); font-weight:400; cursor:pointer; }
-        .list-select:focus-visible { outline:2px solid var(--primary-color); outline-offset:2px; border-radius:4px; }
+        :host(swipe-todo-panel) {
+          --panel-safe-height:calc(var(--safe-area-inset-top, 0px) + var(--safe-area-inset-bottom, 0px));
+          height:calc(100vh - var(--panel-safe-height));
+          height:calc(100dvh - var(--panel-safe-height));
+          overflow:hidden;
+        }
+        :host(swipe-todo-panel) .layout { display:flex; flex-direction:column; height:100%; }
+        :host(swipe-todo-panel) .workspace { flex:1; min-height:0; }
+        :host(swipe-todo-panel) .main, :host(swipe-todo-panel) .list-pane {
+          overflow:auto; overscroll-behavior:contain;
+        }
+        .panel-header {
+          display:flex; align-items:center; justify-content:space-between; gap:var(--ha-space-2, 8px);
+          box-sizing:border-box; flex:none; height:var(--header-height, 56px);
+          padding-inline:var(--ha-space-3, 12px); position:relative; z-index:2;
+          color:var(--app-header-text-color, var(--primary-text-color));
+          background:var(--app-header-background-color, var(--primary-background-color));
+          border-bottom:var(--app-header-border-bottom);
+        }
+        .panel-navigation { display:flex; align-items:center; min-width:0; }
+        .panel-navigation ha-menu-button { flex:none; }
+        .panel-navigation .lists ha-button, .panel-title { margin-inline-start:var(--ha-space-6, 24px); }
+        :host([narrow]) .panel-navigation .lists ha-button, :host([narrow]) .panel-title {
+          margin-inline-start:var(--ha-space-2, 8px);
+        }
+        .panel-title { display:none; margin-block:0; margin-inline-end:0;
+          font-size:var(--ha-font-size-xl, 20px); font-weight:400; }
+        .panel-header .menu-toggle { width:48px; height:48px; color:inherit; }
         .menu-wrap { position:relative; }
         .menu-toggle { width:40px; height:40px; padding:8px; border:0; border-radius:50%;
           background:transparent; color:var(--primary-text-color); cursor:pointer; }
@@ -423,12 +586,12 @@ class SwipeTodoCard extends HTMLElement {
         .menu-action:hover:not(:disabled) { background:var(--secondary-background-color); }
         .menu-action:disabled { color:var(--disabled-text-color, var(--secondary-text-color)); cursor:default; }
         .add { display:flex; gap:8px; padding: 0 16px 8px; }
-        .add input { flex:1; font: inherit; padding: 10px 12px; border-radius: 8px; border:1px solid var(--divider-color);
+        .add input { flex:1; min-width:0; font: inherit; padding: 10px 12px; border-radius: 8px; border:1px solid var(--divider-color);
           background: var(--card-background-color); color: var(--primary-text-color); }
         .sec { padding: 10px 16px 4px; color: var(--secondary-text-color); font-size: 13px; display:flex; justify-content:space-between; }
         .row { position:relative; overflow:hidden; user-select:none; -webkit-user-select:none; }
         /* Same look as the swipe actions in the Home Assistant to-do card (frontend PR):
-           a pill fills the revealed gap, fading and growing with progress. */
+           a pill fills the revealed gap and fades in with progress at a constant height. */
         .bg { position:absolute; inset:0; display:flex; align-items:center; padding: 0 var(--ha-space-2, 8px);
           box-sizing:border-box; pointer-events:none; visibility:hidden; }
         .bg.shown { visibility:visible; }
@@ -442,20 +605,20 @@ class SwipeTodoCard extends HTMLElement {
           font-size: var(--ha-font-size-l, 16px); font-weight: var(--ha-font-weight-medium, 500); line-height: 1;
           color: var(--ha-color-white, #fff);
           background-color: var(--pill-color);
-          opacity: var(--swipe-progress, 0); transform: scale(calc(0.5 + 0.5 * var(--swipe-progress, 0)));
-          transition: background-color var(--ha-animation-duration-fast, 150ms) ease-out; }
+          opacity: var(--swipe-progress, 0);
+          /* Dimmed until the action threshold, then noticeably brighter (works in light and dark themes). */
+          filter: brightness(0.7);
+          transition: filter var(--ha-animation-duration-fast, 150ms) ease-out; }
+        .bg.armed .pill { filter: brightness(1.1); }
         .pill ha-icon { --mdc-icon-size: 24px; flex: none; display:flex; }
         .pill span { min-width:0; overflow:hidden; text-overflow:ellipsis; }
         .bg.releasing .pill {
           transition: width var(--ha-animation-duration-fast, 150ms) ease-out,
             opacity var(--ha-animation-duration-fast, 150ms) ease-out,
-            transform var(--ha-animation-duration-fast, 150ms) ease-out; }
+            filter var(--ha-animation-duration-fast, 150ms) ease-out; }
         .bg.complete { --pill-color: var(--ha-color-fill-success-loud-resting, var(--success-color, #43a047)); }
-        .bg.complete.armed { --pill-color: var(--ha-color-fill-success-loud-hover, var(--success-color, #43a047)); }
         .bg.uncomplete { --pill-color: var(--ha-color-fill-primary-loud-resting, var(--primary-color, #03a9f4)); }
-        .bg.uncomplete.armed { --pill-color: var(--ha-color-fill-primary-loud-hover, var(--primary-color, #03a9f4)); }
         .bg.delete { --pill-color: var(--ha-color-fill-danger-loud-resting, var(--error-color, #db4437)); }
-        .bg.delete.armed { --pill-color: var(--ha-color-fill-danger-loud-hover, var(--error-color, #db4437)); }
         .fg { position:relative; display:flex; align-items:center; gap:8px; padding: 6px 16px; min-height: 40px;
           background: var(--card-background-color, var(--ha-card-background, #fff)); touch-action: pan-y; cursor: grab;
           border-bottom: 1px solid var(--divider-color); transition: transform .2s ease; }
@@ -471,49 +634,72 @@ class SwipeTodoCard extends HTMLElement {
         .err { color: var(--error-color); }
         .hint { padding: 8px 16px 0; font-size: 11px; color: var(--secondary-text-color); }
       </style>
+      <div class="layout">
+      ${
+        customPanel
+          ? `<header class="panel-header">
+              <div class="panel-navigation">
+                <ha-menu-button></ha-menu-button>
+                ${listSelector}
+                <h1 class="panel-title">${esc(customPanel.title || this._t("todo_lists"))}</h1>
+              </div>
+              ${listActions}
+            </header>`
+          : ""
+      }
+      <div class="workspace">
+      <nav class="list-pane" aria-label="${esc(this._t("select_list"))}">
+        ${entities
+          .map(
+            (
+              item,
+            ) => `<button class="list-row" data-entity="${esc(item.entity)}" aria-current="${item.entity === c.entity}">
+          <span><ha-icon icon="${esc(this._hass?.states?.[item.entity]?.attributes?.icon || "mdi:clipboard-list")}"></ha-icon>${esc(item.name)}</span>
+        </button>`,
+          )
+          .join("")}
+      </nav>
+      <div class="main"${customPanel ? ' role="main"' : ""}>
       <ha-card>
-        <div class="head">
-          <select class="list-select" aria-label="${esc(this._t("select_list"))}">
-            ${entities
-              .map(
-                (item) =>
-                  `<option value="${esc(item.entity)}" ${item.entity === c.entity ? "selected" : ""}>${esc(item.entity === c.entity ? title : item.name)}</option>`,
-              )
-              .join("")}
-          </select>
-          <div class="menu-wrap">
-            <button class="menu-toggle" aria-label="${esc(this._t("actions"))}" aria-expanded="false">
-              <ha-icon icon="mdi:dots-vertical"></ha-icon>
-            </button>
-            <div class="menu" role="menu" hidden>
-              <button class="menu-action dedupe" role="menuitem" ${duplicates.length ? "" : "disabled"}>
-                ${esc(this._t("duplicates"))}${duplicates.length ? ` (${duplicates.length})` : ""}
-              </button>
-              <button class="menu-action remove-completed" role="menuitem" ${done.length ? "" : "disabled"}>
-                ${esc(this._t("remove_completed"))}${done.length ? ` (${done.length})` : ""}
-              </button>
-            </div>
-          </div>
-        </div>
+        ${customPanel ? "" : `<div class="head">${listSelector}<h2 class="wide-title">${esc(title)}</h2>${listActions}</div>`}
         <div class="add"><input type="text" placeholder="${esc(this._t("add_placeholder"))}" enterkeyhint="done"></div>
         ${this._error ? `<div class="err">${esc(this._error)}</div>` : ""}
         <div class="sec" data-flip="sec-open"><span>${esc(this._t("active", { count: open.length }))}</span></div>
         ${open.length ? open.map(row).join("") : `<div class="empty" data-flip="empty">${esc(this._t("nothing_active"))}</div>`}
         ${c.show_completed && done.length ? `<div class="sec" data-flip="sec-done"><span>${esc(this._t("completed", { count: done.length }))}</span><span>${esc(this._t("completed_hint"))}</span></div>${done.map(row).join("")}` : ""}
         <div class="hint" data-flip="hint">${this._canReorder() && open.length ? `${esc(this._t("hold_to_reorder"))} · ` : ""}${esc(this._t("hint"))} · v${STC_VERSION}</div>
-      </ha-card>`;
+      </ha-card>
+      </div>
+      </div>
+      </div>
+      ${(Number(this._hass?.states?.[c.entity]?.attributes?.supported_features) & 1) !== 0 ? `<ha-button class="fab" size="l"><ha-icon slot="start" icon="mdi:plus"></ha-icon>${esc(this._t("add_item"))}</ha-button>` : ""}`;
 
-    const listSelect = this.shadowRoot.querySelector(".list-select");
-    listSelect.addEventListener("change", () => {
-      const entity = listSelect.value;
-      if (!entity || entity === this._config.entity) return;
-      this._config = { ...this._config, entity };
-      this._items = [];
-      this._error = null;
-      this._unsubscribe();
-      this._render();
-      this._subscribe();
-    });
+    this.toggleAttribute("panel", c.layout === "panel");
+    if (mainScroll)
+      this.shadowRoot.querySelector(".main").scrollTop = mainScroll;
+    if (paneScroll)
+      this.shadowRoot.querySelector(".list-pane").scrollTop = paneScroll;
+    if (focusList) {
+      const target = focused.matches(".list-row")
+        ? this.shadowRoot.querySelector('.list-row[aria-current="true"]')
+        : this.shadowRoot.querySelector(".lists ha-button");
+      target?.focus({ preventScroll: true });
+    }
+    this.shadowRoot
+      .querySelector(".lists")
+      .addEventListener("wa-select", (ev) => {
+        this._selectList(ev.detail.item.value);
+      });
+    this.shadowRoot
+      .querySelectorAll(".list-row")
+      .forEach((row) =>
+        row.addEventListener("click", () =>
+          this._selectList(row.dataset.entity),
+        ),
+      );
+    this.shadowRoot
+      .querySelector(".fab")
+      ?.addEventListener("click", () => this._showAddItem());
 
     const input = this.shadowRoot.querySelector(".add input");
     input.value = keepVal;
@@ -534,7 +720,7 @@ class SwipeTodoCard extends HTMLElement {
         menu.querySelector(".menu-action:not(:disabled)")?.focus();
     });
     const menuWrap = this.shadowRoot.querySelector(".menu-wrap");
-    this.shadowRoot.addEventListener("click", (ev) => {
+    this.shadowRoot.querySelector(".layout").addEventListener("click", (ev) => {
       if (!menuWrap.contains(ev.target) && !menu.hidden) {
         menu.hidden = true;
         menuToggle.setAttribute("aria-expanded", "false");
@@ -936,8 +1122,129 @@ class SwipeTodoCard extends HTMLElement {
   }
 }
 
+class SwipeTodoPanel extends SwipeTodoCard {
+  set narrow(narrow) {
+    this.toggleAttribute("narrow", narrow);
+  }
+
+  set panel(panel) {
+    this._customPanel = panel;
+    if (!isTodoEntity(panel?.config?.entity)) {
+      this.shadowRoot.textContent = entityRequired(panel?.config);
+      return;
+    }
+    this.setConfig({ ...panel.config, layout: "panel" });
+  }
+}
+
+class SwipeTodoAddDialog extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+  }
+
+  async showDialog({ card, entity }) {
+    this._closed = false;
+    this._card = card;
+    this._entity = entity;
+    this.shadowRoot.innerHTML = `
+      <style>
+        form { padding:var(--ha-space-4, 16px) var(--ha-space-6, 24px); }
+        label { display:block; color:var(--secondary-text-color); margin-bottom:var(--ha-space-2, 8px); }
+        input { box-sizing:border-box; width:100%; min-height:48px; padding:var(--ha-space-3, 12px);
+          border:1px solid var(--divider-color); border-radius:var(--ha-border-radius-sm, 8px);
+          font:inherit; background:var(--card-background-color); color:var(--primary-text-color); }
+        input:focus-visible { outline:2px solid var(--primary-color); }
+        .error { color:var(--error-color); }
+      </style>
+      <ha-dialog open width="medium" header-title="${esc(card._t("add_item"))}"
+        header-subtitle="${esc(card._hass.states[entity]?.attributes?.friendly_name || entity)}">
+        <form><label for="summary">${esc(card._t("task_name"))}</label>
+          <input id="summary" name="summary" required autofocus autocomplete="off">
+          <p class="error" role="alert" hidden></p>
+        </form>
+        <ha-dialog-footer slot="footer">
+          <ha-button class="cancel" slot="secondaryAction" appearance="plain">${esc(card._t("cancel"))}</ha-button>
+          <ha-button class="submit" slot="primaryAction" disabled>${esc(card._t("add_item"))}</ha-button>
+        </ha-dialog-footer>
+      </ha-dialog>`;
+    const root = this.shadowRoot;
+    const input = root.querySelector("input");
+    const submit = root.querySelector(".submit");
+    const form = root.querySelector("form");
+    input.addEventListener("input", () => {
+      submit.disabled = !input.value.trim();
+    });
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      this._submit();
+    });
+    submit.addEventListener("click", () => this._submit());
+    root
+      .querySelector(".cancel")
+      .addEventListener("click", () => this.closeDialog());
+    const dialog = root.querySelector("ha-dialog");
+    dialog.addEventListener("closed", () => this.closeDialog());
+    await dialog.updateComplete;
+    input.focus();
+  }
+
+  async _submit() {
+    if (this._saving) return;
+    const input = this.shadowRoot.querySelector("input");
+    const item = input.value.trim();
+    if (!item) {
+      input.reportValidity();
+      return;
+    }
+    this._saving = true;
+    const button = this.shadowRoot.querySelector(".submit");
+    button.loading = true;
+    button.disabled = true;
+    try {
+      await this._card._hass.callService(
+        "todo",
+        "add_item",
+        { item },
+        { entity_id: this._entity },
+      );
+      this.closeDialog();
+    } catch (e) {
+      const error = this.shadowRoot.querySelector(".error");
+      error.textContent = this._card._t("error", {
+        msg: e?.message || String(e),
+      });
+      error.hidden = false;
+    } finally {
+      this._saving = false;
+      button.loading = false;
+      button.disabled = !input.value.trim();
+    }
+  }
+
+  closeDialog() {
+    const dialog = this.shadowRoot.querySelector("ha-dialog");
+    if (dialog) dialog.open = false;
+    if (!this._closed) {
+      this._closed = true;
+      this.dispatchEvent(
+        new CustomEvent("dialog-closed", {
+          detail: { dialog: this.localName },
+          bubbles: true,
+          composed: true,
+        }),
+      );
+    }
+    return true;
+  }
+}
+
+if (!customElements.get("swipe-todo-add-dialog"))
+  customElements.define("swipe-todo-add-dialog", SwipeTodoAddDialog);
 if (!customElements.get("swipe-todo-card"))
   customElements.define("swipe-todo-card", SwipeTodoCard);
+if (!customElements.get("swipe-todo-panel"))
+  customElements.define("swipe-todo-panel", SwipeTodoPanel);
 window.customCards = window.customCards || [];
 if (!window.customCards.find((c) => c.type === "swipe-todo-card")) {
   window.customCards.push({
