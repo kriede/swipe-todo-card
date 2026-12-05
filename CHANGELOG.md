@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.4
+
+- List icons in the selector and the list pane follow Home Assistant's icon
+  resolution: state attribute, entity registry icon (set per entity in its
+  settings), the integration's icon translation (for example `mdi:cart` for
+  the Shopping List), then the domain default. Integration icons are fetched
+  once per platform and cached.
+
 ## 1.8.3
 
 - Match the look of the native Home Assistant to-do card: same texts

@@ -6,7 +6,9 @@ with swipe actions and long-press reordering.
 ## Features
 
 - Add items from the card.
-- Choose any available to-do list from the card's list selector.
+- Choose any available to-do list from the card's list selector. List icons
+  follow Home Assistant: the icon set in the entity settings, otherwise the
+  integration's icon (for example the shopping cart of the Shopping List).
 - Open the add-item dialog using the floating Home Assistant button.
 - In panel layout, use a list pane on wide screens and a list dropdown on narrow
   screens, with the list content centered at a maximum width of 500 pixels.

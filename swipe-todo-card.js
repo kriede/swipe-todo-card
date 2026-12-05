@@ -1,7 +1,9 @@
 /*
  * swipe-todo-card – to-do list card with swipe gestures for Home Assistant
- * Version 1.8.3 (2026-12-05)
+ * Version 1.8.4 (2026-12-05)
  *
+ * 1.8.4: List icons follow Home Assistant (entity registry icon, integration icon
+ *        translation, then the domain default), e.g. the Shopping List's cart.
  * 1.8.3: Match the native Home Assistant to-do card: same texts, add row, section
  *        headers with per-section menus, checkbox colors, spacing and dividers;
  *        the swipe legend and item counts are gone.
@@ -43,7 +45,7 @@
  *   threshold: 0.3              # optional, share of the width that triggers (min. 70 px)
  *   language: de                # optional, overrides the user language (de | en)
  */
-const STC_VERSION = "1.8.3";
+const STC_VERSION = "1.8.4";
 const STC_MOVE_MS = 250;
 const STC_REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
 // Touch swipes starting this close to the screen edge belong to the menu swipe-in.
@@ -143,6 +145,10 @@ const isTodoEntity = (entity) =>
 const entityRequired = (config) =>
   STC_STRINGS[stcLang(config?.language || navigator.language)].entity_required;
 
+const STC_DEFAULT_ICON = "mdi:clipboard-list";
+// Integration icon translations (frontend/get_icons), cached per platform and shared by all cards.
+const STC_PLATFORM_ICONS = new Map();
+
 class SwipeTodoCard extends HTMLElement {
   constructor() {
     super();
@@ -196,12 +202,14 @@ class SwipeTodoCard extends HTMLElement {
       .map(([entity, state]) => ({
         entity,
         name: String(state.attributes?.friendly_name || entity),
+        icon: this._entityIcon(entity),
       }));
     const selected = this._config?.entity;
     if (selected && !entities.some((item) => item.entity === selected)) {
       entities.push({
         entity: selected,
         name: String(states[selected]?.attributes?.friendly_name || selected),
+        icon: this._entityIcon(selected),
       });
     }
     const language = this._hass?.locale?.language || this._lang();
@@ -210,6 +218,40 @@ class SwipeTodoCard extends HTMLElement {
         a.name.localeCompare(b.name, language) ||
         a.entity.localeCompare(b.entity),
     );
+  }
+
+  // Same precedence as the Home Assistant frontend: state attribute, entity
+  // registry icon, the integration's icon translation, then the domain default.
+  _entityIcon(entity) {
+    const state = this._hass?.states?.[entity];
+    const registry = this._hass?.entities?.[entity];
+    if (state?.attributes?.icon) return state.attributes.icon;
+    if (registry?.icon) return registry.icon;
+    if (registry?.platform && registry.translation_key) {
+      const icons = this._platformIcons(registry.platform);
+      const icon = icons?.todo?.[registry.translation_key]?.default;
+      if (icon) return icon;
+    }
+    return STC_DEFAULT_ICON;
+  }
+
+  // Returns the cached icon translations of an integration, or null while they load.
+  _platformIcons(platform) {
+    const cached = STC_PLATFORM_ICONS.get(platform);
+    if (cached !== undefined) return cached instanceof Promise ? null : cached;
+    const loading = this._hass
+      .callWS({ type: "frontend/get_icons", category: "entity", integration: platform })
+      .then(
+        (result) => result?.resources?.[platform] || {},
+        () => ({}),
+      )
+      .then((icons) => {
+        STC_PLATFORM_ICONS.set(platform, icons);
+        this._requestRender();
+        return icons;
+      });
+    STC_PLATFORM_ICONS.set(platform, loading);
+    return null;
   }
 
   // Language: card option > Home Assistant user language > browser language.
@@ -468,7 +510,7 @@ class SwipeTodoCard extends HTMLElement {
           .map(
             (item) =>
               `<ha-dropdown-item value="${esc(item.entity)}" ${item.entity === c.entity ? "selected" : ""}>
-                <ha-icon slot="icon" icon="${esc(this._hass?.states?.[item.entity]?.attributes?.icon || "mdi:clipboard-list")}"></ha-icon>${esc(item.name)}
+                <ha-icon slot="icon" icon="${esc(item.icon)}"></ha-icon>${esc(item.name)}
               </ha-dropdown-item>`,
           )
           .join("")}
@@ -652,7 +694,7 @@ class SwipeTodoCard extends HTMLElement {
             (
               item,
             ) => `<button class="list-row" data-entity="${esc(item.entity)}" aria-current="${item.entity === c.entity}">
-          <span><ha-icon icon="${esc(this._hass?.states?.[item.entity]?.attributes?.icon || "mdi:clipboard-list")}"></ha-icon>${esc(item.name)}</span>
+          <span><ha-icon icon="${esc(item.icon)}"></ha-icon>${esc(item.name)}</span>
         </button>`,
           )
           .join("")}
