@@ -1,7 +1,9 @@
 /*
  * swipe-todo-card – to-do list card with swipe gestures for Home Assistant
- * Version 1.8.1 (2026-12-05)
+ * Version 1.8.2 (2026-12-05)
  *
+ * 1.8.2: Fix dropping a reordered item at the end of the active list (it ended up below
+ *        the completed items); the brighter armed state now switches without animation.
  * 1.8.1: Swipe pills keep a constant height (opacity fade only) and get brighter,
  *        not darker, once the action threshold is reached.
  * 1.8.0: Add a standalone panel, responsive list controls, and an add-item button.
@@ -38,7 +40,7 @@
  *   threshold: 0.3              # optional, share of the width that triggers (min. 70 px)
  *   language: de                # optional, overrides the user language (de | en)
  */
-const STC_VERSION = "1.8.1";
+const STC_VERSION = "1.8.2";
 const STC_MOVE_MS = 250;
 const STC_REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
 // Touch swipes starting this close to the screen edge belong to the menu swipe-in.
@@ -429,7 +431,7 @@ class SwipeTodoCard extends HTMLElement {
       ]),
     );
     const anchor =
-      this.shadowRoot.querySelector(".sec-done") ||
+      this.shadowRoot.querySelector('.sec[data-flip="sec-done"]') ||
       this.shadowRoot.querySelector(".hint");
     for (const uid of reorder.originalOrder) {
       const row = rows.get(uid);
@@ -606,16 +608,14 @@ class SwipeTodoCard extends HTMLElement {
           color: var(--ha-color-white, #fff);
           background-color: var(--pill-color);
           opacity: var(--swipe-progress, 0);
-          /* Dimmed until the action threshold, then noticeably brighter (works in light and dark themes). */
-          filter: brightness(0.7);
-          transition: filter var(--ha-animation-duration-fast, 150ms) ease-out; }
+          /* Dimmed until the action threshold, then abruptly brighter so the switch is clearly felt. */
+          filter: brightness(0.7); }
         .bg.armed .pill { filter: brightness(1.1); }
         .pill ha-icon { --mdc-icon-size: 24px; flex: none; display:flex; }
         .pill span { min-width:0; overflow:hidden; text-overflow:ellipsis; }
         .bg.releasing .pill {
           transition: width var(--ha-animation-duration-fast, 150ms) ease-out,
-            opacity var(--ha-animation-duration-fast, 150ms) ease-out,
-            filter var(--ha-animation-duration-fast, 150ms) ease-out; }
+            opacity var(--ha-animation-duration-fast, 150ms) ease-out; }
         .bg.complete { --pill-color: var(--ha-color-fill-success-loud-resting, var(--success-color, #43a047)); }
         .bg.uncomplete { --pill-color: var(--ha-color-fill-primary-loud-resting, var(--primary-color, #03a9f4)); }
         .bg.delete { --pill-color: var(--ha-color-fill-danger-loud-resting, var(--error-color, #db4437)); }
@@ -875,7 +875,7 @@ class SwipeTodoCard extends HTMLElement {
     );
     const insertion =
       anchor ||
-      this.shadowRoot.querySelector(".sec-done") ||
+      this.shadowRoot.querySelector('.sec[data-flip="sec-done"]') ||
       this.shadowRoot.querySelector(".hint");
     if (reorder.row.nextElementSibling === insertion) return;
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.2
+
+- Fix hold-to-reorder: dropping an item at the end of the active list no longer
+  places it below the completed items.
+- The brighter "armed" state of swipe action pills now switches instantly
+  instead of fading, so the threshold is easier to feel.
+
 ## 1.8.1
 
 - Swipe action pills keep a constant height and only fade in via opacity
