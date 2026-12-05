@@ -97,7 +97,8 @@ views:
 The same module can also run as a [custom panel](https://www.home-assistant.io/integrations/panel_custom/).
 It has its own header without the dashboard toolbar. Narrow layouts show the
 list dropdown next to the sidebar button; wide layouts show the list pane on
-the left. The header's overflow menu contains only the to-do list actions.
+the left. The to-do list actions live in the overflow menus of the "Active" and
+"Completed" section headers, as in the native to-do card.
 
 Copy the module to `/config/www/` and add this to `configuration.yaml`:
 

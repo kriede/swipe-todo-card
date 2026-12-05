@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.3
+
+- Match the look of the native Home Assistant to-do card: same texts
+  ("Active", "Completed", "Add item", "You have no to-do items!"), add row in
+  the `ha-input` style with a plus button, section headers with their own
+  overflow menus (delete duplicates / remove all completed items), grey
+  unchecked and primary-colored checked checkboxes, 40-pixel rows without
+  dividers, and a separator line before the completed section.
+- Remove the swipe legend, the hold-to-reorder hint, the item counts in the
+  section headers and the overflow menu in the card head and panel header.
+
 ## 1.8.2
 
 - Fix hold-to-reorder: dropping an item at the end of the active list no longer

@@ -1,7 +1,10 @@
 /*
  * swipe-todo-card – to-do list card with swipe gestures for Home Assistant
- * Version 1.8.2 (2026-12-05)
+ * Version 1.8.3 (2026-12-05)
  *
+ * 1.8.3: Match the native Home Assistant to-do card: same texts, add row, section
+ *        headers with per-section menus, checkbox colors, spacing and dividers;
+ *        the swipe legend and item counts are gone.
  * 1.8.2: Fix dropping a reordered item at the end of the active list (it ended up below
  *        the completed items); the brighter armed state now switches without animation.
  * 1.8.1: Swipe pills keep a constant height (opacity fade only) and get brighter,
@@ -40,7 +43,7 @@
  *   threshold: 0.3              # optional, share of the width that triggers (min. 70 px)
  *   language: de                # optional, overrides the user language (de | en)
  */
-const STC_VERSION = "1.8.2";
+const STC_VERSION = "1.8.3";
 const STC_MOVE_MS = 250;
 const STC_REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
 // Touch swipes starting this close to the screen edge belong to the menu swipe-in.
@@ -67,17 +70,14 @@ const STC_STRINGS = {
     mark_complete: "Mark as completed",
     mark_active: "Reactivate",
     toggle: "Toggle",
-    add_placeholder: "Add item …",
-    active: "Active ({count})",
-    completed: "Completed ({count})",
-    completed_hint: "← delete · reactivate →",
-    nothing_active: "Nothing to do",
-    actions: "To-do list actions",
+    add_placeholder: "Add item",
+    active: "Active",
+    completed: "Completed",
+    nothing_active: "You have no to-do items!",
+    menu: "Menu",
     duplicates: "Delete duplicate items",
     remove_completed: "Remove all completed items",
     confirm_completed: "Remove all completed items ({count})?",
-    hold_to_reorder: "Hold an active item for 1 second to reorder",
-    hint: "Swipe: active → completed · completed ← delete / → reactivate",
   },
   de: {
     entity_required: "Bitte eine todo.* Entität angeben (entity: todo.xyz)",
@@ -97,16 +97,13 @@ const STC_STRINGS = {
     mark_active: "Wieder aktivieren",
     toggle: "Umschalten",
     duplicates: "Doppelte Einträge löschen",
-    actions: "Listenaktionen",
-    remove_completed: "Alle erledigten Einträge entfernen",
-    confirm_completed: "Alle erledigten Einträge ({count}) entfernen?",
-    hold_to_reorder: "Offenen Eintrag 1 Sekunde halten, um ihn zu sortieren",
-    add_placeholder: "Eintrag hinzufügen …",
-    active: "Offen ({count})",
-    completed: "Erledigt ({count})",
-    completed_hint: "← löschen · wieder aktiv →",
-    nothing_active: "Nichts offen",
-    hint: "Wischen: offen → erledigt · erledigt ← löschen / → wieder aktiv",
+    menu: "Menü",
+    remove_completed: "Erledigte Einträge entfernen",
+    confirm_completed: "Erledigte Einträge ({count}) entfernen?",
+    add_placeholder: "Eintrag hinzufügen",
+    active: "Aktiv",
+    completed: "Erledigt",
+    nothing_active: "Du hast keine Aufgaben!",
   },
 };
 
@@ -430,9 +427,7 @@ class SwipeTodoCard extends HTMLElement {
         row,
       ]),
     );
-    const anchor =
-      this.shadowRoot.querySelector('.sec[data-flip="sec-done"]') ||
-      this.shadowRoot.querySelector(".hint");
+    const anchor = this.shadowRoot.querySelector('[data-flip="sec-done"]');
     for (const uid of reorder.originalOrder) {
       const row = rows.get(uid);
       if (row) row.parentNode.insertBefore(row, anchor);
@@ -479,20 +474,14 @@ class SwipeTodoCard extends HTMLElement {
           .join("")}
       </ha-dropdown>`;
 
-    const listActions = `
-      <div class="menu-wrap">
-        <button class="menu-toggle" aria-label="${esc(this._t("actions"))}" aria-expanded="false">
-          <ha-icon icon="mdi:dots-vertical"></ha-icon>
-        </button>
-        <div class="menu" role="menu" hidden>
-          <button class="menu-action dedupe" role="menuitem" ${duplicates.length ? "" : "disabled"}>
-            ${esc(this._t("duplicates"))}${duplicates.length ? ` (${duplicates.length})` : ""}
-          </button>
-          <button class="menu-action remove-completed" role="menuitem" ${done.length ? "" : "disabled"}>
-            ${esc(this._t("remove_completed"))}${done.length ? ` (${done.length})` : ""}
-          </button>
-        </div>
-      </div>`;
+    // One overflow menu per section, like the Home Assistant to-do card.
+    const sectionMenu = (action, label, icon, enabled) => `
+      <ha-dropdown class="sec-menu" placement="bottom-end">
+        <ha-icon-button slot="trigger" label="${esc(this._t("menu"))}"><ha-icon icon="mdi:dots-vertical"></ha-icon></ha-icon-button>
+        <ha-dropdown-item value="${action}" variant="danger" ${enabled ? "" : "disabled"}>
+          <ha-icon slot="icon" icon="${icon}"></ha-icon>${esc(label)}
+        </ha-dropdown-item>
+      </ha-dropdown>`;
 
     const row = (it) => {
       const isDone = it.status === "completed";
@@ -545,8 +534,8 @@ class SwipeTodoCard extends HTMLElement {
         .lists ha-button { max-width:100%; --ha-font-size-m:var(--ha-font-size-l, 16px); }
         .lists ha-button div { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
         .lists ha-dropdown-item { max-width:80vw; }
-        ha-card { padding: 12px 0 8px; overflow:hidden; }
-        .head { display:flex; align-items:center; gap:8px; padding: 0 16px 8px; }
+        ha-card { padding: 0 0 8px; overflow:hidden; }
+        .head { display:flex; align-items:center; gap:8px; padding: 12px 16px 0; }
         :host(swipe-todo-panel) {
           --panel-safe-height:calc(var(--safe-area-inset-top, 0px) + var(--safe-area-inset-bottom, 0px));
           height:calc(100vh - var(--panel-safe-height));
@@ -574,23 +563,31 @@ class SwipeTodoCard extends HTMLElement {
         }
         .panel-title { display:none; margin-block:0; margin-inline-end:0;
           font-size:var(--ha-font-size-xl, 20px); font-weight:400; }
-        .panel-header .menu-toggle { width:48px; height:48px; color:inherit; }
-        .menu-wrap { position:relative; }
-        .menu-toggle { width:40px; height:40px; padding:8px; border:0; border-radius:50%;
-          background:transparent; color:var(--primary-text-color); cursor:pointer; }
-        .menu-toggle:hover { background:var(--secondary-background-color); }
-        .menu { position:absolute; z-index:2; inset-inline-end:0; top:100%; min-width:220px;
-          padding:4px 0; border-radius:var(--ha-border-radius-lg, 12px);
-          background:var(--card-background-color); box-shadow:0 4px 16px rgba(0,0,0,.24); }
-        .menu[hidden] { display:none; }
-        .menu-action { display:block; width:100%; padding:12px 16px; border:0; background:transparent;
-          color:var(--primary-text-color); text-align:start; font:inherit; cursor:pointer; }
-        .menu-action:hover:not(:disabled) { background:var(--secondary-background-color); }
-        .menu-action:disabled { color:var(--disabled-text-color, var(--secondary-text-color)); cursor:default; }
-        .add { display:flex; gap:8px; padding: 0 16px 8px; }
-        .add input { flex:1; min-width:0; font: inherit; padding: 10px 12px; border-radius: 8px; border:1px solid var(--divider-color);
-          background: var(--card-background-color); color: var(--primary-text-color); }
-        .sec { padding: 10px 16px 4px; color: var(--secondary-text-color); font-size: 13px; display:flex; justify-content:space-between; }
+        .sec-menu ha-icon-button { color: var(--primary-text-color); }
+        /* Add row: same look as ha-input (material appearance) with the plus button at the end */
+        .add { padding: 16px; }
+        .add-box { position:relative; display:flex; align-items:center; gap:8px; height:56px; box-sizing:border-box;
+          padding: 0 16px; background: var(--ha-color-form-background, var(--secondary-background-color));
+          border-radius: var(--ha-border-radius-sm, 4px) var(--ha-border-radius-sm, 4px) 0 0;
+          transition: background-color var(--ha-animation-duration-fast, 150ms) ease-in-out; }
+        .add-box:hover { background: var(--ha-color-form-background-hover, var(--secondary-background-color)); }
+        .add-box::after { content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+          background: var(--ha-color-border-neutral-loud, var(--secondary-text-color));
+          transition: height var(--ha-animation-duration-fast, 150ms) ease-in-out,
+            background-color var(--ha-animation-duration-fast, 150ms) ease-in-out; }
+        .add-box:focus-within::after { height:2px; background: var(--primary-color); }
+        .add input { flex:1; min-width:0; height:100%; padding:0; border:0; outline:none; background:transparent;
+          font: inherit; font-size: var(--ha-font-size-l, 16px); color: var(--primary-text-color); }
+        .add input::placeholder { color: var(--ha-color-neutral-60, var(--secondary-text-color)); }
+        .add-btn { flex:none; width:32px; height:32px; padding:4px; border:0; border-radius:50%; display:flex;
+          background:transparent; color: var(--primary-text-color); cursor:pointer; }
+        .add-btn:hover { background: var(--ha-color-fill-neutral-quiet-hover, rgba(127,127,127,.12)); }
+        .add-btn ha-icon { --mdc-icon-size: 24px; }
+        .sec { display:flex; align-items:center; justify-content:space-between; min-height:48px;
+          padding: 0 16px; margin-top: 8px; }
+        .sec h2 { margin:0; color: var(--primary-text-color); font-size: inherit;
+          font-weight: var(--ha-font-weight-medium, 500); }
+        .divider { height:1px; margin: 10px 0; background: var(--divider-color); }
         .row { position:relative; overflow:hidden; user-select:none; -webkit-user-select:none; }
         /* Same look as the swipe actions in the Home Assistant to-do card (frontend PR):
            a pill fills the revealed gap and fades in with progress at a constant height. */
@@ -619,20 +616,22 @@ class SwipeTodoCard extends HTMLElement {
         .bg.complete { --pill-color: var(--ha-color-fill-success-loud-resting, var(--success-color, #43a047)); }
         .bg.uncomplete { --pill-color: var(--ha-color-fill-primary-loud-resting, var(--primary-color, #03a9f4)); }
         .bg.delete { --pill-color: var(--ha-color-fill-danger-loud-resting, var(--error-color, #db4437)); }
-        .fg { position:relative; display:flex; align-items:center; gap:8px; padding: 6px 16px; min-height: 40px;
+        .fg { position:relative; display:flex; align-items:center; gap:0; padding: 0 16px 0 21px; min-height: 40px;
           background: var(--card-background-color, var(--ha-card-background, #fff)); touch-action: pan-y; cursor: grab;
-          border-bottom: 1px solid var(--divider-color); transition: transform .2s ease; }
+          transition: transform .2s ease; }
         .fg.dragging { transition: none; cursor: grabbing; }
         .fg.reorder-chosen { z-index:1; cursor:grabbing; border-radius:var(--ha-border-radius-sm, 8px);
           box-shadow:inset 0 0 0 2px var(--primary-color); }
-        .chk { background:none; border:0; padding:4px; color: var(--primary-color); cursor:pointer; display:flex; }
-        .txt { flex:1; color: var(--primary-text-color); word-break: break-word; }
+        /* Checkbox like ha-checkbox: 18 px box at 26 px, text at 49 px; grey outline, primary color when checked */
+        .chk { flex:none; width:28px; height:40px; padding:2px; box-sizing:border-box; background:none; border:0;
+          border-radius:0; color: var(--secondary-text-color); cursor:pointer; display:flex; align-items:center; }
+        .chk ha-icon { --mdc-icon-size: 24px; }
+        .txt { flex:1; min-width:0; padding: 8px 0; color: var(--primary-text-color); word-break: break-word; }
         .txt small { display:block; color: var(--secondary-text-color); }
-        .done .txt { color: var(--secondary-text-color); text-decoration: line-through; }
-        .done .chk { color: var(--secondary-text-color); }
-        .empty, .err { padding: 12px 16px; color: var(--secondary-text-color); }
-        .err { color: var(--error-color); }
-        .hint { padding: 8px 16px 0; font-size: 11px; color: var(--secondary-text-color); }
+        .done .txt { text-decoration: line-through; }
+        .done .chk { color: var(--primary-color); }
+        .empty { display:inline-block; margin:0; padding: 16px 32px; color: var(--primary-text-color); }
+        .err { padding: 12px 16px; color: var(--error-color); }
       </style>
       <div class="layout">
       ${
@@ -643,7 +642,6 @@ class SwipeTodoCard extends HTMLElement {
                 ${listSelector}
                 <h1 class="panel-title">${esc(customPanel.title || this._t("todo_lists"))}</h1>
               </div>
-              ${listActions}
             </header>`
           : ""
       }
@@ -661,13 +659,24 @@ class SwipeTodoCard extends HTMLElement {
       </nav>
       <div class="main"${customPanel ? ' role="main"' : ""}>
       <ha-card>
-        ${customPanel ? "" : `<div class="head">${listSelector}<h2 class="wide-title">${esc(title)}</h2>${listActions}</div>`}
-        <div class="add"><input type="text" placeholder="${esc(this._t("add_placeholder"))}" enterkeyhint="done"></div>
+        ${customPanel ? "" : `<div class="head">${listSelector}<h2 class="wide-title">${esc(title)}</h2></div>`}
+        <div class="add">
+          <div class="add-box">
+            <input type="text" placeholder="${esc(this._t("add_placeholder"))}" aria-label="${esc(this._t("add_item"))}" enterkeyhint="done">
+            <button class="add-btn" aria-label="${esc(this._t("add_item"))}"><ha-icon icon="mdi:plus"></ha-icon></button>
+          </div>
+        </div>
         ${this._error ? `<div class="err">${esc(this._error)}</div>` : ""}
-        <div class="sec" data-flip="sec-open"><span>${esc(this._t("active", { count: open.length }))}</span></div>
-        ${open.length ? open.map(row).join("") : `<div class="empty" data-flip="empty">${esc(this._t("nothing_active"))}</div>`}
-        ${c.show_completed && done.length ? `<div class="sec" data-flip="sec-done"><span>${esc(this._t("completed", { count: done.length }))}</span><span>${esc(this._t("completed_hint"))}</span></div>${done.map(row).join("")}` : ""}
-        <div class="hint" data-flip="hint">${this._canReorder() && open.length ? `${esc(this._t("hold_to_reorder"))} · ` : ""}${esc(this._t("hint"))} · v${STC_VERSION}</div>
+        ${
+          open.length
+            ? `<div class="sec" data-flip="sec-open"><h2>${esc(this._t("active"))}</h2>${sectionMenu("dedupe", this._t("duplicates"), "mdi:content-duplicate", duplicates.length > 0)}</div>${open.map(row).join("")}`
+            : `<p class="empty" data-flip="empty">${esc(this._t("nothing_active"))}</p>`
+        }
+        ${
+          c.show_completed && done.length
+            ? `<div class="sec-wrap" data-flip="sec-done"><div class="divider" role="separator"></div><div class="sec"><h2>${esc(this._t("completed"))}</h2>${sectionMenu("clear", this._t("remove_completed"), "mdi:delete-sweep", true)}</div></div>${done.map(row).join("")}`
+            : ""
+        }
       </ha-card>
       </div>
       </div>
@@ -704,47 +713,26 @@ class SwipeTodoCard extends HTMLElement {
     const input = this.shadowRoot.querySelector(".add input");
     input.value = keepVal;
     if (keepFocus) input.focus();
+    const submitAdd = () => {
+      const v = input.value.trim();
+      if (!v) return;
+      input.value = "";
+      this._call("add_item", { item: v });
+    };
     input.addEventListener("keydown", (ev) => {
-      if (ev.key === "Enter" && input.value.trim()) {
-        const v = input.value.trim();
-        input.value = "";
-        this._call("add_item", { item: v });
-      }
+      if (ev.key === "Enter") submitAdd();
     });
-    const menu = this.shadowRoot.querySelector(".menu");
-    const menuToggle = this.shadowRoot.querySelector(".menu-toggle");
-    menuToggle.addEventListener("click", () => {
-      menu.hidden = !menu.hidden;
-      menuToggle.setAttribute("aria-expanded", String(!menu.hidden));
-      if (!menu.hidden)
-        menu.querySelector(".menu-action:not(:disabled)")?.focus();
+    this.shadowRoot.querySelector(".add-btn").addEventListener("click", () => {
+      submitAdd();
+      input.focus();
     });
-    const menuWrap = this.shadowRoot.querySelector(".menu-wrap");
-    this.shadowRoot.querySelector(".layout").addEventListener("click", (ev) => {
-      if (!menuWrap.contains(ev.target) && !menu.hidden) {
-        menu.hidden = true;
-        menuToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-    menu.addEventListener("keydown", (ev) => {
-      if (ev.key === "Escape") {
-        menu.hidden = true;
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.focus();
-      }
-    });
-    this.shadowRoot.querySelector(".dedupe").addEventListener("click", () => {
-      menu.hidden = true;
-      menuToggle.setAttribute("aria-expanded", "false");
-      this._removeDuplicates();
-    });
-    this.shadowRoot
-      .querySelector(".remove-completed")
-      .addEventListener("click", () => {
-        menu.hidden = true;
-        menuToggle.setAttribute("aria-expanded", "false");
-        this._removeCompleted();
-      });
+    this.shadowRoot.querySelectorAll(".sec-menu").forEach((menu) =>
+      menu.addEventListener("wa-select", (ev) => {
+        const action = ev.detail?.item?.value;
+        if (action === "dedupe") this._removeDuplicates();
+        else if (action === "clear") this._removeCompleted();
+      }),
+    );
     this.shadowRoot.querySelectorAll(".row").forEach((r) => this._bindRow(r));
     // ha-card renders its content asynchronously; measure only after it did.
     Promise.resolve(
@@ -873,10 +861,9 @@ class SwipeTodoCard extends HTMLElement {
           row.getBoundingClientRect().top +
             row.getBoundingClientRect().height / 2,
     );
+    // null appends after the last active row when there is no completed section
     const insertion =
-      anchor ||
-      this.shadowRoot.querySelector('.sec[data-flip="sec-done"]') ||
-      this.shadowRoot.querySelector(".hint");
+      anchor || this.shadowRoot.querySelector('[data-flip="sec-done"]');
     if (reorder.row.nextElementSibling === insertion) return;
 
     const before = new Map(
