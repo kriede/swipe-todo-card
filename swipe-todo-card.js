@@ -1,7 +1,9 @@
 /*
  * swipe-todo-card – to-do list card with swipe gestures for Home Assistant
- * Version 1.8.4 (2026-12-05)
+ * Version 1.8.5 (2026-12-05)
  *
+ * 1.8.5: List menu (card head / panel header) with "More info" (admins edit name and
+ *        icon in the entity settings there) and "Delete list" for local lists (admins).
  * 1.8.4: List icons follow Home Assistant (entity registry icon, integration icon
  *        translation, then the domain default), e.g. the Shopping List's cart.
  * 1.8.3: Match the native Home Assistant to-do card: same texts, add row, section
@@ -45,7 +47,7 @@
  *   threshold: 0.3              # optional, share of the width that triggers (min. 70 px)
  *   language: de                # optional, overrides the user language (de | en)
  */
-const STC_VERSION = "1.8.4";
+const STC_VERSION = "1.8.5";
 const STC_MOVE_MS = 250;
 const STC_REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
 // Touch swipes starting this close to the screen edge belong to the menu swipe-in.
@@ -77,6 +79,13 @@ const STC_STRINGS = {
     completed: "Completed",
     nothing_active: "You have no to-do items!",
     menu: "Menu",
+    list_info: "More info",
+    delete_list: "Delete list",
+    confirm_delete_list_title: "Remove {name}?",
+    confirm_delete_list_text:
+      "Are you sure you want to remove this list and all of its items?",
+    restart_required:
+      "Restart Home Assistant to finish removing this to-do list",
     duplicates: "Delete duplicate items",
     remove_completed: "Remove all completed items",
     confirm_completed: "Remove all completed items ({count})?",
@@ -100,6 +109,13 @@ const STC_STRINGS = {
     toggle: "Umschalten",
     duplicates: "Doppelte Einträge löschen",
     menu: "Menü",
+    list_info: "Detailansicht",
+    delete_list: "Liste löschen",
+    confirm_delete_list_title: "{name} entfernen?",
+    confirm_delete_list_text:
+      "Möchtest du diese Liste und alle darin enthaltenen Einträge wirklich entfernen?",
+    restart_required:
+      "Starte Home Assistant neu, um das Entfernen dieser To-do-Liste abzuschließen.",
     remove_completed: "Erledigte Einträge entfernen",
     confirm_completed: "Erledigte Einträge ({count}) entfernen?",
     add_placeholder: "Eintrag hinzufügen",
@@ -380,6 +396,46 @@ class SwipeTodoCard extends HTMLElement {
     );
   }
 
+  // Home Assistant's more-info dialog; admins reach the entity settings (name, icon) there.
+  _showListInfo() {
+    this.dispatchEvent(
+      new CustomEvent("hass-more-info", {
+        detail: { entityId: this._config.entity },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
+  // Deletes a local to-do list by removing its config entry, like the to-do panel.
+  async _deleteList() {
+    const entity = this._config.entity;
+    const name =
+      this._hass?.states?.[entity]?.attributes?.friendly_name || entity;
+    if (
+      !confirm(
+        `${this._t("confirm_delete_list_title", { name })}\n\n${this._t("confirm_delete_list_text")}`,
+      )
+    )
+      return;
+    try {
+      const entry = await this._hass.callWS({
+        type: "config/entity_registry/get",
+        entity_id: entity,
+      });
+      if (entry.platform !== "local_todo" || !entry.config_entry_id) return;
+      const result = await this._hass.callApi(
+        "DELETE",
+        `config/config_entries/entry/${entry.config_entry_id}`,
+      );
+      const next = this._todoEntities().find((item) => item.entity !== entity);
+      if (next) this._selectList(next.entity);
+      if (result?.require_restart) this._toast(this._t("restart_required"));
+    } catch (e) {
+      this._toast(this._t("error", { msg: e?.message || e }));
+    }
+  }
+
   _call(service, data) {
     return this._hass
       .callService("todo", service, data, { entity_id: this._config.entity })
@@ -525,6 +581,27 @@ class SwipeTodoCard extends HTMLElement {
         </ha-dropdown-item>
       </ha-dropdown>`;
 
+    // List menu like the Home Assistant to-do panel: more-info (admins can edit
+    // name and icon there) and, for admins, deleting a local to-do list.
+    const canDeleteList =
+      this._hass?.user?.is_admin &&
+      this._hass?.entities?.[c.entity]?.platform === "local_todo";
+    const listMenu = `
+      <ha-dropdown class="list-menu" placement="bottom-end">
+        <ha-icon-button slot="trigger" label="${esc(this._t("menu"))}"><ha-icon icon="mdi:dots-vertical"></ha-icon></ha-icon-button>
+        <ha-dropdown-item value="info">
+          <ha-icon slot="icon" icon="mdi:information-outline"></ha-icon>${esc(this._t("list_info"))}
+        </ha-dropdown-item>
+        ${
+          canDeleteList
+            ? `<wa-divider></wa-divider>
+        <ha-dropdown-item value="delete" variant="danger">
+          <ha-icon slot="icon" icon="mdi:delete"></ha-icon>${esc(this._t("delete_list"))}
+        </ha-dropdown-item>`
+            : ""
+        }
+      </ha-dropdown>`;
+
     const row = (it) => {
       const isDone = it.status === "completed";
       return `
@@ -606,6 +683,8 @@ class SwipeTodoCard extends HTMLElement {
         .panel-title { display:none; margin-block:0; margin-inline-end:0;
           font-size:var(--ha-font-size-xl, 20px); font-weight:400; }
         .sec-menu ha-icon-button { color: var(--primary-text-color); }
+        .list-menu { flex:none; }
+        .list-menu ha-icon-button { color: inherit; }
         /* Add row: same look as ha-input (material appearance) with the plus button at the end */
         .add { padding: 16px; }
         .add-box { position:relative; display:flex; align-items:center; gap:8px; height:56px; box-sizing:border-box;
@@ -684,6 +763,7 @@ class SwipeTodoCard extends HTMLElement {
                 ${listSelector}
                 <h1 class="panel-title">${esc(customPanel.title || this._t("todo_lists"))}</h1>
               </div>
+              ${listMenu}
             </header>`
           : ""
       }
@@ -701,7 +781,7 @@ class SwipeTodoCard extends HTMLElement {
       </nav>
       <div class="main"${customPanel ? ' role="main"' : ""}>
       <ha-card>
-        ${customPanel ? "" : `<div class="head">${listSelector}<h2 class="wide-title">${esc(title)}</h2></div>`}
+        ${customPanel ? "" : `<div class="head">${listSelector}<h2 class="wide-title">${esc(title)}</h2>${listMenu}</div>`}
         <div class="add">
           <div class="add-box">
             <input type="text" placeholder="${esc(this._t("add_placeholder"))}" aria-label="${esc(this._t("add_item"))}" enterkeyhint="done">
@@ -775,6 +855,13 @@ class SwipeTodoCard extends HTMLElement {
         else if (action === "clear") this._removeCompleted();
       }),
     );
+    this.shadowRoot
+      .querySelector(".list-menu")
+      ?.addEventListener("wa-select", (ev) => {
+        const action = ev.detail?.item?.value;
+        if (action === "info") this._showListInfo();
+        else if (action === "delete") this._deleteList();
+      });
     this.shadowRoot.querySelectorAll(".row").forEach((r) => this._bindRow(r));
     // ha-card renders its content asynchronously; measure only after it did.
     Promise.resolve(

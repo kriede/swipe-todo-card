@@ -9,6 +9,8 @@ with swipe actions and long-press reordering.
 - Choose any available to-do list from the card's list selector. List icons
   follow Home Assistant: the icon set in the entity settings, otherwise the
   integration's icon (for example the shopping cart of the Shopping List).
+- Open the list's more-info dialog from the list menu; administrators can
+  change the list's name and icon there, and delete local to-do lists.
 - Open the add-item dialog using the floating Home Assistant button.
 - In panel layout, use a list pane on wide screens and a list dropdown on narrow
   screens, with the list content centered at a maximum width of 500 pixels.
@@ -99,8 +101,10 @@ views:
 The same module can also run as a [custom panel](https://www.home-assistant.io/integrations/panel_custom/).
 It has its own header without the dashboard toolbar. Narrow layouts show the
 list dropdown next to the sidebar button; wide layouts show the list pane on
-the left. The to-do list actions live in the overflow menus of the "Active" and
-"Completed" section headers, as in the native to-do card.
+the left. The header's overflow menu opens the list's more-info dialog and, for
+administrators, deletes local to-do lists. The to-do list actions live in the
+overflow menus of the "Active" and "Completed" section headers, as in the
+native to-do card.
 
 Copy the module to `/config/www/` and add this to `configuration.yaml`:
 

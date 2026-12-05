@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.5
+
+- Add a list menu next to the list selector (card) and in the panel header
+  with "More info", which opens Home Assistant's more-info dialog; admins can
+  change the list's name and icon in the entity settings there.
+- Admins can delete a local to-do list from the same menu, as in the native
+  to-do panel. Non-admins see only "More info".
+
 ## 1.8.4
 
 - List icons in the selector and the list pane follow Home Assistant's icon
