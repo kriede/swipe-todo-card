@@ -17,6 +17,11 @@ declare const __SWIPE_TODO_VERSION__: string;
 
 const CARD_TAG = "swipe-todo-card";
 const EDITOR_TAG = "swipe-todo-card-editor";
+
+const DEFAULTS: Partial<TodoListCardConfig> = {
+  swipe_actions: true,
+  delete_duplicates: true,
+};
 const PANEL_TAG = "swipe-todo-panel";
 
 // Translations the patch adds to Home Assistant (frontend/src/translations/
@@ -54,6 +59,14 @@ const PATCH_STRINGS: Record<string, Record<string, PatchString>> = {
     en: "Swipe an active item to complete it. Swipe a completed item toward the start to delete it, or toward the end to reactivate it.",
     de: "Wische einen aktiven Eintrag, um ihn zu erledigen. Wische einen erledigten Eintrag zum Anfang, um ihn zu löschen, oder zum Ende, um ihn wieder zu aktivieren.",
   },
+  "ui.panel.lovelace.editor.card.todo-list.delete_duplicates": {
+    en: "Delete duplicate items",
+    de: "Doppelte Einträge löschen",
+  },
+  "ui.panel.lovelace.editor.card.todo-list.delete_duplicates_helper": {
+    en: "Adds a menu option to delete items with the same name. Active items are kept.",
+    de: "Fügt einen Menüpunkt hinzu, der Einträge mit gleichem Namen löscht. Aktive Einträge bleiben erhalten.",
+  },
 };
 
 const WITH_FALLBACKS = Symbol("swipe-todo-fallbacks");
@@ -83,9 +96,10 @@ const withPatchStrings = <T extends { localize: Localize; language?: string }>(
       } as T);
 
 class SwipeTodoCard extends HuiTodoListCard {
-  // Swiping is what this card is for; the built-in card keeps it opt-in
+  // Swiping and deleting duplicates are what this card is for; the built-in
+  // card keeps them opt-in
   public setConfig(config: TodoListCardConfig): void {
-    super.setConfig({ swipe_actions: true, ...config });
+    super.setConfig({ ...DEFAULTS, ...config });
   }
 
   protected willUpdate(changedProps: PropertyValues): void {
@@ -117,10 +131,10 @@ class SwipeTodoCard extends HuiTodoListCard {
   }
 }
 
-// Shows the card's default (swipe actions on) and the patch's labels
+// Shows the card's defaults and the patch's labels
 class SwipeTodoCardEditor extends HuiTodoListEditor {
   public setConfig(config: TodoListCardConfig): void {
-    super.setConfig({ swipe_actions: true, ...config });
+    super.setConfig({ ...DEFAULTS, ...config });
   }
 
   protected willUpdate(changedProps: PropertyValues): void {

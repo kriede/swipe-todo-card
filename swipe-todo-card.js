@@ -12301,6 +12301,7 @@ var init_hui_todo_list_editor = __esm({
         display_order: optional(string()),
         item_tap_action: optional(string()),
         swipe_actions: optional(boolean()),
+        delete_duplicates: optional(boolean()),
         due_date_period: optional(object())
       })
     );
@@ -12372,7 +12373,8 @@ var init_hui_todo_list_editor = __esm({
                     }
                   }
                 },
-                { name: "swipe_actions", selector: { boolean: {} } }
+                { name: "swipe_actions", selector: { boolean: {} } },
+                { name: "delete_duplicates", selector: { boolean: {} } }
               ]
             }
           ]
@@ -12396,6 +12398,7 @@ var init_hui_todo_list_editor = __esm({
             case "display_order":
             case "item_tap_action":
             case "swipe_actions":
+            case "delete_duplicates":
             case "due_date_period":
               return this.hass.localize(
                 `ui.panel.lovelace.editor.card.todo-list.${schema.name}`
@@ -12411,6 +12414,7 @@ var init_hui_todo_list_editor = __esm({
             case "hide_section_headers":
             case "due_date_period":
             case "swipe_actions":
+            case "delete_duplicates":
               return this.hass.localize(
                 `ui.panel.lovelace.editor.card.todo-list.${schema.name}_helper`
               );
@@ -12935,7 +12939,7 @@ var init_hui_todo_list_card = __esm({
     `;
       }
       _renderMenu(unavailable) {
-        if (!this._todoListSupportsFeature(2 /* DELETE_TODO_ITEM */)) {
+        if (!this._config?.delete_duplicates || !this._todoListSupportsFeature(2 /* DELETE_TODO_ITEM */)) {
           return A;
         }
         return b`<ha-dropdown
@@ -15185,7 +15189,8 @@ var PanelTodo = class extends i7 {
       (entityId) => ({
         type: "custom:swipe-todo-card",
         entity: entityId,
-        swipe_actions: true
+        swipe_actions: true,
+        delete_duplicates: true
       })
     );
   }
@@ -15554,6 +15559,10 @@ PanelTodo = __decorateClass([
 // src/swipe-todo-card.ts
 var CARD_TAG = "swipe-todo-card";
 var EDITOR_TAG = "swipe-todo-card-editor";
+var DEFAULTS = {
+  swipe_actions: true,
+  delete_duplicates: true
+};
 var PANEL_TAG = "swipe-todo-panel";
 var PATCH_STRINGS = {
   "ui.panel.lovelace.cards.todo-list.swipe_complete": {
@@ -15583,6 +15592,14 @@ var PATCH_STRINGS = {
   "ui.panel.lovelace.editor.card.todo-list.swipe_actions_helper": {
     en: "Swipe an active item to complete it. Swipe a completed item toward the start to delete it, or toward the end to reactivate it.",
     de: "Wische einen aktiven Eintrag, um ihn zu erledigen. Wische einen erledigten Eintrag zum Anfang, um ihn zu l\xF6schen, oder zum Ende, um ihn wieder zu aktivieren."
+  },
+  "ui.panel.lovelace.editor.card.todo-list.delete_duplicates": {
+    en: "Delete duplicate items",
+    de: "Doppelte Eintr\xE4ge l\xF6schen"
+  },
+  "ui.panel.lovelace.editor.card.todo-list.delete_duplicates_helper": {
+    en: "Adds a menu option to delete items with the same name. Active items are kept.",
+    de: "F\xFCgt einen Men\xFCpunkt hinzu, der Eintr\xE4ge mit gleichem Namen l\xF6scht. Aktive Eintr\xE4ge bleiben erhalten."
   }
 };
 var WITH_FALLBACKS = Symbol("swipe-todo-fallbacks");
@@ -15602,9 +15619,10 @@ var withPatchStrings = (target) => target[WITH_FALLBACKS] ? target : {
   [WITH_FALLBACKS]: true
 };
 var SwipeTodoCard = class extends HuiTodoListCard {
-  // Swiping is what this card is for; the built-in card keeps it opt-in
+  // Swiping and deleting duplicates are what this card is for; the built-in
+  // card keeps them opt-in
   setConfig(config) {
-    super.setConfig({ swipe_actions: true, ...config });
+    super.setConfig({ ...DEFAULTS, ...config });
   }
   willUpdate(changedProps) {
     super.willUpdate(changedProps);
@@ -15628,7 +15646,7 @@ var SwipeTodoCard = class extends HuiTodoListCard {
 };
 var SwipeTodoCardEditor = class extends HuiTodoListEditor {
   setConfig(config) {
-    super.setConfig({ swipe_actions: true, ...config });
+    super.setConfig({ ...DEFAULTS, ...config });
   }
   willUpdate(changedProps) {
     if (changedProps.has("hass") && this.hass)
@@ -15661,7 +15679,7 @@ if (!customElements.get(CARD_TAG)) {
     description: "The Home Assistant to-do list card with swipe actions and hold-to-reorder."
   });
   console.info(
-    `%c SWIPE-TODO-CARD %c v${"2.0.2"} `,
+    `%c SWIPE-TODO-CARD %c v${"2.0.3"} `,
     "color: white; background: #03a9f4; font-weight: bold",
     "color: #03a9f4; background: white; font-weight: bold"
   );

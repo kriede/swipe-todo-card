@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.3
+
+- New card option `delete_duplicates` (switch **Delete duplicate items** in
+  the card editor) controls the "Delete duplicate items" menu. It is opt-in in
+  the patched built-in card, on in the to-do panel and on by default here.
+
 ## 2.0.2
 
 - The card editor is now the patched one from the fork, with the
