@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.5
+
+- New card option `move_on_status_change` (switch **Move completed items to
+  the top** in the card editor): completed items move to the top of the
+  completed items, reactivated items to the bottom of the active items. Only
+  for manually ordered lists. Opt-in in the patched built-in card, on in the
+  to-do panel and on by default here.
+
 ## 2.0.4
 
 - New card option `hold_to_reorder` (switch **Hold to reorder** in the card

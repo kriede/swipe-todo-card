@@ -11620,7 +11620,7 @@ var init_compute_domain = __esm({
 });
 
 // frontend/src/data/todo.ts
-var TodoSortMode, getTodoLists, subscribeItems, updateItem, createItem, deleteItems, moveItem, normalizeTodoSummary, findDuplicateTodoItems, getTodoSwipeAction;
+var TodoSortMode, getTodoLists, subscribeItems, updateItem, createItem, deleteItems, moveItem, normalizeTodoSummary, findDuplicateTodoItems, getTodoSwipeAction, getStatusChangeMove;
 var init_todo = __esm({
   "frontend/src/data/todo.ts"() {
     init_compute_domain();
@@ -11716,6 +11716,30 @@ var init_todo = __esm({
         return "uncomplete";
       }
       return canDelete ? "delete" : void 0;
+    };
+    getStatusChangeMove = (items, uid, status) => {
+      const currentIndex = items.findIndex((item) => item.uid === uid);
+      if (currentIndex === -1) {
+        return void 0;
+      }
+      const others = items.filter((item) => item.uid !== uid);
+      let index = -1;
+      if (status === "completed" /* Completed */) {
+        index = others.findIndex(
+          (item) => item.status === "completed" /* Completed */
+        );
+      } else {
+        for (let i10 = others.length - 1; i10 >= 0; i10--) {
+          if (others[i10].status === "needs_action" /* NeedsAction */) {
+            index = i10 + 1;
+            break;
+          }
+        }
+      }
+      if (index === -1 || index === currentIndex) {
+        return void 0;
+      }
+      return { index, previousUid: index ? others[index - 1].uid : void 0 };
     };
   }
 });
@@ -12305,6 +12329,7 @@ var init_hui_todo_list_editor = __esm({
         swipe_actions: optional(boolean()),
         delete_duplicates: optional(boolean()),
         hold_to_reorder: optional(boolean()),
+        move_on_status_change: optional(boolean()),
         due_date_period: optional(object())
       })
     );
@@ -12378,7 +12403,8 @@ var init_hui_todo_list_editor = __esm({
                 },
                 { name: "swipe_actions", selector: { boolean: {} } },
                 { name: "delete_duplicates", selector: { boolean: {} } },
-                { name: "hold_to_reorder", selector: { boolean: {} } }
+                { name: "hold_to_reorder", selector: { boolean: {} } },
+                { name: "move_on_status_change", selector: { boolean: {} } }
               ]
             }
           ]
@@ -12404,6 +12430,7 @@ var init_hui_todo_list_editor = __esm({
             case "swipe_actions":
             case "delete_duplicates":
             case "hold_to_reorder":
+            case "move_on_status_change":
             case "due_date_period":
               return this.hass.localize(
                 `ui.panel.lovelace.editor.card.todo-list.${schema.name}`
@@ -12421,6 +12448,7 @@ var init_hui_todo_list_editor = __esm({
             case "swipe_actions":
             case "delete_duplicates":
             case "hold_to_reorder":
+            case "move_on_status_change":
               return this.hass.localize(
                 `ui.panel.lovelace.editor.card.todo-list.${schema.name}_helper`
               );
@@ -13238,11 +13266,10 @@ var init_hui_todo_list_card = __esm({
         if (!item) {
           return;
         }
-        await updateItem(this._api.callService, this._entityId, {
-          uid: item.uid,
-          summary: item.summary,
-          status: item.status === "needs_action" /* NeedsAction */ ? "completed" /* Completed */ : "needs_action" /* NeedsAction */
-        });
+        await this._setItemStatus(
+          item,
+          item.status === "needs_action" /* NeedsAction */ ? "completed" /* Completed */ : "needs_action" /* NeedsAction */
+        );
         if (focusedIndex !== void 0 && list) {
           await this.updateComplete;
           await list.updateComplete;
@@ -13519,14 +13546,33 @@ var init_hui_todo_list_card = __esm({
           return;
         }
         this._movedItemId = item.uid;
-        this._items = this._items.map(
-          (itm) => itm.uid === item.uid ? { ...itm, status } : itm
-        );
-        updateItem(this._api.callService, this._entityId, {
+        this._setItemStatus(item, status, true);
+      }
+      async _setItemStatus(item, status, optimistic = false) {
+        const move = this._config?.move_on_status_change && this._canReorder(false) ? getStatusChangeMove(this._items, item.uid, status) : void 0;
+        if (move) {
+          const items = this._items.filter((itm) => itm.uid !== item.uid);
+          items.splice(move.index, 0, { ...item, status });
+          this._items = items;
+        } else if (optimistic) {
+          this._items = this._items.map(
+            (itm) => itm.uid === item.uid ? { ...itm, status } : itm
+          );
+        }
+        const update = updateItem(this._api.callService, this._entityId, {
           uid: item.uid,
           summary: item.summary,
           status
         });
+        if (move) {
+          await moveItem(
+            this._api.callWS,
+            this._entityId,
+            item.uid,
+            move.previousUid
+          );
+        }
+        await update;
       }
       _canReorder(unavailable) {
         return !unavailable && (!this._config?.display_order || this._config.display_order === "none" /* NONE */) && this._todoListSupportsFeature(8 /* MOVE_TODO_ITEM */);
@@ -15268,7 +15314,8 @@ var PanelTodo = class extends i7 {
         entity: entityId,
         swipe_actions: true,
         delete_duplicates: true,
-        hold_to_reorder: true
+        hold_to_reorder: true,
+        move_on_status_change: true
       })
     );
   }
@@ -15640,7 +15687,8 @@ var EDITOR_TAG = "swipe-todo-card-editor";
 var DEFAULTS = {
   swipe_actions: true,
   delete_duplicates: true,
-  hold_to_reorder: true
+  hold_to_reorder: true,
+  move_on_status_change: true
 };
 var PANEL_TAG = "swipe-todo-panel";
 var PATCH_STRINGS = {
@@ -15687,6 +15735,14 @@ var PATCH_STRINGS = {
   "ui.panel.lovelace.editor.card.todo-list.hold_to_reorder_helper": {
     en: "Hold an item for a second, then drag it to its new position. When off, items are reordered via the menu.",
     de: "Halte einen Eintrag eine Sekunde gedr\xFCckt und ziehe ihn dann an seine neue Position. Ist das aus, wird \xFCber das Men\xFC sortiert."
+  },
+  "ui.panel.lovelace.editor.card.todo-list.move_on_status_change": {
+    en: "Move completed items to the top",
+    de: "Erledigte nach oben verschieben"
+  },
+  "ui.panel.lovelace.editor.card.todo-list.move_on_status_change_helper": {
+    en: "Completed items move to the top of the completed items, reactivated items to the bottom of the active items. Only for manually ordered lists.",
+    de: "Erledigte Eintr\xE4ge wandern an den Anfang der erledigten, reaktivierte an das Ende der aktiven Eintr\xE4ge. Nur bei manueller Sortierung."
   }
 };
 var WITH_FALLBACKS = Symbol("swipe-todo-fallbacks");
@@ -15766,7 +15822,7 @@ if (!customElements.get(CARD_TAG)) {
     description: "The Home Assistant to-do list card with swipe actions and hold-to-reorder."
   });
   console.info(
-    `%c SWIPE-TODO-CARD %c v${"2.0.4"} `,
+    `%c SWIPE-TODO-CARD %c v${"2.0.5"} `,
     "color: white; background: #03a9f4; font-weight: bold",
     "color: #03a9f4; background: white; font-weight: bold"
   );

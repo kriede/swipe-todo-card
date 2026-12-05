@@ -30,6 +30,9 @@ Everything the built-in card and panel do, plus:
 - Hold an active item for one second, then drag it to reorder (lists that
   support moving items). No separate reorder mode; with `hold_to_reorder: false`
   the original menu reorder mode is back.
+- Completed items move to the top of the completed items, reactivated items to
+  the bottom of the active items (manually ordered lists;
+  `move_on_status_change: false` keeps their position).
 - The list rearranges immediately, before the backend confirms.
 
 ## Install with HACS
@@ -64,9 +67,10 @@ entity: todo.shopping_list
 The card accepts every option of the built-in `todo-list` card (`title`,
 `hide_completed`, `hide_create`, `hide_section_headers`, `display_order`,
 `item_tap_action`, `due_date_period`, …) and uses the patched card editor,
-which adds the **Swipe actions**, **Delete duplicate items** and
-**Hold to reorder** switches. `swipe_actions`, `delete_duplicates` and
-`hold_to_reorder` default to `true` here (they are opt-in in the patched
+which adds the **Swipe actions**, **Delete duplicate items**,
+**Hold to reorder** and **Move completed items to the top** switches.
+`swipe_actions`, `delete_duplicates`, `hold_to_reorder` and
+`move_on_status_change` default to `true` here (they are opt-in in the patched
 built-in card); set them to `false` to turn them off.
 
 ## Use the panel
@@ -99,7 +103,8 @@ unchanged.
 
 - `hui-todo-list-card.ts` is bundled as is, minus its `@customElement` line,
   and registered as `swipe-todo-card` with `swipe_actions`,
-  `delete_duplicates` and `hold_to_reorder` on by default.
+  `delete_duplicates`, `hold_to_reorder` and `move_on_status_change` on by
+  default.
 - `hui-todo-list-editor.ts` (the card editor with the swipe actions switch) is
   bundled the same way and registered as `swipe-todo-card-editor`.
 - `ha-panel-todo.ts` is bundled as is, registered as `swipe-todo-panel`, with

@@ -22,6 +22,7 @@ const DEFAULTS: Partial<TodoListCardConfig> = {
   swipe_actions: true,
   delete_duplicates: true,
   hold_to_reorder: true,
+  move_on_status_change: true,
 };
 const PANEL_TAG = "swipe-todo-panel";
 
@@ -75,6 +76,14 @@ const PATCH_STRINGS: Record<string, Record<string, PatchString>> = {
   "ui.panel.lovelace.editor.card.todo-list.hold_to_reorder_helper": {
     en: "Hold an item for a second, then drag it to its new position. When off, items are reordered via the menu.",
     de: "Halte einen Eintrag eine Sekunde gedrückt und ziehe ihn dann an seine neue Position. Ist das aus, wird über das Menü sortiert.",
+  },
+  "ui.panel.lovelace.editor.card.todo-list.move_on_status_change": {
+    en: "Move completed items to the top",
+    de: "Erledigte nach oben verschieben",
+  },
+  "ui.panel.lovelace.editor.card.todo-list.move_on_status_change_helper": {
+    en: "Completed items move to the top of the completed items, reactivated items to the bottom of the active items. Only for manually ordered lists.",
+    de: "Erledigte Einträge wandern an den Anfang der erledigten, reaktivierte an das Ende der aktiven Einträge. Nur bei manueller Sortierung.",
   },
 };
 

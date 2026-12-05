@@ -1,6 +1,6 @@
 {
   "name": "swipe-todo-card",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "private": true,
   "description": "Home Assistant to-do list card and panel with swipe actions, built from the patched Home Assistant frontend sources",
   "type": "module",
