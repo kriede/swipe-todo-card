@@ -21,6 +21,7 @@ const EDITOR_TAG = "swipe-todo-card-editor";
 const DEFAULTS: Partial<TodoListCardConfig> = {
   swipe_actions: true,
   delete_duplicates: true,
+  hold_to_reorder: true,
 };
 const PANEL_TAG = "swipe-todo-panel";
 
@@ -66,6 +67,14 @@ const PATCH_STRINGS: Record<string, Record<string, PatchString>> = {
   "ui.panel.lovelace.editor.card.todo-list.delete_duplicates_helper": {
     en: "Adds a menu option to delete items with the same name. Active items are kept.",
     de: "Fügt einen Menüpunkt hinzu, der Einträge mit gleichem Namen löscht. Aktive Einträge bleiben erhalten.",
+  },
+  "ui.panel.lovelace.editor.card.todo-list.hold_to_reorder": {
+    en: "Hold to reorder",
+    de: "Zum Sortieren gedrückt halten",
+  },
+  "ui.panel.lovelace.editor.card.todo-list.hold_to_reorder_helper": {
+    en: "Hold an item for a second, then drag it to its new position. When off, items are reordered via the menu.",
+    de: "Halte einen Eintrag eine Sekunde gedrückt und ziehe ihn dann an seine neue Position. Ist das aus, wird über das Menü sortiert.",
   },
 };
 

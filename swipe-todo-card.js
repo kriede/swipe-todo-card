@@ -101,7 +101,7 @@ var init_ha_runtime = __esm({
 });
 
 // ../frontend/node_modules/.pnpm/@mdi+js@7.4.47/node_modules/@mdi/js/mdi.js
-var mdiCheck, mdiCheckboxBlankOutline, mdiChevronDown, mdiClock, mdiCommentProcessingOutline, mdiContentDuplicate, mdiDelete, mdiDeleteSweep, mdiDotsVertical, mdiGestureTap, mdiInformationOutline, mdiPlus;
+var mdiCheck, mdiCheckboxBlankOutline, mdiChevronDown, mdiClock, mdiCommentProcessingOutline, mdiContentDuplicate, mdiDelete, mdiDeleteSweep, mdiDotsVertical, mdiDragHorizontalVariant, mdiGestureTap, mdiInformationOutline, mdiPlus, mdiSort;
 var init_mdi = __esm({
   "../frontend/node_modules/.pnpm/@mdi+js@7.4.47/node_modules/@mdi/js/mdi.js"() {
     mdiCheck = "M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z";
@@ -113,9 +113,11 @@ var init_mdi = __esm({
     mdiDelete = "M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z";
     mdiDeleteSweep = "M15,16H19V18H15V16M15,8H22V10H15V8M15,12H21V14H15V12M3,18A2,2 0 0,0 5,20H11A2,2 0 0,0 13,18V8H3V18M14,5H11L10,4H6L5,5H2V7H14V5Z";
     mdiDotsVertical = "M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";
+    mdiDragHorizontalVariant = "M21 11H3V9H21V11M21 13H3V15H21V13Z";
     mdiGestureTap = "M10,9A1,1 0 0,1 11,8A1,1 0 0,1 12,9V13.47L13.21,13.6L18.15,15.79C18.68,16.03 19,16.56 19,17.14V21.5C18.97,22.32 18.32,22.97 17.5,23H11C10.62,23 10.26,22.85 10,22.57L5.1,18.37L5.84,17.6C6.03,17.39 6.3,17.28 6.58,17.28H6.8L10,19V9M11,5A4,4 0 0,1 15,9C15,10.5 14.2,11.77 13,12.46V11.24C13.61,10.69 14,9.89 14,9A3,3 0 0,0 11,6A3,3 0 0,0 8,9C8,9.89 8.39,10.69 9,11.24V12.46C7.8,11.77 7,10.5 7,9A4,4 0 0,1 11,5Z";
     mdiInformationOutline = "M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z";
     mdiPlus = "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z";
+    mdiSort = "M18 21L14 17H17V7H14L18 3L22 7H19V17H22M2 19V17H12V19M2 13V11H9V13M2 7V5H6V7H2Z";
   }
 });
 
@@ -12302,6 +12304,7 @@ var init_hui_todo_list_editor = __esm({
         item_tap_action: optional(string()),
         swipe_actions: optional(boolean()),
         delete_duplicates: optional(boolean()),
+        hold_to_reorder: optional(boolean()),
         due_date_period: optional(object())
       })
     );
@@ -12374,7 +12377,8 @@ var init_hui_todo_list_editor = __esm({
                   }
                 },
                 { name: "swipe_actions", selector: { boolean: {} } },
-                { name: "delete_duplicates", selector: { boolean: {} } }
+                { name: "delete_duplicates", selector: { boolean: {} } },
+                { name: "hold_to_reorder", selector: { boolean: {} } }
               ]
             }
           ]
@@ -12399,6 +12403,7 @@ var init_hui_todo_list_editor = __esm({
             case "item_tap_action":
             case "swipe_actions":
             case "delete_duplicates":
+            case "hold_to_reorder":
             case "due_date_period":
               return this.hass.localize(
                 `ui.panel.lovelace.editor.card.todo-list.${schema.name}`
@@ -12415,6 +12420,7 @@ var init_hui_todo_list_editor = __esm({
             case "due_date_period":
             case "swipe_actions":
             case "delete_duplicates":
+            case "hold_to_reorder":
               return this.hass.localize(
                 `ui.panel.lovelace.editor.card.todo-list.${schema.name}_helper`
               );
@@ -12562,6 +12568,8 @@ var init_hui_todo_list_card = __esm({
       constructor() {
         super(...arguments);
         this._reordering = false;
+        // An item is being dragged after holding it (hold_to_reorder)
+        this._dragging = false;
         // Read on every measurement, unlike the per-render `disabled` option, so the
         // move animation is already active in the update that ends a swipe
         this._moveAnimation = new t4(this, {
@@ -12591,6 +12599,16 @@ var init_hui_todo_list_card = __esm({
             this._filterItems(
               items,
               ["needs_action" /* NeedsAction */],
+              due_date_period
+            ),
+            sort
+          ) : []
+        );
+        this._getUncheckedAndItemsWithoutStatus = memoizeOne(
+          (items, sort, due_date_period, _memoTime) => items ? this._sortItems(
+            this._filterItems(
+              items,
+              [null, "needs_action" /* NeedsAction */],
               due_date_period
             ),
             sort
@@ -12634,7 +12652,7 @@ var init_hui_todo_list_card = __esm({
         this._unsubItems?.then((unsub) => unsub());
         this._unsubItems = void 0;
         this._clearRefreshTimer();
-        this._reordering = false;
+        this._dragging = false;
         this._resetSwipe();
         this._suppressNextTap = false;
         clearTimeout(this._swipeReleaseTimeout);
@@ -12772,6 +12790,9 @@ var init_hui_todo_list_card = __esm({
       updated(changedProps) {
         super.updated(changedProps);
         this._movedItemId = void 0;
+        if (this._reordering && this._config?.hold_to_reorder) {
+          this._reordering = false;
+        }
         if (!this._config || !this._themes) {
           return;
         }
@@ -12817,6 +12838,13 @@ var init_hui_todo_list_card = __esm({
           this._config.due_date_period,
           memoTime
         );
+        const reorderableItems = this._reordering ? this._getUncheckedAndItemsWithoutStatus(
+          this._items,
+          this._config.display_order,
+          this._config.due_date_period,
+          memoTime
+        ) : void 0;
+        const holdToReorder = Boolean(this._config.hold_to_reorder);
         return b`
       <ha-card
         .header=${this._config.title}
@@ -12849,12 +12877,14 @@ var init_hui_todo_list_card = __esm({
                 </div>
               ` : A}
         <ha-sortable
+          class=${holdToReorder ? "hold-to-reorder" : ""}
+          .handleSelector=${holdToReorder ? void 0 : "ha-svg-icon"}
           draggable-selector=".draggable"
-          .disabled=${!this._canReorder(unavailable)}
-          .options=${REORDER_OPTIONS}
+          .disabled=${holdToReorder ? this._reordering || !this._canReorder(unavailable) : !this._reordering}
+          .options=${holdToReorder ? REORDER_OPTIONS : void 0}
           @item-moved=${this._itemMoved}
-          @choose=${this._reorderStart}
-          @unchoose=${this._reorderEnd}
+          @choose=${this._dragStart}
+          @unchoose=${this._dragEnd}
         >
           <ha-list-selectable
             wrap-focus
@@ -12866,19 +12896,27 @@ var init_hui_todo_list_card = __esm({
                       ${this._i18n.localize(
           "ui.panel.lovelace.cards.todo-list.no_unchecked_items"
         )}
-                    </p>` : A}
-            ${uncheckedItems.length ? b`
+                    </p>` : this._reordering ? b`<div class="header" role="separator">
+                          <h2>
+                            ${this._i18n.localize(
+          "ui.panel.lovelace.cards.todo-list.reorder_items"
+        )}
+                          </h2>
+                          ${this._renderMenu(this._config, unavailable)}
+                        </div>
+                        ${this._renderItems(reorderableItems ?? [], unavailable)}` : A}
+            ${!this._reordering && uncheckedItems.length ? b`
                     ${!this._config.hide_section_headers ? b`<div class="header">
                             <h2>
                               ${this._i18n.localize(
           "ui.panel.lovelace.cards.todo-list.unchecked_items"
         )}
                             </h2>
-                            ${this._renderMenu(unavailable)}
+                            ${this._renderMenu(this._config, unavailable)}
                           </div>` : A}
                     ${this._renderItems(uncheckedItems, unavailable)}
                   ` : A}
-            ${itemsWithoutStatus.length ? b`
+            ${!this._reordering && itemsWithoutStatus.length ? b`
                     <div>
                       ${uncheckedItems.length ? b`<div class="divider" role="separator"></div>` : A}
                       <div class="header" role="separator">
@@ -12887,7 +12925,7 @@ var init_hui_todo_list_card = __esm({
           "ui.panel.lovelace.cards.todo-list.no_status_items"
         )}
                         </h2>
-                        ${!uncheckedItems.length ? this._renderMenu(unavailable) : A}
+                        ${!uncheckedItems.length ? this._renderMenu(this._config, unavailable) : A}
                       </div>
                     </div>
                     ${this._renderItems(itemsWithoutStatus, unavailable)}
@@ -12938,8 +12976,10 @@ var init_hui_todo_list_card = __esm({
       </ha-card>
     `;
       }
-      _renderMenu(unavailable) {
-        if (!this._config?.delete_duplicates || !this._todoListSupportsFeature(2 /* DELETE_TODO_ITEM */)) {
+      _renderMenu(config, unavailable) {
+        const showReorder = !config.hold_to_reorder && (!config.display_order || config.display_order === "none" /* NONE */) && this._todoListSupportsFeature(8 /* MOVE_TODO_ITEM */);
+        const showDeleteDuplicates = Boolean(config.delete_duplicates) && !this._reordering && this._todoListSupportsFeature(2 /* DELETE_TODO_ITEM */);
+        if (!showReorder && !showDeleteDuplicates) {
           return A;
         }
         return b`<ha-dropdown
@@ -12951,16 +12991,26 @@ var init_hui_todo_list_card = __esm({
         .path=${mdiDotsVertical}
         .label=${this._i18n.localize("ui.common.menu")}
       ></ha-icon-button>
-      <ha-dropdown-item
-        value="delete_duplicates"
-        variant="danger"
-        .disabled=${unavailable || !this._getDuplicateItems(this._items, this._i18n.locale.language).length}
-      >
-        ${this._i18n.localize(
+      ${showReorder ? b`<ha-dropdown-item value="reorder">
+              ${this._i18n.localize(
+          this._reordering ? "ui.panel.lovelace.cards.todo-list.exit_reorder_items" : "ui.panel.lovelace.cards.todo-list.reorder_items"
+        )}
+              <ha-svg-icon slot="icon" .path=${mdiSort}> </ha-svg-icon>
+            </ha-dropdown-item>` : A}
+      ${showDeleteDuplicates ? b`<ha-dropdown-item
+              value="delete_duplicates"
+              variant="danger"
+              .disabled=${unavailable || !this._getDuplicateItems(
+          this._items,
+          this._i18n.locale.language
+        ).length}
+            >
+              ${this._i18n.localize(
           "ui.panel.lovelace.cards.todo-list.delete_duplicates"
         )}
-        <ha-svg-icon slot="icon" .path=${mdiContentDuplicate}> </ha-svg-icon>
-      </ha-dropdown-item>
+              <ha-svg-icon slot="icon" .path=${mdiContentDuplicate}>
+              </ha-svg-icon>
+            </ha-dropdown-item>` : A}
     </ha-dropdown>`;
       }
       _renderSwipeIndicator() {
@@ -13007,6 +13057,7 @@ var init_hui_todo_list_card = __esm({
             ) && !this._todoListSupportsFeature(
               4 /* UPDATE_TODO_ITEM */
             );
+            const showReorder = item.status !== "completed" /* Completed */ && this._reordering;
             const swipeable = this._swipeEnabled(unavailable);
             const due = this._getDueDate(item);
             const today = due && !item.due.includes("T") && isSameDay(/* @__PURE__ */ new Date(), due);
@@ -13025,7 +13076,7 @@ var init_hui_todo_list_card = __esm({
               appearance="line"
               .value=${item.uid}
               class="editRow ${e8({
-              draggable: item.status !== "completed" /* Completed */ && this._canReorder(unavailable),
+              draggable: item.status !== "completed" /* Completed */ && (this._config.hold_to_reorder ? this._canReorder(unavailable) : this._reordering),
               completed: item.status === "completed" /* Completed */,
               multiline: Boolean(item.description || item.due),
               swipeable
@@ -13069,17 +13120,27 @@ var init_hui_todo_list_card = __esm({
                               ></ha-relative-time>`}
                       </div>` : A}
               </div>
-              ${showDelete ? b`<ha-icon-button
-                      .label=${this._i18n.localize(
+              ${showReorder ? b`
+                      <ha-svg-icon
+                        .title=${this._i18n.localize(
+              "ui.panel.lovelace.cards.todo-list.drag_and_drop"
+            )}
+                        class="reorderButton handle"
+                        .path=${mdiDragHorizontalVariant}
+                        slot="end"
+                      >
+                      </ha-svg-icon>
+                    ` : showDelete ? b`<ha-icon-button
+                        .label=${this._i18n.localize(
               "ui.panel.lovelace.cards.todo-list.delete_item"
             )}
-                      class="deleteItemButton"
-                      .path=${mdiDelete}
-                      .itemId=${item.uid}
-                      slot="end"
-                      @click=${this._deleteItem}
-                    >
-                    </ha-icon-button>` : A}
+                        class="deleteItemButton"
+                        .path=${mdiDelete}
+                        .itemId=${item.uid}
+                        slot="end"
+                        @click=${this._deleteItem}
+                      >
+                      </ha-icon-button>` : A}
             </ha-list-item-option>
           `;
           }
@@ -13251,9 +13312,15 @@ var init_hui_todo_list_card = __esm({
         }
       }
       _handlePrimaryMenuSelect(ev) {
-        if (ev.detail?.item?.value === "delete_duplicates") {
+        if (ev.detail?.item?.value === "reorder") {
+          this._toggleReorder();
+        } else if (ev.detail?.item?.value === "delete_duplicates") {
           this._deleteDuplicateItems();
         }
+      }
+      _toggleReorder() {
+        this._reordering = !this._reordering;
+        this._resetSwipe();
       }
       _deleteDuplicateItems() {
         const uids = this._getDuplicateItems(
@@ -13280,7 +13347,7 @@ var init_hui_todo_list_card = __esm({
         });
       }
       _swipeEnabled(unavailable) {
-        return Boolean(this._config?.swipe_actions) && !unavailable && !this._reordering && this._todoListSupportsFeature(4 /* UPDATE_TODO_ITEM */);
+        return Boolean(this._config?.swipe_actions) && !unavailable && !this._reordering && !this._dragging && this._todoListSupportsFeature(4 /* UPDATE_TODO_ITEM */);
       }
       _swipeStart(ev) {
         if (!ev.isPrimary || ev.button !== 0) {
@@ -13306,7 +13373,7 @@ var init_hui_todo_list_card = __esm({
         };
       }
       _swipeMove(ev) {
-        if (this._reordering) {
+        if (this._dragging) {
           return;
         }
         const swipe = this._swipe;
@@ -13395,7 +13462,7 @@ var init_hui_todo_list_card = __esm({
       _resetSwipe() {
         const swipe = this._swipe;
         this._swipe = void 0;
-        this._moveAnimation.disabled = this._reordering;
+        this._moveAnimation.disabled = this._dragging || this._reordering;
         if (!swipe) {
           return;
         }
@@ -13464,19 +13531,19 @@ var init_hui_todo_list_card = __esm({
       _canReorder(unavailable) {
         return !unavailable && (!this._config?.display_order || this._config.display_order === "none" /* NONE */) && this._todoListSupportsFeature(8 /* MOVE_TODO_ITEM */);
       }
-      _reorderStart() {
+      _dragStart() {
         this._resetSwipe();
-        this._reordering = true;
+        this._dragging = true;
         this._moveAnimation.disabled = true;
         this._suppressNextTap = true;
       }
-      _reorderEnd() {
-        if (!this._reordering) {
+      _dragEnd() {
+        if (!this._dragging) {
           return;
         }
-        this._reordering = false;
+        this._dragging = false;
         window.setTimeout(() => {
-          this._moveAnimation.disabled = false;
+          this._moveAnimation.disabled = this._reordering;
           this._suppressNextTap = false;
         }, 0);
       }
@@ -13732,7 +13799,14 @@ var init_hui_todo_list_card = __esm({
       color: var(--secondary-text-color);
     }
 
-    .draggable {
+    .handle {
+      cursor: move; /* fallback if grab cursor is unsupported */
+      cursor: grab;
+      height: 24px;
+      padding: 0 4px;
+    }
+
+    .hold-to-reorder .draggable {
       cursor: grab;
       user-select: none;
       -webkit-touch-callout: none;
@@ -13831,6 +13905,9 @@ var init_hui_todo_list_card = __esm({
     __decorateClass([
       r9()
     ], HuiTodoListCard.prototype, "_items", 2);
+    __decorateClass([
+      r9()
+    ], HuiTodoListCard.prototype, "_reordering", 2);
     __decorateClass([
       e7("ha-input", true)
     ], HuiTodoListCard.prototype, "_input", 2);
@@ -15190,7 +15267,8 @@ var PanelTodo = class extends i7 {
         type: "custom:swipe-todo-card",
         entity: entityId,
         swipe_actions: true,
-        delete_duplicates: true
+        delete_duplicates: true,
+        hold_to_reorder: true
       })
     );
   }
@@ -15561,7 +15639,8 @@ var CARD_TAG = "swipe-todo-card";
 var EDITOR_TAG = "swipe-todo-card-editor";
 var DEFAULTS = {
   swipe_actions: true,
-  delete_duplicates: true
+  delete_duplicates: true,
+  hold_to_reorder: true
 };
 var PANEL_TAG = "swipe-todo-panel";
 var PATCH_STRINGS = {
@@ -15600,6 +15679,14 @@ var PATCH_STRINGS = {
   "ui.panel.lovelace.editor.card.todo-list.delete_duplicates_helper": {
     en: "Adds a menu option to delete items with the same name. Active items are kept.",
     de: "F\xFCgt einen Men\xFCpunkt hinzu, der Eintr\xE4ge mit gleichem Namen l\xF6scht. Aktive Eintr\xE4ge bleiben erhalten."
+  },
+  "ui.panel.lovelace.editor.card.todo-list.hold_to_reorder": {
+    en: "Hold to reorder",
+    de: "Zum Sortieren gedr\xFCckt halten"
+  },
+  "ui.panel.lovelace.editor.card.todo-list.hold_to_reorder_helper": {
+    en: "Hold an item for a second, then drag it to its new position. When off, items are reordered via the menu.",
+    de: "Halte einen Eintrag eine Sekunde gedr\xFCckt und ziehe ihn dann an seine neue Position. Ist das aus, wird \xFCber das Men\xFC sortiert."
   }
 };
 var WITH_FALLBACKS = Symbol("swipe-todo-fallbacks");
@@ -15679,7 +15766,7 @@ if (!customElements.get(CARD_TAG)) {
     description: "The Home Assistant to-do list card with swipe actions and hold-to-reorder."
   });
   console.info(
-    `%c SWIPE-TODO-CARD %c v${"2.0.3"} `,
+    `%c SWIPE-TODO-CARD %c v${"2.0.4"} `,
     "color: white; background: #03a9f4; font-weight: bold",
     "color: #03a9f4; background: white; font-weight: bold"
   );

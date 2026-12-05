@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.4
+
+- New card option `hold_to_reorder` (switch **Hold to reorder** in the card
+  editor): hold an item, then drag it. When off, the card keeps the original
+  reorder mode from the menu with drag handles. Opt-in in the patched built-in
+  card, on in the to-do panel and on by default here.
+
 ## 2.0.3
 
 - New card option `delete_duplicates` (switch **Delete duplicate items** in
