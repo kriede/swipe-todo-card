@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Keep the blue reorder outline visible on all sides.
 - Toggled items follow a continuous cubic curve instead of jumping sideways:
   horizontal departure and arrival, with a rightward excursion of half the
   item width, capped at the same 200 pixels as the swipe threshold.

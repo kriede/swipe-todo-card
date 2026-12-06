@@ -16136,6 +16136,10 @@ var init_hui_todo_list_card = __esm({
       margin-top: var(--ha-space-2);
     }
 
+    ha-list-selectable {
+      --ha-list-padding: var(--ha-space-1);
+    }
+
     ha-list-item-option {
       --ha-row-item-min-height: 40px;
       height: auto;
