@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prevent iOS Safari from selecting item text while holding and dragging to
+  reorder.
 - Keep the blue reorder outline visible on all sides.
 - Toggled items follow a continuous cubic curve instead of jumping sideways:
   horizontal departure and arrival, with a rightward excursion of half the

@@ -16023,16 +16023,22 @@ var init_hui_todo_list_card = __esm({
         this._dragging = true;
         this._moveAnimation.disabled = true;
         this._suppressNextTap = true;
+        this._clearTextSelection();
       }
       _dragEnd() {
         if (!this._dragging) {
           return;
         }
         this._dragging = false;
+        this._clearTextSelection();
         window.setTimeout(() => {
           this._moveAnimation.disabled = this._reordering;
           this._suppressNextTap = false;
+          this._clearTextSelection();
         }, 0);
+      }
+      _clearTextSelection() {
+        window.getSelection()?.removeAllRanges();
       }
       async _itemMoved(ev) {
         ev.stopPropagation();
@@ -16308,7 +16314,12 @@ var init_hui_todo_list_card = __esm({
 
     .hold-to-reorder .draggable {
       cursor: grab;
+    }
+
+    .hold-to-reorder .draggable,
+    .hold-to-reorder .draggable .column {
       user-select: none;
+      -webkit-user-select: none;
       -webkit-touch-callout: none;
     }
 
