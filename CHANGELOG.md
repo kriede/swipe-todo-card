@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Toggled items follow a continuous cubic curve instead of jumping sideways:
+  horizontal departure and arrival, with a rightward excursion of half the
+  item width, capped at the same 200 pixels as the swipe threshold.
 - One `swipe_actions` switch now enables swiping, duplicate deletion,
   hold-to-reorder, and status-change positioning. Remove the former
   `delete_duplicates`, `hold_to_reorder`, and `move_on_status_change` keys

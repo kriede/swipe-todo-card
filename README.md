@@ -27,6 +27,8 @@ Everything the built-in card and panel do, plus:
   width), so wide lists need no longer swipe as far.
 - The swiped item travels from where it was released along a curve to its new
   section; the other items glide to their new positions.
+- Toggling an item follows a continuous rightward curve with horizontal
+  departure and arrival, extending half the item width, capped at 200 pixels.
 - Hold an active item for one second, then drag it to reorder (lists that
   support moving items). No separate reorder mode while swipe actions are on.
 - Completed items move to the top of the completed items, reactivated items to

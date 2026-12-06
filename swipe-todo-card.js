@@ -13996,7 +13996,7 @@ var init_compute_domain = __esm({
 });
 
 // frontend/src/data/todo.ts
-var TodoSortMode, getTodoLists, subscribeItems, updateItem, createItem, deleteItems, moveItem, normalizeTodoSummary, findDuplicateTodoItems, getTodoSwipeAction, getStatusChangeMove;
+var TodoSortMode, getTodoLists, subscribeItems, updateItem, createItem, deleteItems, moveItem, normalizeTodoSummary, findDuplicateTodoItems, TODO_SWIPE_MAX_TRIGGER_DISTANCE, getTodoToggleAnimationPosition, getTodoSwipeAction, getStatusChangeMove;
 var init_todo = __esm({
   "frontend/src/data/todo.ts"() {
     init_compute_domain();
@@ -14083,6 +14083,15 @@ var init_todo = __esm({
         duplicates.push(...group.filter((item) => item !== keep));
       }
       return duplicates;
+    };
+    TODO_SWIPE_MAX_TRIGGER_DISTANCE = 200;
+    getTodoToggleAnimationPosition = (progress, itemWidth, startY) => {
+      const excursion = Math.min(itemWidth / 2, TODO_SWIPE_MAX_TRIGGER_DISTANCE);
+      const remaining = 1 - progress;
+      return {
+        x: 4 * excursion * progress * remaining,
+        y: startY * remaining * remaining * (1 + 2 * progress)
+      };
     };
     getTodoSwipeAction = (status, direction, canDelete) => {
       if (status !== "completed" /* Completed */) {
@@ -14873,7 +14882,7 @@ var init_hui_todo_list_editor = __esm({
 });
 
 // frontend/src/panels/lovelace/cards/hui-todo-list-card.ts
-var ITEM_TAP_ACTION_EDIT, ITEM_TAP_ACTION_TOGGLE, SWIPE_START_THRESHOLD, SWIPE_MIN_TRIGGER_DISTANCE, SWIPE_MAX_TRIGGER_DISTANCE, SWIPE_TRIGGER_RATIO, SWIPE_EDGE_ZONE, REORDER_HOLD_DURATION, REORDER_OPTIONS, SWIPE_RELEASE_DURATION, ITEM_MOVE_DURATION, CURVED_MOVE_STEPS, curvedMoveFrames, SWIPE_ACTION_ICONS, HuiTodoListCard;
+var ITEM_TAP_ACTION_EDIT, ITEM_TAP_ACTION_TOGGLE, SWIPE_START_THRESHOLD, SWIPE_MIN_TRIGGER_DISTANCE, SWIPE_TRIGGER_RATIO, SWIPE_EDGE_ZONE, REORDER_HOLD_DURATION, REORDER_OPTIONS, SWIPE_RELEASE_DURATION, ITEM_MOVE_DURATION, CURVED_MOVE_STEPS, curvedMoveFrames, SWIPE_ACTION_ICONS, HuiTodoListCard;
 var init_hui_todo_list_card = __esm({
   "frontend/src/panels/lovelace/cards/hui-todo-list-card.ts"() {
     init_mdi();
@@ -14917,7 +14926,6 @@ var init_hui_todo_list_card = __esm({
     ITEM_TAP_ACTION_TOGGLE = "toggle";
     SWIPE_START_THRESHOLD = 10;
     SWIPE_MIN_TRIGGER_DISTANCE = 72;
-    SWIPE_MAX_TRIGGER_DISTANCE = 200;
     SWIPE_TRIGGER_RATIO = 0.3;
     SWIPE_EDGE_ZONE = 24;
     REORDER_HOLD_DURATION = 1e3;
@@ -14935,18 +14943,23 @@ var init_hui_todo_list_card = __esm({
     SWIPE_RELEASE_DURATION = 150;
     ITEM_MOVE_DURATION = 250;
     CURVED_MOVE_STEPS = 24;
-    curvedMoveFrames = ({ frames, animatingProperties }, startX) => {
+    curvedMoveFrames = ({ frames, animatingProperties, element }, startX) => {
       if (!frames?.some((frame) => frame.zIndex !== void 0)) {
         return frames;
       }
       const { transform: _transform, ...base } = frames[0];
       const startY = Number(animatingProperties?.top ?? 0);
+      const itemWidth = element.clientWidth;
       return Array.from({ length: CURVED_MOVE_STEPS + 1 }, (_2, i10) => {
         const t8 = i10 / CURVED_MOVE_STEPS;
+        const position = startX === void 0 ? getTodoToggleAnimationPosition(t8, itemWidth, startY) : {
+          x: startX * (1 - t8 * t8),
+          y: startY * (1 - t8) * (1 - t8)
+        };
         return {
           ...base,
           opacity: 1,
-          transform: `translate(${startX * (1 - t8 * t8)}px, ${startY * (1 - t8) * (1 - t8)}px)`
+          transform: `translate(${position.x}px, ${position.y}px)`
         };
       });
     };
@@ -14973,8 +14986,6 @@ var init_hui_todo_list_card = __esm({
           }
         });
         this._suppressNextTap = false;
-        // Horizontal offset at which the swipe released the moved item
-        this._movedItemOffset = 0;
         // Status changes that still wait for their move; item updates are held back
         this._pendingMoves = /* @__PURE__ */ new Map();
         this._movedItemFrames = (animation) => curvedMoveFrames(animation, this._movedItemOffset);
@@ -15468,7 +15479,7 @@ var init_hui_todo_list_card = __esm({
             <ha-list-item-option
               ${F({
               id: item.uid,
-              // Glide over from the other section when a swipe changed the
+              // Glide over from the other section when an action changed the
               // status; the library keeps such an item above the others
               inId: item.uid === this._movedItemId ? item.uid : void 0,
               skipInitial: true,
@@ -15646,9 +15657,12 @@ var init_hui_todo_list_card = __esm({
         if (!item) {
           return;
         }
+        this._movedItemId = item.uid;
+        this._movedItemOffset = void 0;
         await this._setItemStatus(
           item,
-          item.status === "needs_action" /* NeedsAction */ ? "completed" /* Completed */ : "needs_action" /* NeedsAction */
+          item.status === "needs_action" /* NeedsAction */ ? "completed" /* Completed */ : "needs_action" /* NeedsAction */,
+          Boolean(this._config?.swipe_actions)
         );
         if (focusedIndex !== void 0 && list) {
           await this.updateComplete;
@@ -15893,7 +15907,7 @@ var init_hui_todo_list_card = __esm({
       }
       _swipeTriggerDistance(swipe) {
         return Math.min(
-          SWIPE_MAX_TRIGGER_DISTANCE,
+          TODO_SWIPE_MAX_TRIGGER_DISTANCE,
           Math.max(
             SWIPE_MIN_TRIGGER_DISTANCE,
             swipe.item.clientWidth * SWIPE_TRIGGER_RATIO
