@@ -12611,6 +12611,8 @@ var init_hui_todo_list_card = __esm({
         this._suppressNextTap = false;
         // Horizontal offset at which the swipe released the moved item
         this._movedItemOffset = 0;
+        // Status changes that still wait for their move; item updates are held back
+        this._pendingMoves = 0;
         this._movedItemFrames = (animation) => curvedMoveFrames(animation, this._movedItemOffset);
         this._getCheckedItems = memoizeOne(
           (items, sort, due_date_period, _memoTime) => items ? this._sortItems(
@@ -13184,6 +13186,7 @@ var init_hui_todo_list_card = __esm({
           this._unsubItems.then((unsub) => unsub());
           this._unsubItems = void 0;
         }
+        this._deferredItems = void 0;
         if (!this._connection || !this._entityId) {
           return;
         }
@@ -13194,7 +13197,11 @@ var init_hui_todo_list_card = __esm({
           this._connection,
           this._entityId,
           (update) => {
-            this._items = update.items;
+            if (this._pendingMoves) {
+              this._deferredItems = update.items;
+            } else {
+              this._items = update.items;
+            }
           }
         );
       }
@@ -13564,15 +13571,26 @@ var init_hui_todo_list_card = __esm({
           summary: item.summary,
           status
         });
-        if (move) {
+        if (!move) {
+          await update;
+          return;
+        }
+        this._pendingMoves++;
+        try {
           await moveItem(
             this._api.callWS,
             this._entityId,
             item.uid,
             move.previousUid
           );
+          await update;
+        } finally {
+          this._pendingMoves--;
+          if (!this._pendingMoves && this._deferredItems) {
+            this._items = this._deferredItems;
+            this._deferredItems = void 0;
+          }
         }
-        await update;
       }
       _canReorder(unavailable) {
         return !unavailable && (!this._config?.display_order || this._config.display_order === "none" /* NONE */) && this._todoListSupportsFeature(8 /* MOVE_TODO_ITEM */);
