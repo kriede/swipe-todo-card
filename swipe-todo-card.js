@@ -15332,7 +15332,7 @@ var init_hui_todo_list_card = __esm({
                     ${this._renderItems(uncheckedItems, unavailable)}
                   ` : A}
             ${!this._reordering && itemsWithoutStatus.length ? b`
-                    <div>
+                    <div ${this._animateSection("no-status-header")}>
                       ${uncheckedItems.length ? b`<div class="divider" role="separator"></div>` : A}
                       <div class="header" role="separator">
                         <h2>
@@ -15346,7 +15346,7 @@ var init_hui_todo_list_card = __esm({
                     ${this._renderItems(itemsWithoutStatus, unavailable)}
                   ` : A}
             ${!this._config.hide_completed && checkedItems.length ? b`
-                    <div>
+                    <div ${this._animateSection("checked-header")}>
                       <div class="divider" role="separator"></div>
                       ${!this._config.hide_section_headers ? b`<div class="header">
                               <h2>
@@ -15460,6 +15460,15 @@ var init_hui_todo_list_card = __esm({
       }
       _getDueDate(item) {
         return item.due ? item.due.includes("T") ? new Date(item.due) : endOfDay(/* @__PURE__ */ new Date(`${item.due}T00:00:00`)) : void 0;
+      }
+      // Section headers glide along with the items around them
+      _animateSection(id) {
+        return F({
+          id,
+          skipInitial: true,
+          in: v3,
+          disabled: !this._config.swipe_actions || this._reducedMotion
+        });
       }
       _renderItems(items, unavailable = false) {
         return b`

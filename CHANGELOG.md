@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Let the "Completed" and "No status" section headers glide along when items
+  are checked or unchecked.
 - Keep the held row's colors and blue outline unchanged while dragging to
   reorder.
 - Give the longer click-toggle animation 340 ms, keeping swipe and
