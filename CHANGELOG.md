@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Keep the held row's colors and blue outline unchanged while dragging to
+  reorder.
+- Give the longer click-toggle animation 340 ms, keeping swipe and
+  neighboring-item movements at 250 ms.
 - Prevent iOS Safari from selecting item text while holding and dragging to
   reorder.
 - Keep the blue reorder outline visible on all sides.

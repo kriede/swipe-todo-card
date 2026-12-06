@@ -14882,7 +14882,7 @@ var init_hui_todo_list_editor = __esm({
 });
 
 // frontend/src/panels/lovelace/cards/hui-todo-list-card.ts
-var ITEM_TAP_ACTION_EDIT, ITEM_TAP_ACTION_TOGGLE, SWIPE_START_THRESHOLD, SWIPE_MIN_TRIGGER_DISTANCE, SWIPE_TRIGGER_RATIO, SWIPE_EDGE_ZONE, REORDER_HOLD_DURATION, REORDER_OPTIONS, SWIPE_RELEASE_DURATION, ITEM_MOVE_DURATION, CURVED_MOVE_STEPS, curvedMoveFrames, SWIPE_ACTION_ICONS, HuiTodoListCard;
+var ITEM_TAP_ACTION_EDIT, ITEM_TAP_ACTION_TOGGLE, SWIPE_START_THRESHOLD, SWIPE_MIN_TRIGGER_DISTANCE, SWIPE_TRIGGER_RATIO, SWIPE_EDGE_ZONE, REORDER_HOLD_DURATION, REORDER_OPTIONS, SWIPE_RELEASE_DURATION, ITEM_MOVE_DURATION, ITEM_TOGGLE_DURATION, CURVED_MOVE_STEPS, curvedMoveFrames, SWIPE_ACTION_ICONS, HuiTodoListCard;
 var init_hui_todo_list_card = __esm({
   "frontend/src/panels/lovelace/cards/hui-todo-list-card.ts"() {
     init_mdi();
@@ -14942,6 +14942,7 @@ var init_hui_todo_list_card = __esm({
     };
     SWIPE_RELEASE_DURATION = 150;
     ITEM_MOVE_DURATION = 250;
+    ITEM_TOGGLE_DURATION = 340;
     CURVED_MOVE_STEPS = 24;
     curvedMoveFrames = ({ frames, animatingProperties, element }, startX) => {
       if (!frames?.some((frame) => frame.zIndex !== void 0)) {
@@ -15475,16 +15476,18 @@ var init_hui_todo_list_card = __esm({
             const swipeable = this._swipeEnabled(unavailable);
             const due = this._getDueDate(item);
             const today = due && !item.due.includes("T") && isSameDay(/* @__PURE__ */ new Date(), due);
+            const isMovedItem = item.uid === this._movedItemId;
             return b`
             <ha-list-item-option
               ${F({
               id: item.uid,
               // Glide over from the other section when an action changed the
               // status; the library keeps such an item above the others
-              inId: item.uid === this._movedItemId ? item.uid : void 0,
+              inId: isMovedItem ? item.uid : void 0,
               skipInitial: true,
               in: v3,
               onFrames: this._movedItemFrames,
+              keyframeOptions: isMovedItem && this._movedItemOffset === void 0 ? { duration: ITEM_TOGGLE_DURATION } : void 0,
               disabled: !this._config.swipe_actions || this._reducedMotion
             })}
               appearance="line"
@@ -16335,6 +16338,13 @@ var init_hui_todo_list_card = __esm({
     .draggable.sortable-chosen:not(.sortable-drag) {
       box-shadow: 0 0 0 2px var(--primary-color);
       border-radius: var(--ha-border-radius-sm);
+    }
+
+    /* With the forced fallback the held row itself is the ghost; keep the
+       chosen look instead of swipe-todo-sortable's dimmed, tinted placeholder. */
+    .hold-to-reorder .draggable.sortable-ghost {
+      background: transparent;
+      opacity: 1;
     }
 
     .deleteItemButton {

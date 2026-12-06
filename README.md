@@ -29,6 +29,8 @@ Everything the built-in card and panel do, plus:
   section; the other items glide to their new positions.
 - Toggling an item follows a continuous rightward curve with horizontal
   departure and arrival, extending half the item width, capped at 200 pixels.
+  The full arc takes 340 ms when toggled by click; the remaining motion after
+  releasing a swipe takes 250 ms.
 - Hold an active item for one second, then drag it to reorder (lists that
   support moving items). No separate reorder mode while swipe actions are on.
 - Completed items move to the top of the completed items, reactivated items to
