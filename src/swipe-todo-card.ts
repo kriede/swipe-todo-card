@@ -20,9 +20,6 @@ const EDITOR_TAG = "swipe-todo-card-editor";
 
 const DEFAULTS: Partial<TodoListCardConfig> = {
   swipe_actions: true,
-  delete_duplicates: true,
-  hold_to_reorder: true,
-  move_on_status_change: true,
 };
 const PANEL_TAG = "swipe-todo-panel";
 
@@ -43,6 +40,10 @@ const PATCH_STRINGS: Record<string, Record<string, PatchString>> = {
     en: "Delete duplicate items",
     de: "Doppelte Einträge löschen",
   },
+  "ui.panel.lovelace.cards.todo-list.action_error": {
+    en: "Unable to update the to-do list",
+    de: "Die To-do-Liste konnte nicht aktualisiert werden",
+  },
   "ui.panel.lovelace.cards.todo-list.delete_duplicates_confirm_title": {
     en: "Delete duplicate items?",
     de: "Doppelte Einträge löschen?",
@@ -58,32 +59,8 @@ const PATCH_STRINGS: Record<string, Record<string, PatchString>> = {
     de: "Wischaktionen",
   },
   "ui.panel.lovelace.editor.card.todo-list.swipe_actions_helper": {
-    en: "Swipe an active item to complete it. Swipe a completed item toward the start to delete it, or toward the end to reactivate it.",
-    de: "Wische einen aktiven Eintrag, um ihn zu erledigen. Wische einen erledigten Eintrag zum Anfang, um ihn zu löschen, oder zum Ende, um ihn wieder zu aktivieren.",
-  },
-  "ui.panel.lovelace.editor.card.todo-list.delete_duplicates": {
-    en: "Delete duplicate items",
-    de: "Doppelte Einträge löschen",
-  },
-  "ui.panel.lovelace.editor.card.todo-list.delete_duplicates_helper": {
-    en: "Adds a menu option to delete items with the same name. Active items are kept.",
-    de: "Fügt einen Menüpunkt hinzu, der Einträge mit gleichem Namen löscht. Aktive Einträge bleiben erhalten.",
-  },
-  "ui.panel.lovelace.editor.card.todo-list.hold_to_reorder": {
-    en: "Hold to reorder",
-    de: "Zum Sortieren gedrückt halten",
-  },
-  "ui.panel.lovelace.editor.card.todo-list.hold_to_reorder_helper": {
-    en: "Hold an item for a second, then drag it to its new position. When off, items are reordered via the menu.",
-    de: "Halte einen Eintrag eine Sekunde gedrückt und ziehe ihn dann an seine neue Position. Ist das aus, wird über das Menü sortiert.",
-  },
-  "ui.panel.lovelace.editor.card.todo-list.move_on_status_change": {
-    en: "Move completed items to the top",
-    de: "Erledigte nach oben verschieben",
-  },
-  "ui.panel.lovelace.editor.card.todo-list.move_on_status_change_helper": {
-    en: "Completed items move to the top of the completed items, reactivated items to the bottom of the active items. Only for manually ordered lists.",
-    de: "Erledigte Einträge wandern an den Anfang der erledigten, reaktivierte an das Ende der aktiven Einträge. Nur bei manueller Sortierung.",
+    en: "Swipe to complete, reactivate, or delete items. Also adds duplicate deletion to the menu. In manually ordered lists, hold an active item for a second to drag it; completed items move to the top of the completed items and reactivated items to the bottom of the active items.",
+    de: "Wische, um Einträge zu erledigen, zu reaktivieren oder zu löschen. Fügt auch das Löschen doppelter Einträge zum Menü hinzu. Bei manueller Sortierung: Halte einen aktiven Eintrag eine Sekunde gedrückt, um ihn zu ziehen. Erledigte Einträge wandern an den Anfang der erledigten, reaktivierte an das Ende der aktiven Einträge.",
   },
 };
 
@@ -114,8 +91,7 @@ const withPatchStrings = <T extends { localize: Localize; language?: string }>(
       } as T);
 
 class SwipeTodoCard extends HuiTodoListCard {
-  // Swiping and deleting duplicates are what this card is for; the built-in
-  // card keeps them opt-in
+  // The interaction bundle is on by default here, opt-in in the built-in card.
   public setConfig(config: TodoListCardConfig): void {
     super.setConfig({ ...DEFAULTS, ...config });
   }

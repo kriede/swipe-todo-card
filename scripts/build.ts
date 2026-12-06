@@ -96,6 +96,7 @@ const resolveTsconfigPath = (specifier: string): string | undefined => {
 const PREFIX = "swipe-todo-";
 const RENAMED_TAGS: Record<string, string> = {
   "ha-two-pane-top-app-bar-fixed": `${PREFIX}two-pane-top-app-bar-fixed`,
+  "ha-sortable": `${PREFIX}sortable`,
 };
 const OWN_TAGS = new Set([
   `${PREFIX}card`,
@@ -109,6 +110,8 @@ const OWN_TAGS = new Set([
 const BUNDLED = new Set([
   "components/ha-two-pane-top-app-bar-fixed",
   "components/ha-top-app-bar-fixed",
+  // The card uses the fork's explicit choose/unchoose event contract.
+  "components/ha-sortable",
   // Pure helpers used by navigate(); the bundled copy only knows its own dialogs
   "dialogs/make-dialog-manager",
 ]);

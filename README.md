@@ -28,11 +28,10 @@ Everything the built-in card and panel do, plus:
 - The swiped item travels from where it was released along a curve to its new
   section; the other items glide to their new positions.
 - Hold an active item for one second, then drag it to reorder (lists that
-  support moving items). No separate reorder mode; with `hold_to_reorder: false`
-  the original menu reorder mode is back.
+  support moving items). No separate reorder mode while swipe actions are on.
 - Completed items move to the top of the completed items, reactivated items to
-  the bottom of the active items (manually ordered lists;
-  `move_on_status_change: false` keeps their position).
+  the bottom of the active items (manually ordered lists).
+- Delete duplicate items from the list menu, keeping active items.
 - The list rearranges immediately, before the backend confirms.
 
 ## Install with HACS
@@ -67,11 +66,14 @@ entity: todo.shopping_list
 The card accepts every option of the built-in `todo-list` card (`title`,
 `hide_completed`, `hide_create`, `hide_section_headers`, `display_order`,
 `item_tap_action`, `due_date_period`, …) and uses the patched card editor,
-which adds the **Swipe actions**, **Delete duplicate items**,
-**Hold to reorder** and **Move completed items to the top** switches.
-`swipe_actions`, `delete_duplicates`, `hold_to_reorder` and
-`move_on_status_change` default to `true` here (they are opt-in in the patched
-built-in card); set them to `false` to turn them off.
+which adds one **Swipe actions** switch. `swipe_actions` enables the complete
+interaction bundle: swiping, duplicate deletion, hold-to-reorder, and moving
+items on status changes. It defaults to `true` here and is opt-in in the patched
+built-in card. Set `swipe_actions: false` to turn off the bundle and restore the
+original menu reorder mode and status-change positioning.
+
+The former `delete_duplicates`, `hold_to_reorder`, and `move_on_status_change`
+options have been removed. Delete these keys from existing card configurations.
 
 ## Use the panel
 
@@ -102,17 +104,15 @@ unchanged.
 `frontend` git submodule (the fork at the patched commit):
 
 - `hui-todo-list-card.ts` is bundled as is, minus its `@customElement` line,
-  and registered as `swipe-todo-card` with `swipe_actions`,
-  `delete_duplicates`, `hold_to_reorder` and `move_on_status_change` on by
-  default.
+  and registered as `swipe-todo-card` with `swipe_actions` on by default.
 - `hui-todo-list-editor.ts` (the card editor with the swipe actions switch) is
   bundled the same way and registered as `swipe-todo-card-editor`.
 - `ha-panel-todo.ts` is bundled as is, registered as `swipe-todo-panel`, with
   its card type changed from `todo-list` to `custom:swipe-todo-card`.
-- Home Assistant components and dialogs are **not** bundled – the running
+- Most Home Assistant components and runtime dialogs are **not** bundled – the running
   Home Assistant already provides them, and defining them twice would break it.
-  Two components that are not on every page are bundled under a
-  `swipe-todo-` prefix. Dialogs are reached through small shims in
+  Components that are not on every page, and the fork's sortable wrapper, are
+  bundled under a `swipe-todo-` prefix. Dialogs are reached through small shims in
   `src/shims/` that let Home Assistant load its own dialogs.
 
 Every edit to an original file is a textual transform in `scripts/build.ts`
@@ -138,7 +138,7 @@ another frontend checkout, for example while working on the patch.
 ## Notes
 
 - Translations the patch adds (pill labels, delete duplicates, the editor
-  switches) fall back to built-in English and German strings until they ship
+  switch) fall back to built-in English and German strings until they ship
   with Home Assistant.
 - The module is built against the frontend version of the submodule. After
   a Home Assistant update, rebuild from a rebased fork if something looks off.

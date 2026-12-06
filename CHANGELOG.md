@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- One `swipe_actions` switch now enables swiping, duplicate deletion,
+  hold-to-reorder, and status-change positioning. Remove the former
+  `delete_duplicates`, `hold_to_reorder`, and `move_on_status_change` keys
+  from existing card configurations.
+- Use reactive reduced-motion preferences and the sortable wrapper's explicit
+  events. Changing swipe mode immediately refreshes the sortable options.
+- Await status updates before moving items, keep intermediate updates hidden,
+  and show action errors instead of leaving rejected promises unhandled.
+
 ## 2.0.5
 
 - New card option `move_on_status_change` (switch **Move completed items to
